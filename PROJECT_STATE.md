@@ -1,28 +1,34 @@
-# Projektstand — 01.12.2026
-UNGETESTETER Entwicklungsstand; keine Freigabe. Basis: release/v3.0.1-repair (3.0.1, 17 Commits gegenüber dem gemeinsamen Vorfahren von main). main enthält die zentralen Standards, die für diesen Branch ebenfalls verbindlich sind: https://github.com/wibem1/AI-Development-Standards/blob/main/DEVELOPMENT_STANDARDS.md
+# Projektstand und Kompatibilitätsprüfbericht vom 01.12.2026
 
-## Ziel
-Bestehende Kompositions- und Bearbeitungsfunktionen mit Maestro Score von Arduino Martini 1.24.1 und nachfolgenden Versionen zuverlässig betreiben. Keine Neuimplementierung der Engine.
+**Regressionstests bestanden. Reale Maestro-Kompatibilität offen, keine Freigabe.**
 
-## Erreicht
-- Separater Branch dev/maestro-compatibility, bestehende Stimmreparaturen erhalten.
-- Eigenständige Diagnose engine/maestro_compatibility.py, Werkzeugversion 0.1.0; App-Version bleibt 3.0.1 des Basisbranches. Für eine spätere neue App-Fassung 3.0.2 vorsehen.
-- Diagnose erfasst MCP-Serverinformationen, Werkzeugliste, run_script-Schema, API-Beschreibung (nur Stichwortindikatoren), explizit ausgewählte Partitur, zwei vollständige Read-only-Snapshots und Guard-Stabilität. Keine KI-Anfragen, keine Schreiboperationen.
-- Fünf isolierte Regressionstests hinzugefügt; nicht ausgeführt. Historische Testergebnisse in TESTSTAND.txt gelten nicht als neue Testergebnisse.
-- Keine native Anwendung, kein realer Maestro-Host, keine CI-Ausführung in dieser Sitzung. Keine Veröffentlichung.
+## Ziel und geprüfter Stand
 
-## Nächster einzelner Schritt
-Auf Windows oder Mac die fünf Tests ausführen: python -m unittest discover -s engine -p test_maestro_compatibility.py
-Anschließend auf derselben Plattform mit geöffneter entbehrlicher Testpartitur und aktivierter MCP-App-Anbindung:
-python engine/maestro_compatibility.py
-Dann explizit eine der ausgegebenen IDs wählen:
-python engine/maestro_compatibility.py --score-id ID
-Optional --maestro PFAD zum maestro-script angeben. ServerInfo.version ist nicht zwingend die Desktop-App-Version; diese separat in Maestro prüfen. Ausgabe vor Weitergabe auf private Titel/Pfade prüfen. Bei Fehler stoppen, keine Retry-Schleife. Status read_only_passed beweist keine Schreibkompatibilität.
+Maestro Composition Lab soll mit Maestro Score von Arduino Martini ab 1.24.1 zusammenarbeiten. Geprüft wurde der mit GitHub abgeglichene Quellcommit `fab416bc4c937c5d32bc5b31a00688e70b86d2c8` auf `dev/maestro-compatibility`. Die Lab-Version ist 3.0.1, die Diagnoseversion 0.1.0. Die projektspezifische [AGENTS.md auf main](https://github.com/wibem1/Maestro-Composition-Lab/blob/main/AGENTS.md) und die [zentralen Standards](https://github.com/wibem1/AI-Development-Standards/blob/main/DEVELOPMENT_STANDARDS.md) gelten auch für diesen Branch.
 
-## Danach, nicht Teil des aktuellen Pakets
-1. Kontrollierter Schreib-/Rücklesetest an einer ausschließlich dafür angelegten Testpartitur: exakt eine Note ändern, alle übrigen musikalischen Daten und Struktur prüfen, Änderung zurücksetzen; keine automatische Anwendung auf produktive Partituren. Bestehende feste Lua-Schreiber verwenden, keine Modellskripte.
-2. Nach bestandener realer Prüfung und Regressionstests Branch-Integration mit main koordinieren; App-Version 3.0.2 vergeben und erst dann freigeben. Vorher alte Reparaturbranch-Prüfungen und native Buildnachweise klären.
-3. 3.1.x: musikalische Analyseskripte auf tatsächlich dokumentierte Aufrufbarkeit und strukturierte Ergebnisse prüfen, erst dann integrieren.
-4. 3.2.x: begrenzter Analyse-/Revisionszyklus mit expliziter Benutzerfreigabe kostenpflichtiger Aufrufe.
-5. 3.3.x: Layout und visuelle Kontrolle; 3.4.x: Wiedergabe/Gesang nur nach Schnittstellennachweis.
-Offizielle Referenz: https://www.maestroscore.app/manual/scripts/ ; API-Stichworte sind keine Funktionsnachweise.
+## Ausgeführte Prüfungen
+
+Linux x86_64 in Codex Cloud mit Python 3.12.14, Node 24.22.1 und Lua 5.4. Alle folgenden Regressionsbefehle endeten mit Status 0.
+
+| Befehl | Ergebnis |
+| --- | --- |
+| `python -m unittest discover -s engine -p 'test_*.py' -v` | 120 bestanden, darunter alle 5 Kompatibilitätstests und Lua-Tests gegen simulierte Partiturmodelle |
+| `python engine/selftest.py` | 14 bestanden, einschließlich MCP-Protokolltests mit Testserver |
+| `python -m unittest discover -s macos/mac_tests -v` | 11 bestanden unter Linux |
+| `node engine/ui_selftest.js windows` und `node engine/ui_selftest.js mac` | Beide bestanden |
+
+Die Mac-Host- und UI-Tests ersetzen keine nativen Prüfungen auf macOS oder Windows. Es wurden keine Pakete gebaut und keine kostenpflichtigen KI-Aufrufe ausgeführt.
+
+## Realtest und Blocker
+
+`python engine/maestro_compatibility.py` endete mit Status 2. Der Bericht lieferte `status: error`, `checks: {}`, `write_test: not_run` und die Meldung **maestro-script nicht gefunden**. In der ausgewählten Linux-Cloud waren bei der Prüfung der Installationsorte, Prozesse und des Suchpfads weder eine Maestro-Desktop-Installation noch die CLI auffindbar. Die tatsächlich installierte Version auf dem Zielrechner bleibt offen. Der Diagnoseabbruch erfolgte vor dem MCP-Handshake.
+
+Damit blieben Anlage und vollständiges Auslesen einer separaten Testpartitur, die gezielte Lua-Notenänderung mit anschließendem Vergleich sowie das Rücksetzen mit erneutem Vergleich offen. Es gab keine Partiturzugriffe oder Schreiboperationen und keinen Befund zu einer Inkompatibilität der Engine. Dieser Prüfstand enthält nur eine Dokumentationsänderung. Version 3.0.2 wurde weder vergeben noch veröffentlicht.
+
+## Analyse und Layout laut Hersteller
+
+Das [Maestro-Handbuch](https://www.maestroscore.app/manual/scripts/) dokumentiert Lua-Beispielskripte zur Stimmführung, zum Spezieskontrapunkt, zur Fugenanalyse und zum Layout. `score:layout()` liefert laut Handbuch einen lesenden Snapshot mit Seiten, Systemen, Takten und Eintragsgeometrie. Die App-Anbindung über `maestro-script mcp --app` läuft laut Handbuch lokal im selben Benutzerkonto und setzt die Freigabe für Assistentenzugriff voraus. Die konkrete Aufrufbarkeit, die Ausgabeformate und die Seiteneffekte dieser Funktionen über Lua und MCP sind auf der installierten Version noch zu prüfen. Einige Analysebeispiele färben Noten laut Handbuch und gehören daher ausschließlich auf die Testpartitur.
+
+## Nächster Schritt
+
+Auf dem macOS- oder Windows-Zielrechner die tatsächliche Desktop-App-Version erfassen. Dort eine entbehrliche Testpartitur mit vorab bekannten Noten, Takt- und Systemzahlen anlegen und die Diagnose lokal mit aktivierter MCP-App-Anbindung ausführen. Erst die Partitur-ID mit `python engine/maestro_compatibility.py` ermitteln, dann explizit mit `--score-id ID` auswählen. Bei benutzerdefiniertem CLI-Pfad `--maestro PFAD` angeben. Ein erfolgreicher Lesetest soll die erwarteten Inhalte und zwei stabile Snapshots bestätigen. Anschließend den vorhandenen Lua-Schreiber für eine einzelne Tonhöhenänderung verwenden, den vollständigen Partiturstand auf genau diese Änderung vergleichen und nach dem Rücksetzen erneut gegen den Ausgangsstand prüfen. Für Analyse und Layout die lokal mitgelieferten Beispiele und API-Definitionen heranziehen und die tatsächlichen Rückgaben über Lua und MCP erfassen.
