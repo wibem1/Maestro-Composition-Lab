@@ -1,3 +1,11 @@
+# Maestro Composition Lab 3.0.7 — UNGETESTETER Prüfkandidat
+
+- Die Generierung richtet die Gesangslinie deutlicher an deutscher Wort- und Satzbetonung aus und verlangt die vollständige Textverteilung.
+- Untextierte neue Noten in Takten nach dem letzten Liedtext werden zurückgewiesen; gebundene Ausklänge bleiben möglich.
+- Regressionstests ergänzen die Überlängenprüfung.
+- CI, Pakete und Maestro-Hörtest stehen aus. Keine Freigabe.
+
+
 # Maestro Composition Lab 3.0.6 – Prüfkandidat\n\n- Erkennt den konkreten Fall, in dem die KI Liedtextzeilen wiederholt und dadurch die Silbenzuordnung den Originaltext verfehlt.\n- Repariert ausschließlich die Silbenzuordnung; Noten, Takte und Begleitung bleiben unverändert. Der korrigierte Entwurf wird vollständig erneut geprüft.\n- Ungültige gespeicherte Entwürfe bleiben nach dem Import mit ihrem ursprünglichen Fehler für eine unterstützte Reparatur verfügbar.\n- Enthält die Windows-Fensterkorrektur aus 3.0.5.\n\nDie Arbeitsstanddatei des Nutzers zeigte doppelte Liedzeilen in beiden Strophen. Die ursprüngliche Komposition blieb erhalten. CI-Lauf [46970995245](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46970995245) ist erfolgreich; Windows- und Mac-Pakete wurden gebaut. Keine Freigabe vor Prüfung des reparierten Arbeitsstands und dem Maestro-Integrationstest.\n\n# Maestro Composition Lab 3.0.5 – Prüfkandidat
 
 - Windows-Fensteraufbau geändert: Menü, WebView2 und Status-/Fehleranzeige liegen in getrennten Layoutzeilen.
