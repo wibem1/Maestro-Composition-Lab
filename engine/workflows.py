@@ -86,12 +86,57 @@ werden. Sonst setze „rueckfrage“ auf false.
 Schreibe den Liedtext nicht selbst um. Wenn der Nutzer nach einer Verbesserung fragt, nenne
 mögliche Formulierungen nur in der Antwort als klar markierte Vorschläge; ersetze nicht still
 seinen Text. Die Silbenteile müssen je Wort einschließlich Satzzeichen exakt das Original ergeben.
-Gib ausschließlich JSON mit den Schlüsseln „antwort“, „analyse“ und „rueckfrage“ aus.
+Gib ausschließlich JSON mit den Schlüsseln „antwort“, „analyse“, „rueckfrage“ und „vorgaben“ aus. „vorgaben“ ist eine Liste konkreter, mit dem Nutzer abgestimmter Wünsche. Für ein Wort über mehrere Takte verwende {"wort":"Gloria","takte":3,"start_takt":null,"melodie":"bewegte Tonfolge über die Silben"}. Übernimm bisherige Vorgaben, bis der Nutzer sie ändert. Setze keine Vorgabe als bestätigt, wenn du gerade eine Rückfrage dazu stellst.
 „analyse“ hat dasselbe Format wie die bestehende Liedtextanalyse:
 {"deutung":"...","strophen":[[{"woerter":[{"silben":["..."],"akzent":1}],
 "sprechbogen":"...","vertonung":"..."}]]}; „rueckfrage“ ist true oder false.
 Halte alle übrigen Analyseangaben konsistent.
 """
+
+def _word_key(value):
+    return ''.join(ch.casefold() for ch in value if ch.isalnum())
+
+def validate_setting_constraints(values, lyrics, plan, bars):
+    if not isinstance(values, list) or len(values)>24:
+        raise c.ScoreError('Musikalische Vorgaben müssen eine kurze Liste sein.')
+    available={_word_key(''.join(word['silben'])) for stanza in plan['strophen']
+               for line in stanza for word in line['woerter']}
+    result=[]
+    for item in values:
+        if not isinstance(item, dict) or set(item)-{'wort','takte','start_takt','melodie'}:
+            raise c.ScoreError('Unbekannte Struktur in einer musikalischen Vorgabe.')
+        word=item.get('wort');span=item.get('takte');start=item.get('start_takt');melody=item.get('melodie')
+        if not isinstance(word,str) or not _word_key(word) or _word_key(word) not in available:
+            raise c.ScoreError('Eine Vorgabe verweist auf ein Wort, das im Liedtext nicht vorkommt.')
+        if type(span) is not int or not 1<=span<=32 or span>bars:
+            raise c.ScoreError('Die gewünschte Taktspanne muss innerhalb der Komposition liegen.')
+        if start is not None and (type(start) is not int or start<1 or start+span-1>bars):
+            raise c.ScoreError('Der Starttakt der Wortspanne liegt außerhalb der Komposition.')
+        if not isinstance(melody,str) or not melody.strip() or len(melody)>500:
+            raise c.ScoreError('Zu einer Wortspanne fehlt die kurze Melodiebeschreibung.')
+        result.append({'wort':word,'takte':span,'start_takt':start,'melodie':melody.strip()})
+    return result
+
+def check_lyric_spans(score, plan, constraints):
+    if not constraints:
+        return
+    rows=score['staves'][0].get('lyrics',[])
+    for request in constraints:
+        target=_word_key(request['wort']);matches=[]
+        for verse,stanza in enumerate(plan['strophen'],1):
+            verse_rows=sorted((row for row in rows if row[2]==verse),key=lambda row:(row[0],row[1]))
+            cursor=0
+            for line in stanza:
+                for word in line['woerter']:
+                    count=len(word['silben']);assigned=verse_rows[cursor:cursor+count];cursor+=count
+                    if _word_key(''.join(word['silben']))==target and len(assigned)==count:
+                        bars=[row[0] for row in assigned]
+                        matches.append((verse,min(bars),max(bars)))
+        if not matches:
+            raise c.ScoreError('Die Vorgabe für „'+request['wort']+'“ konnte keiner vertonten Textstelle zugeordnet werden.')
+        for verse,start,end in matches:
+            if end-start+1!=request['takte'] or (request['start_takt'] is not None and start!=request['start_takt']):
+                raise c.ScoreError('„'+request['wort']+'“ muss in Strophe '+str(verse)+' über genau '+str(request['takte'])+' Takte ab Takt '+str(request['start_takt'] or start)+' verlaufen.')
 
 def review_lyrics(api, body):
     lyrics = body.get('lyrics', '')
@@ -104,7 +149,7 @@ def review_lyrics(api, body):
         'task': task, 'lyrics': lyrics, 'provider': body.get('provider', ''),
         'model': body.get('model', ''), 'ensemble': body.get('ensemble', []),
         'bars': int(body.get('bars', 16)), 'prosody': plan,
-        'prosody_usage': usage, 'discussion': [], 'waiting_for_user': False, 'composition': None,
+        'prosody_usage': usage, 'discussion': [], 'setting_constraints': [], 'waiting_for_user': False, 'composition': None,
         'raw_response': json.dumps(plan, ensure_ascii=False),
         'validation_error': None, 'warnings': []
     }
@@ -125,6 +170,7 @@ def discuss_lyrics(api, record, body):
     prompt_input = {
         'Originaltext': lines,
         'BisherigeAnalyse': record['prosody'],
+        'BisherigeVorgaben': record.get('setting_constraints', []),
         'BisherigerDialog': history,
         'NeueNachricht': message.strip()
     }
@@ -139,19 +185,21 @@ def discuss_lyrics(api, record, body):
         if not isinstance(response, str) or not response.strip() or type(waiting) is not bool:
             raise ValueError('Antwort oder Rückfragestatus fehlt.')
         prosody.validate(plan, lines)
+        requests = validate_setting_constraints(answer['vorgaben'], record['lyrics'], plan, record['bars'])
     except (ValueError, TypeError, KeyError) as error:
         raise c.ScoreError('Der Dialog lieferte keine gültige Antwort oder Analyse. Bitte erneut versuchen.') from error
     updated = copy.deepcopy(record)
     updated['discussion'] = [*history, {'role': 'user', 'text': message.strip()},
                               {'role': 'assistant', 'text': response.strip()}]
     updated['prosody'] = plan
+    updated['setting_constraints'] = requests
     updated['waiting_for_user'] = waiting
     updated['raw_response'] = json.dumps(plan, ensure_ascii=False)
     updated['discussion_usage'] = reply.get('usage', {})
     updated['saved_path'] = api.save_composition(updated)
     return updated
 
-def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None):
+def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None,setting_constraints=None):
     mode=body.get('mode')
     if mode not in MODES:raise c.ScoreError('Unbekannter Arbeitsbereich.')
     task=body.get('task','').strip()
@@ -216,6 +264,8 @@ def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None):
         user["Liedtextanalyse"] = plan
         if discussion:
             user["Dialog_zur_Vertonung"] = discussion
+        if setting_constraints:
+            user["Konkrete_Vertonungsvorgaben"] = setting_constraints
         system += """
 Komponiere aus der geprüften Liedtextanalyse heraus. Übernimm ihre Silbengliederung exakt.
 Gestalte metrisches Gewicht, Dauer, Melodieverlauf und Begleitung passend zu Wortakzent und
@@ -242,6 +292,7 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
         record['prosody'] = plan
         record['prosody_usage'] = analysis_usage
         record['lyrics_discussion'] = discussion or []
+        record['setting_constraints'] = setting_constraints or []
     try:
         if mode=='analysis':record['answer']=readable(reply['answer'])
         elif mode=='revise':
@@ -251,6 +302,7 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
         if verses:
             c.check_song_text(record['composition'], lyrics)
             prosody.check_setting(record['composition'], plan)
+            check_lyric_spans(record['composition'], plan, setting_constraints or [])
     except (ValueError,TypeError,KeyError,IndexError) as e:
         record['validation_error']=str(e)
         record['composition']=None
@@ -426,7 +478,8 @@ def dispatch(server,route,body,api):
             raise c.ScoreError('Der Liedtext wurde geändert. Bitte zuerst erneut analysieren und die neuen Wünsche abstimmen.')
         compose_body=dict(body);compose_body['mode']='compose'
         record=run(api,compose_body,None,approved_plan=review['prosody'],
-                   analysis_usage=review.get('prosody_usage',{}),discussion=review.get('discussion',[]))
+                   analysis_usage=review.get('prosody_usage',{}),discussion=review.get('discussion',[]),
+                   setting_constraints=review.get('setting_constraints',[]))
         record['lyrics_review_id']=review['id'];record['stage']='composition_ready'
         server.compositions[record['id']]=record;return record
     if route=='/workspace/repair':
