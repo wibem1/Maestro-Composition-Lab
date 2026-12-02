@@ -283,9 +283,9 @@ auf eine natürliche, singbare Melodie. Nutze die vorgegebene Taktzahl als Oberg
 Gesang: Der letzte Textabschnitt muss musikalisch schlüssig enden; danach dürfen in der
 Gesangsstimme keine neuen Noten mehr beginnen. Verwende dort nur Pausen oder gebundene
 Ausklänge. Ein Instrumentalnachspiel darf ausschließlich in den Begleitstimmen stehen.
-Verlängere die Gesangsmelodie nicht mit Noten ohne Text, nur um alle Takte zu füllen. Wenn
-Silbenzahl, Betonung oder gewünschte Wortspannen nicht in die gewählte Taktzahl passen, plane
-eine passende kürzere Melodie oder frage nach, statt Textstellen auszulassen oder anzuhängen.
+Verlängere die Gesangsmelodie nicht mit Noten ohne Text, nur um alle Takte zu füllen. Wenn der Text viele Silben enthält, komponiere rhythmisch kompakter und nutze passend
+verteilte Silben oder ausdrücklich gewünschte Melismen. Lasse niemals Silben aus und füge keine
+Gesangsnoten nach dem Textende an.
 
 Vertone den deutschen Originaltext vollständig und wortgetreu. Ordne jede Silbe jeder Strophe genau einmal zu; wiederhole keine Wörter oder Zeilen, die im Originaltext nicht wiederholt werden. System 1 ist die einstimmige
 Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben und
