@@ -1,6 +1,6 @@
 # Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.5
 
-**Arbeitszweig:** `fix/windows-blank-start-3.0.5`, auf Basis des 3.0.4-Prüfstands.
+**Arbeitszweig:** `fix/windows-blank-start-3.0.5`, auf Basis des 3.0.4-Prüfstands. **Draft-PR #3:** https://github.com/wibem1/Maestro-Composition-Lab/pull/3. Der ältere 3.0.4-Entwurf #2 ist geschlossen.
 
 ## Aktueller Befund
 
