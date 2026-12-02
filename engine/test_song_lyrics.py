@@ -22,16 +22,37 @@ class GermanSongTests(unittest.TestCase):
             [1, 2, 2, 'ße', False], [2, 1, 2, 'Nacht.', False],
         ]
 
-    def generate(self, score):
+    def plan(self):
+        def line(*words):
+            return {'woerter': [{'silben': w, 'akzent': 1} for w in words],
+                    'sprechbogen': 'Zielwort hervorheben.', 'vertonung': 'Am Satzende atmen.'}
+        return {'deutung': 'Ein Gruß.', 'strophen': [[line(['Grü', 'ße']), line(['Welt!'])],
+                                                     [line(['Sü', 'ße'], ['Nacht.'])]]}
+
+    def generate(self, score, plan=None):
         body = dict(mode='compose', lyrics=self.text, task='', ensemble=[
             dict(name='Klavier', clef='bass', program=0)
         ], bars=2, provider='Test', key='test', model='test')
-        with patch.object(api, 'query_model', return_value={'answer': json.dumps(score)}) as query, \
+        with patch.object(api, 'query_model', side_effect=[{'answer': json.dumps(self.plan() if plan is None else plan)}, {'answer': json.dumps(score)}]) as query, \
              patch.object(api, 'save_composition', return_value='saved'):
             record = workflows.run(api, body, None)
+        self.assertEqual(query.call_count, 2)
+        self.assertEqual(json.loads(query.call_args_list[0].args[4])['Zeilen'][0], ['Grüße', 'Welt!'])
         context = json.loads(query.call_args.args[4])
+        self.assertEqual(context['Liedtextanalyse'], record['prosody'])
         self.assertEqual(context['Liedtext_Strophen'], ['Grüße Welt!', 'Süße Nacht.'])
         return record
+
+    def test_invalid_analysis_stops_before_composing(self):
+        plan = self.plan()
+        plan['strophen'][0][0]['woerter'][0]['akzent'] = 3
+        with self.assertRaisesRegex(ValueError, 'Wortakzent'):
+            self.generate(self.score, plan)
+
+    def test_wrong_syllable_boundary_rejected_even_with_correct_spelling(self):
+        rows = self.score['staves'][0]['lyrics']
+        rows[0][3], rows[1][3] = 'Gr', 'üße'
+        self.assertIn('Textanalyse', self.generate(self.score)['validation_error'])
 
     def test_composition_import_and_lua_readback(self):
         record = self.generate(self.score)

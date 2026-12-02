@@ -8,6 +8,7 @@ import workspace as w
 import replacement as r
 import transition as t
 import score_response
+import prosody
 
 MODES={'compose','analysis','continue','instruments','revise'}
 PATCH_PROMPT='''Du bearbeitest nur die markierten Noteneinträge einer vorhandenen Komposition gemäß Auftrag. Gib ausschließlich JSON aus:
@@ -126,7 +127,13 @@ def run(api,body,source):
             user['Neue_Besetzung']=instruments
         else:user['Besetzung']=instruments
     if verses:
+        plan, analysis_usage = prosody.analyse(api, body, lyrics, task)
+        user["Liedtextanalyse"] = plan
         system += """
+Komponiere aus der Liedtextanalyse heraus. Übernimm ihre Silbengliederung exakt. Gestalte
+metrisches Gewicht, Dauer, Melodieverlauf und Begleitung passend zu Wortakzent und Sprechbogen.
+Prüfe jede fertige Phrase gegen die gewählte Lesart, auch bei späteren Strophen.
+
 Vertone den deutschen Originaltext vollständig und wortgetreu. System 1 ist die einstimmige
 Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben
 und Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
@@ -140,6 +147,8 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
     record.update(id=uuid.uuid4().hex,mode=mode,task=task,raw_response=reply['answer'],source=copy.deepcopy(source),ensemble=instruments,bars=bars,composition=None,patches=None,replacement=None,revise_kind=revise_kind if mode=='revise' else None,transition_bars=transition_bars,validation_error=None,warnings=[])
     if verses:
         record['lyrics'] = lyrics
+        record['prosody'] = plan
+        record['prosody_usage'] = analysis_usage
     try:
         if mode=='analysis':record['answer']=readable(reply['answer'])
         elif mode=='revise':
@@ -148,6 +157,7 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
         else:record['composition']=prepare_score(score_response.decode(reply['answer'],record['warnings']),mode,source,instruments,bars,transition_bars,record['warnings'])
         if verses:
             c.check_song_text(record['composition'], lyrics)
+            prosody.check_setting(record['composition'], plan)
     except (ValueError,TypeError,KeyError,IndexError) as e:
         record['validation_error']=str(e)
         record['composition']=None
@@ -196,6 +206,8 @@ def repair(api, record, body):
     warnings=[]
     validated=prepare_score(revised,record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),warnings)
     c.check_song_text(validated, record.get('lyrics', ''))
+    if record.get('prosody'):
+        prosody.check_setting(validated, record['prosody'])
     result=copy.deepcopy(record)
     result.update(id=uuid.uuid4().hex,composition=validated,validation_error=None,warnings=warnings,
                   raw_response=json.dumps(revised,ensure_ascii=False),repair_of=record['id'],
@@ -262,6 +274,9 @@ def load(api,text,save=True):
                 record['recovery']={'previous_error':record['validation_error'],'version':api.VERSION}
             else:record['composition']=c.validate(record['composition'])
             c.check_song_text(record['composition'], record.get('lyrics', ''))
+            if 'prosody' in record:
+                prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
+                prosody.check_setting(record['composition'], record['prosody'])
             if record['mode']=='continue' and record.get('transition_bars'):
                 record['composition']=t.validate(record['composition'],record['source'],record['transition_bars'],record['bars'])
         # A saved successful operation must not be replayed onto the same source.

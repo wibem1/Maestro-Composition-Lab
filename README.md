@@ -1,6 +1,6 @@
-# Maestro Composition Lab 3.0.2
+# Maestro Composition Lab 3.0.3
 
-Unter **Neu komponieren → Deutschen Liedtext vertonen** den Originaltext einfügen. Leerzeilen trennen bis zu sechs Strophen auf derselben Melodie. Das Lab ergänzt vor der gewählten Begleitung ein eigenes Gesangssystem. Wörter, Satzzeichen und Silbenzuordnung werden vor dem Einsetzen geprüft. Im Maestro-Mixer für dieses System eine deutsche Gesangsstimme und Deutsch als Liedtextsprache auswählen. Native Wiedergabeprüfung steht aus.
+Unter **Neu komponieren → Deutschen Liedtext vertonen** den Originaltext einfügen. Leerzeilen trennen bis zu sechs Strophen auf derselben Melodie. Zuerst analysiert das Modell Inhalt, Silben, Wort- und Satzakzente sowie Phrasierung zeilenweise. Ein zweiter Modellaufruf erhält diese Analyse für Melodie und Begleitung. Im Ergebnis lässt sie sich unter **Liedtextanalyse** nachlesen. Das Lab ergänzt vor der gewählten Begleitung ein eigenes Gesangssystem. Wörter, Satzzeichen und Silbenzuordnung werden vor dem Einsetzen geprüft. Im Maestro-Mixer für dieses System eine deutsche Gesangsstimme und Deutsch als Liedtextsprache auswählen. Native Wiedergabeprüfung steht aus.
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
