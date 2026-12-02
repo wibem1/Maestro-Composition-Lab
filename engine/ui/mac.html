@@ -90,6 +90,58 @@ function renderResult(){const r=records[currentMode];renderProsody(r?.prosody);r
  if(r.review_origin)$('resultText').textContent+='\n\nGrundlage: Analyse von '+(r.review_origin.provider||'Import')+' · '+(r.review_origin.model||'unbekannt')+'.';const expressionScore=r.composition;const expressionDirections=expressionScore?expressionScore.staves.flatMap(st=>st.directions||[]):r.patches?.directions||r.replacement?.directions||[];const tuplets=expressionScore?expressionScore.staves.reduce((n,st)=>n+st.bars.reduce((n,b)=>n+(b.tuplets?.length||0),0),0):(r.replacement?.cells||[]).reduce((n,c)=>n+(c.tuplets?.length||0),0);if(expressionDirections.length||tuplets){const labels={pedal:'Pedal',crescendo:'Crescendo',diminuendo:'Diminuendo',tempo:'Tempo',text:'Spielanweisung',textLine:'Textlinie',arpeggio:'Arpeggio'};const counts={};for(const d of expressionDirections){const label=labels[d.kind]||d.kind;counts[label]=(counts[label]||0)+1}const description=Object.entries(counts).map(([k,n])=>n+' × '+k);if(tuplets)description.push(tuplets+' × N-tolen');$('resultText').textContent+='\n\nAusdruck: '+description.join(' · ');}
  $('resultMeta').textContent=(r.warnings?.length?'Hinweis: '+r.warnings.join('\n')+'\n\n':'')+(r.provider||'Import')+' · '+(r.model||'unbekannt')+'\nVerbrauch: '+JSON.stringify(r.usage||{})+(r.prosody_usage?'\nLiedtextanalyse: '+JSON.stringify(r.prosody_usage):'')+'\n'+(r.saved_path?'Arbeitsstand automatisch gesichert.':'Automatisches Speichern nicht möglich – bitte Arbeitsstand sichern.');$('apply').textContent=r.mode==='compose'?'In leere Partitur einsetzen':r.mode==='continue'?(r.transition_bars?'Übergang und Fortsetzung anwenden':'Fortsetzung anhängen'):r.mode==='instruments'?'Instrumente hinzufügen':'Änderungen anwenden';buttons();}
 async function applyResult(){const r=records[currentMode];if(!r)throw Error('Bitte zuerst einen Arbeitsstand erstellen oder laden.');if(r.validation_error)throw Error(r.validation_error);if(r.applied)throw Error('Dieser Arbeitsstand wurde bereits angewendet.');if(r.mode==='compose')await refreshScores(true);if(r.mode!=='compose'&&$('sourceScore').value&&$('sourceScore').value!==r.source.score_id)throw Error('Dieser Vorschlag gehört zu '+r.source.title+'. Bitte diese Partitur auswählen.');if(r.mode==='compose'&&!$('sourceScore').value)throw Error('Bitte eine neue leere Zielpartitur öffnen oder aus der Liste auswählen. Der Arbeitsstand bleibt erhalten.');status('Ergebnis wird geprüft und an Maestro übergeben …');const result=await api('/workspace/apply',{id:r.id,score_id:$('sourceScore').value,path:$('path').value.trim()});r.applied=true;r.inserted_into=result.score_id;renderResult();status('In Maestro angewendet. Dort anhören und speichern. Rückgängig: einmal ⌘Z in Maestro.');}
+$('run').onclick=()=>action(async()=>{
+ stash();const cred=credentials();
+ if(!cred.key||!cred.model){$('settings').showModal();throw Error('Bitte API-Schlüssel und Modell in den Einstellungen auswählen.');}
+ const lyrics=currentMode==='compose'?$('songLyrics').value:'';
+ if(!tasks[currentMode].trim() && !(currentMode==='compose'&&lyrics.trim()))throw Error('Bitte einen Auftrag eingeben.');
+ let s=sources[currentMode];
+ const request={...cred,mode:currentMode,revise_kind:$('reviseKind').value||'patch',
+  transition_bars:currentMode==='continue'&&$('transitionEnabled').checked?Number($('transitionBars').value):0,
+  source_id:s?.id,path:$('path').value.trim(),task:tasks[currentMode],
+  lyrics,ensemble:ensembles[currentMode]||[],bars:Number($('bars').value),
+  limit:Number($(currentMode==='analysis'?'limit':'composeLimit').value)};
+ if(currentMode==='compose'&&lyrics.trim()){
+  const pending=records.compose?.stage==='lyrics_review',unchanged=pending&&lyrics===records.compose.lyrics;
+  if(unchanged){
+   const scores=await refreshScores(true),chosen=scores.find(item=>item.score_id===$('sourceScore').value);
+   if(!chosen||chosen.empty===false)throw Error('Bitte eine neue leere Zielpartitur in Maestro auswählen. Die bestätigte Analyse bleibt erhalten.');
+   status('Dein OK ist erteilt. Die KI komponiert jetzt aus der bestätigten Analyse …');
+   const r=await api('/workspace/lyrics/compose',{...request,id:records.compose.id});
+   records.compose=r;renderResult();
+   if(r.validation_error){status('Antwort gesichert. Technische Prüfung: '+r.validation_error,true);return;}
+   await applyResult();return;
+  }
+  status(pending?'Der Liedtext wurde geändert. Die KI analysiert die neue Fassung …':'Die KI analysiert den Liedtext. Danach kannst du die Vertonung mit ihr besprechen …');
+  const r=await api('/workspace/run',request);records.compose=r;renderResult();
+  status('Die Analyse ist fertig. Prüfe sie, diskutiere die Vertonung mit der KI oder bestätige erst dann die Komposition.');
+  return;
+ }
+ if(currentMode==='compose'){
+  const scores=await refreshScores(true),chosen=scores.find(item=>item.score_id===$('sourceScore').value);
+  if(!chosen||chosen.empty===false)throw Error('Bitte zuerst eine neue leere Partitur in Maestro öffnen und auswählen. Es wurde keine KI-Anfrage gesendet.');
+ }else{
+  const required=currentMode==='revise'?'selection':currentMode==='analysis'?$('scope').value:'all';
+  if(!s||s.scope!==required||s.score_id!==$('sourceScore').value||records[currentMode]?.applied)s=await readSource();
+ }
+ status(modes[currentMode].title+' läuft. Die Antwort wird anschließend geprüft und gesichert …');
+ request.source_id=s?.id;
+ const r=await api('/workspace/run',request);records[currentMode]=r;renderResult();
+ if(r.validation_error){status('Antwort gesichert. Technische Prüfung: '+r.validation_error,true);return;}
+ if(currentMode==='compose')await applyResult();else status(currentMode==='analysis'?'Analyse erhalten.':'Vorschlag erstellt und gesichert. Prüfe das Ergebnis, dann in Maestro anwenden.');
+});
+$('lyricsDiscuss').onclick=()=>action(async()=>{
+ const record=records.compose;
+ if(!record||record.stage!=='lyrics_review')throw Error('Zuerst den Liedtext analysieren lassen.');
+ if($('songLyrics').value!==record.lyrics)throw Error('Der Liedtext wurde geändert. Bitte zuerst neu analysieren.');
+ const message=$('lyricsWish').value.trim();
+ if(!message)throw Error('Bitte schreibe eine Frage oder einen Vertonungswunsch.');
+ const cred=credentials();status('Die KI liest den bisherigen Dialog und antwortet …');
+ const updated=await api('/workspace/lyrics/discuss',{...cred,id:record.id,message,limit:Number($('composeLimit').value)});
+ records.compose=updated;$('lyricsWish').value='';renderResult();
+ status(updated.waiting_for_user?'Die KI hat eine Rückfrage. Beantworte sie im Dialog, damit die Komposition freigegeben werden kann.':'Die KI hat geantwortet. Der Dialog bleibt offen; erst dein OK startet die Komposition.');
+});
+$('songLyrics').addEventListener('input',buttons);
 $('review').onclick=()=>action(async()=>{const analysis=records.analysis;if(!analysis||!analysis.source)throw Error('Bitte zuerst eine Analyse erstellen oder laden.');const cred=credentials();if(!cred.key||!cred.model){$('settings').showModal();throw Error('Bitte KI-Schlüssel und Modell für die Überarbeitung auswählen.');}status('Die KI erstellt aus Analyse und Partitur einen Änderungsvorschlag …');const r=await api('/workspace/review',{...cred,id:analysis.id,path:$('path').value.trim(),limit:Number($('composeLimit').value)});records.revise=r;sources.revise=r.source;scoreChoices.revise=r.source.score_id;tasks.revise=r.task;$('reviseKind').value=r.revise_kind||'patch';mode('revise');if(r.validation_error){status('Antwort gesichert. Technische Prüfung: '+r.validation_error,true);return;}status('Überarbeitung aus Analyse erstellt und gesichert. Vorschlag prüfen, dann Änderungen anwenden.');});
 $('repair').onclick=()=>action(async()=>{const old=records[currentMode];if(!old||!old.validation_error)throw Error('Kein fehlerhafter Entwurf vorhanden.');const cred=credentials();if(!cred.key||!cred.model)throw Error('Bitte KI-Modell und API-Schlüssel auswählen.');status('Die KI korrigiert ausschließlich die ungültige Stimme …');const result=await api('/workspace/repair',{...cred,id:old.id,limit:8192});records[currentMode]=result;renderResult();status('Korrektur vollständig validiert und als neue Version gesichert. Bitte prüfen und in Maestro anwenden.');});
 $('apply').onclick=()=>action(applyResult);
