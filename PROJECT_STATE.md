@@ -1,20 +1,18 @@
 # Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.5
 
-**Arbeitszweig:** `fix/windows-blank-start-3.0.5`, auf Basis des 3.0.4-Prüfstands. **Draft-PR #3:** https://github.com/wibem1/Maestro-Composition-Lab/pull/3. Der ältere 3.0.4-Entwurf #2 ist geschlossen.
+**Arbeitszweig:** `fix/windows-blank-start-3.0.5`. **Draft-PR #3:** https://github.com/wibem1/Maestro-Composition-Lab/pull/3. Der ältere 3.0.4-Entwurf #2 ist geschlossen.
 
-## Aktueller Befund
+## Nutzerbefund und Änderung
 
-Der Nutzer meldete am 02.12.2026 beim Start des Windows-Prüfpakets 3.0.4 ein vollständig leeres Fenster. Im Screenshot sind weder Menü noch Lade-/Fehleranzeige zu sehen. Der Fehler ist auf dem Zielrechner noch nicht unabhängig reproduziert; der reale Start bleibt deshalb der Nutzerbefund.
+Der Nutzer meldete beim Start des Windows-Prüfpakets 3.0.4 ein vollständig leeres Fenster ohne Menü oder Ladeanzeige. Ein Screenshot belegt das Erscheinungsbild; auf dem Zielrechner liegt noch kein unabhängiger Diagnosebericht vor.
 
-Die Windows-Oberfläche legte zuvor WebView2, Ladeanzeige und Menü als überlappende Dock-Fill-Steuerelemente direkt in dasselbe Formular. Das ist eine plausible Ursache dafür, dass ein fehlgeschlagener WebView2-Start nur als leeres Fenster erscheint. 3.0.5 ordnet Menü, WebView und sichtbare Status-/Fehlerzeile in getrennte Tabellenlayout-Zeilen. Navigationsfehler werden mit WebView2-Fehlerstatus in der Statuszeile gezeigt. Das ist eine gezielte Korrektur der Fensterstruktur; die Ursache auf dem Benutzerrechner ist damit noch nicht bestätigt.
+In 3.0.5 erhalten Menü, WebView2 und Status-/Fehleranzeige getrennte Tabellenlayout-Zeilen. Navigationsfehler zeigen nun den WebView2-Fehlerstatus in der sichtbaren Zeile. Die frühere Überlappung von Dock-Fill-Steuerelementen ist eine plausible Ursache, aber die konkrete Ursache des Nutzerfehlers ist noch nicht bestätigt.
 
-## Stand 3.0.5
+## Prüfung und offener Schritt
 
-Die bereits in 3.0.4 enthaltene Liedtextanalyse, der pausierende KI-Dialog, die erneute Analyse nach Textänderungen, die Bestätigung vor dem Komponieren und die Prüfung konkreter Wortspannen bleiben enthalten. Die neue Kandidatenfassung erhält eine eigene Versionsnummer. Paketbau, CI und erneuter Starttest in der echten Maestro-Umgebung stehen noch aus. Keine Freigabe.
+GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831) für Programmcommit `8ec9125` ist erfolgreich: 125 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows- und Mac-UI-Simulationen, native Windows-Desktoptests und Paketbau/Bundleprüfung für Windows, Intel-Mac und Apple Silicon. Das Windows-Artefakt `Maestro-Composition-Lab-3.0.5-Windows` wurde erstellt (SHA-256 `a1df9a632af58727adb121e9dc1fe94efacdbb5153955ee970c3a395d385b66e`). Die Paketprüfung ist kein sichtbarer GUI-Starttest.
 
-## Nächster Schritt
-
-3.0.5 über CI bauen und die Windows-Desktoptests ausführen. Anschließend das Paket auf dem Zielrechner starten. Menü und Statuszeile müssen sichtbar sein; bei einem Fehler muss die Statuszeile den Start-/Navigationsfehler anzeigen. Danach die Liedtextanalyse, den Dialog, die ausdrückliche Bestätigung und „Gloria“ über genau drei Takte in Maestro testen.
+**Noch nötig:** Das Windows-Artefakt auf dem betroffenen Rechner starten. Menü und Oberfläche müssen sichtbar sein; falls nicht, den Text der Statuszeile und `%LOCALAPPDATA%\Maestro-Composition-Lab\Letzter-Startfehler.txt` sichern. Danach in Maestro Analyse, Dialog, ausdrückliche Bestätigung, „Gloria“ über genau drei Takte, Einfügung und Hörtest prüfen. Keine Veröffentlichung vor dem echten Windows-/Maestro-Integrationstest.
 
 ---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
