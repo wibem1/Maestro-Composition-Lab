@@ -1,4 +1,21 @@
-# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.6\n\n**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** Implementierung gesichert, automatisierte Prüfungen und Paketbau ausstehend; keine Freigabe.\n\n## Nutzerbefund und konkrete Ursache\n\nDer Diagnosebericht 3.0.5 erkannte die geöffnete Maestro-Zielpartitur mit drei Systemen und null Noten. Das passt zur leeren Zielpartitur und ist kein Fehler. Der exportierte Arbeitsstand zur Aufgabe „Komponiere ein Klavierstück mit Gesang“ enthielt den Validierungsfehler „Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe 1.“ Die KI hatte die letzten zwei Liedzeilen in beiden Strophen erneut unterlegt. Die Noten und Begleitung waren vorhanden; die Textprüfung verhinderte die Einfügung. Die Reparaturfunktion behandelte zuvor nur rhythmische Stimmenfehler und gab bei diesem Textfehler eine allgemeine Meldung aus. Der Originalentwurf blieb erhalten.\n\n## Änderung 3.0.6\n\nDer Reparaturpfad kann die Silbenzuordnung jetzt separat korrigieren, ohne Noten oder Begleitung zu ändern. Danach werden Originaltext, Prosodie und gewünschte Wortspannen erneut geprüft. Beim Import eines fehlerhaften Arbeitsstands bleibt dessen genauer Validierungsfehler erhalten, damit die Reparatur weiter verfügbar ist. Ein zusätzlicher Prompt-Hinweis soll unbeabsichtigte Zeilenwiederholungen vermeiden.\n\n## Prüfung und offener Schritt\n\nRegressionstests für Textkorrektur, Notenerhalt und den Import fehlerhafter Entwürfe sind hinzugefügt. Die ersten CI-Läufe #53 und #58 deckten Testannahmen auf; die Importbehandlung ist jetzt auf Liedtextfehler begrenzt, und die betroffenen Tests wurden angepasst. GitHub Actions Lauf [46970995245](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46970995245) ist für getesteten Quellstand `dbb5b19` erfolgreich: 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows-Desktoptests, UI-Simulationen und Paketbau für Windows, Intel-Mac und Apple Silicon. Windows-Prüfpaket SHA-256 `1ce0482ce816c201c93f0764924efd12b8888d475bc76ab4c6ee01d79a2dd68e`. Ein realer Maestro-Reparatur-, Schreib- und Hörtest steht noch aus. Die Reparatur erfordert bei Betätigung einen weiteren bewussten KI-Aufruf. Die konkrete Wort- und Silbenverteilung muss im zurückgegebenen Entwurf geprüft werden. Keine Veröffentlichung vor erfolgreichen CI-Läufen und dem Maestro-Integrationstest.\n\n---\n\n# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.5
+# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.7
+
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** UNGETESTET; keine Freigabe.
+
+## Nutzerbefund und konkrete Ursache
+
+Die MusicXML-Datei „Alle Jahre wieder“ weist die vollständige erste Strophe in Takten 3–10 der Gesangsstimme aus. Die Stimme enthält in Takten 11–16 weitere, nicht mit Text versehene Noten. Damit ist der Text selbst nicht ausgelassen, aber die Gesangsmelodie läuft deutlich länger als der Text. Der Nutzer meldet außerdem englisch klingende Aussprache; die MusicXML kann die verfügbare deutsche Maestro-Stimme nicht festlegen.
+
+## Änderung 3.0.7
+
+Der Generatorprompt verlangt eine Gesangslinie, die deutsche Wort- und Satzbetonung hörbar abbildet, alle Strophen vollständig vertont und nach dem letzten Texttakt keine neuen Gesangsnoten anhängt. Die Prüfung weist neue untextierte Noten nach dem letzten Liedtexttakt zurück; gebundene Ausklänge bleiben möglich. Das Instrumentalnachspiel gehört ausschließlich in die Begleitstimmen. Diese Prüfung komponiert oder korrigiert nichts nachträglich.
+
+## Prüfung und offene Schritte
+
+UNGETESTET: Regressionstests, GitHub Actions, Paketbau und erneuter Maestro-Integrationstest. Das Verhalten der deutschen Gesangsstimme ist von der im Maestro-Mixer ausgewählten Stimme und Liedtextsprache abhängig; der Scriptgenerator wählt keine Stimmen aus. Erst nach Tests und erfolgreichem realem Maestro-Hörtest kann die Version freigegeben werden.
+
+---
+
 
 **Arbeitszweig:** `fix/windows-blank-start-3.0.5`. **Draft-PR #3:** https://github.com/wibem1/Maestro-Composition-Lab/pull/3. Der ältere 3.0.4-Entwurf #2 ist geschlossen.
 
