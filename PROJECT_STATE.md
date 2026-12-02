@@ -2,11 +2,13 @@
 
 **Arbeitszweig:** `fix/song-analysis-readable-3.0.4`, abgeleitet von `main`.
 
-Der Liedtextanalysebereich ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee sind getrennt beschriftet. Eine sichtbare Legende erklärt die Punkte und Großschreibung. Die Analyseanweisung verlangt knappe, einfache Sprache und verbietet absolute Atembefehle; Zeilenenden werden nicht automatisch als Pausen behandelt. Beide Oberflächen und die Mac-/Windows-Versionsangaben wurden auf 3.0.4 gestellt.
+Die Liedtextanalyse ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee sind getrennt beschriftet. Eine sichtbare Legende erklärt die Markierungen; Atemvorschläge bleiben unverbindlich.
 
-**Prüfung:** Noch nicht ausgeführt. Es wurden weder Modellaufrufe noch Maestro-Hosttests ausgeführt. Der bestehende Befund aus 3.0.3 bleibt: fünf Liedtexttests und UI-Simulationen waren mit vorgegebenen Modellantworten erfolgreich; reale Modellantworten und der Maestro-Hörtest standen aus. Die aktuelle Änderung wartet auf automatisierte CI sowie Hörprüfung auf dem Zielrechner. Keine Freigabe.
+**Fehlerbefund aus dem Windows-Konsolenprotokoll:** Die Zielpartitur hatte drei Systeme und null Noten. Beim Übertragen brach das Skript mit `Maestro hat eine Spielanweisung entfernt oder nicht geschrieben: textLine` ab. Der Fehler trat bei der abschließenden Bestätigung der Textlinie „rit.“ auf. Weil Maestro Skriptänderungen bei einem Fehler zurückrollt, blieb die Partitur leer. Die Bestätigung suchte Textlinien bisher nur im Textlinienfeld des ersten Takts; der Prüfkandidat durchsucht nun zusätzlich systemweite Textangaben und Textlinien in allen Takten aller Systeme.
 
-**Nächster Schritt:** GitHub Actions für diesen Entwicklungszweig ausführen lassen und anschließend eine kurze deutsche Liedstrophe in Maestro anhören. Dabei Silben, Wortbetonung, Atemstellen und den Zusammenhang von Stimme und Begleitung mit dem Originaltext vergleichen.
+**Prüfstatus:** Die Codeänderung ist auf dem Entwicklungszweig gespeichert. Sie wurde noch nicht gegen die laufende Maestro-App geprüft; keine automatisierten Prüfungen oder Freigabe. Die Diagnose belegt den Abbruchgrund, aber der erfolgreiche Schreibvorgang muss in Maestro noch bestätigt werden.
+
+**Nächster Schritt:** Den Arbeitsstand erneut in eine leere Partitur einsetzen. Prüfen, ob Noten, Liedtext und „rit.“ stehen bleiben; danach Ergebnis anhören. Erst nach dieser Hostprüfung kann 3.0.4 freigegeben werden.
 
 ---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
