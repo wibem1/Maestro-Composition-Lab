@@ -95,7 +95,9 @@ class GermanSongTests(unittest.TestCase):
     def test_vocal_tie_may_sustain_after_last_lyric_bar(self):
         score = copy.deepcopy(self.score)
         vocal = score['staves'][0]
-        vocal['bars'].append({'voices': [[['w', ['G4'], [], True]]]})
+        last_sung_note = vocal['bars'][1]['voices'][0][0]
+        last_sung_note[1] = ['G4']
+        last_sung_note.extend([[], True])
         vocal['bars'].append({'voices': [[['w', ['G4'], [], False]]]})
         composition.check_song_text(score, self.text)
 
