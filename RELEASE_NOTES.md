@@ -1,4 +1,4 @@
-# Maestro Composition Lab 3.0.5 – Prüfkandidat
+# Maestro Composition Lab 3.0.6 – Prüfkandidat\n\n- Erkennt den konkreten Fall, in dem die KI Liedtextzeilen wiederholt und dadurch die Silbenzuordnung den Originaltext verfehlt.\n- Repariert ausschließlich die Silbenzuordnung; Noten, Takte und Begleitung bleiben unverändert. Der korrigierte Entwurf wird vollständig erneut geprüft.\n- Ungültige gespeicherte Entwürfe bleiben nach dem Import mit ihrem ursprünglichen Fehler für eine unterstützte Reparatur verfügbar.\n- Enthält die Windows-Fensterkorrektur aus 3.0.5.\n\nDie Arbeitsstanddatei des Nutzers zeigte doppelte Liedzeilen in beiden Strophen. Die ursprüngliche Komposition blieb erhalten. Code- und Regressionstests laufen noch; keine Freigabe vor CI und realem Maestro-Integrationstest.\n\n# Maestro Composition Lab 3.0.5 – Prüfkandidat
 
 - Windows-Fensteraufbau geändert: Menü, WebView2 und Status-/Fehleranzeige liegen in getrennten Layoutzeilen.
 - Fehler beim Laden der Oberfläche zeigen nun den WebView2-Navigationsstatus in einer reservierten Statuszeile.
