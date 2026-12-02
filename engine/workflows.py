@@ -71,7 +71,77 @@ def assert_current(api,source,path):
         client.tool('run_script',{'score_id':source['score_id'],'code':code,'read_only':True})
     finally:client.close()
 
-def run(api,body,source):
+DISCUSS_PROMPT = """Du bist der musikalische Gesprächspartner für die Vertonung des deutschen Liedtextes.
+Der Nutzer kann Fragen stellen und Wünsche zu Silbenverteilung, Wort- und Satzbetonung,
+Melodie, Rhythmus, Phrasierung und Begleitung äußern. Führe einen echten mehrteiligen Dialog:
+Beantworte die konkrete Frage verständlich, greife frühere Gesprächsbeiträge auf und mache
+deutlich, welche Zuordnungen Vorschläge und welche ausdrücklich bestätigte Wünsche sind.
+Es gibt keine einzig richtige Zuordnung von Textsilben zu Noten. Besprich konkrete Möglichkeiten,
+etwa eine Silbe auf einen Ton oder als Melisma über mehrere Töne, und erkläre die Wirkung.
+Erfinde keinen geänderten Liedtext. Die Silbenteile müssen je Wort einschließlich Satzzeichen
+exakt das Original ergeben. Gib ausschließlich JSON mit den Schlüsseln „antwort“ und „analyse“
+aus. „analyse“ hat dasselbe Format wie die bestehende Liedtextanalyse:
+{"deutung":"...","strophen":[[{"woerter":[{"silben":["..."],"akzent":1}],
+"sprechbogen":"...","vertonung":"..."}]]}. Halte alle übrigen Analyseangaben konsistent.
+"""
+
+def review_lyrics(api, body):
+    lyrics = body.get('lyrics', '')
+    if not isinstance(lyrics, str) or not c.lyric_verses(lyrics):
+        raise c.ScoreError('Bitte zuerst den deutschen Liedtext eingeben.')
+    task = body.get('task', '').strip() or 'Vertone den angegebenen deutschen Liedtext.'
+    plan, usage = prosody.analyse(api, body, lyrics, task)
+    record = {
+        'id': uuid.uuid4().hex, 'mode': 'compose', 'stage': 'lyrics_review',
+        'task': task, 'lyrics': lyrics, 'provider': body.get('provider', ''),
+        'model': body.get('model', ''), 'ensemble': body.get('ensemble', []),
+        'bars': int(body.get('bars', 16)), 'prosody': plan,
+        'prosody_usage': usage, 'discussion': [], 'composition': None,
+        'raw_response': json.dumps(plan, ensure_ascii=False),
+        'validation_error': None, 'warnings': []
+    }
+    record['saved_path'] = api.save_composition(record)
+    return record
+
+def discuss_lyrics(api, record, body):
+    if not isinstance(record, dict) or record.get('mode') != 'compose' or record.get('stage') != 'lyrics_review':
+        raise c.ScoreError('Für diesen Arbeitsstand läuft kein Liedtextdialog.')
+    message = body.get('message')
+    if not isinstance(message, str) or not message.strip():
+        raise c.ScoreError('Bitte schreibe eine Frage oder einen Vertonungswunsch.')
+    if len(message) > 4000:
+        raise c.ScoreError('Bitte fasse den Beitrag auf höchstens 4000 Zeichen zusammen.')
+    lines = prosody.source_lines(record['lyrics'])
+    prosody.validate(record['prosody'], lines)
+    history = record.get('discussion', [])
+    prompt_input = {
+        'Originaltext': lines,
+        'BisherigeAnalyse': record['prosody'],
+        'BisherigerDialog': history,
+        'NeueNachricht': message.strip()
+    }
+    reply = api.query_model(body['provider'], body['key'], body['model'],
+                            DISCUSS_PROMPT, json.dumps(prompt_input, ensure_ascii=False),
+                            body.get('limit', 8192), json_output=True)
+    try:
+        answer = json.loads(reply['answer'])
+        response = answer['antwort']
+        plan = answer['analyse']
+        if not isinstance(response, str) or not response.strip():
+            raise ValueError('Die Antwort fehlt.')
+        prosody.validate(plan, lines)
+    except (ValueError, TypeError, KeyError) as error:
+        raise c.ScoreError('Der Dialog lieferte keine gültige Antwort oder Analyse. Bitte erneut versuchen.') from error
+    updated = copy.deepcopy(record)
+    updated['discussion'] = [*history, {'role': 'user', 'text': message.strip()},
+                              {'role': 'assistant', 'text': response.strip()}]
+    updated['prosody'] = plan
+    updated['raw_response'] = json.dumps(plan, ensure_ascii=False)
+    updated['discussion_usage'] = reply.get('usage', {})
+    updated['saved_path'] = api.save_composition(updated)
+    return updated
+
+def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None):
     mode=body.get('mode')
     if mode not in MODES:raise c.ScoreError('Unbekannter Arbeitsbereich.')
     task=body.get('task','').strip()
@@ -127,16 +197,27 @@ def run(api,body,source):
             user['Neue_Besetzung']=instruments
         else:user['Besetzung']=instruments
     if verses:
-        plan, analysis_usage = prosody.analyse(api, body, lyrics, task)
+        if approved_plan is None:
+            plan, analysis_usage = prosody.analyse(api, body, lyrics, task)
+        else:
+            plan = copy.deepcopy(approved_plan)
+            prosody.validate(plan, prosody.source_lines(lyrics))
+            analysis_usage = analysis_usage or {}
         user["Liedtextanalyse"] = plan
+        if discussion:
+            user["Dialog_zur_Vertonung"] = discussion
         system += """
-Komponiere aus der Liedtextanalyse heraus. Übernimm ihre Silbengliederung exakt. Gestalte
-metrisches Gewicht, Dauer, Melodieverlauf und Begleitung passend zu Wortakzent und Sprechbogen.
-Prüfe jede fertige Phrase gegen die gewählte Lesart, auch bei späteren Strophen.
+Komponiere aus der geprüften Liedtextanalyse heraus. Übernimm ihre Silbengliederung exakt.
+Gestalte metrisches Gewicht, Dauer, Melodieverlauf und Begleitung passend zu Wortakzent und
+Sprechbogen. Berücksichtige die Wünsche aus dem Dialog zur Vertonung; der Nutzer hat nach
+diesem Dialog ausdrücklich die Komposition freigegeben. Es gibt keine einzige zwingende
+Zuordnung von Silben zu Noten: setze jede Silbe sinnvoll auf einen Ton oder führe sie bewusst
+über mehrere Töne, wenn das musikalisch passt. Prüfe jede fertige Phrase gegen die Lesart,
+auch bei späteren Strophen.
 
 Vertone den deutschen Originaltext vollständig und wortgetreu. System 1 ist die einstimmige
-Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben
-und Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
+Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben und
+Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
 eine Liste [Takt, Eintragsindex in Stimme 1, Strophe, Silbe, Bindestrich folgt] je Silbe,
 alle Nummern ab 1. Beispiel für „Grüße“: [[1,1,1,"Grü",true],[1,2,1,"ße",false]].
 Schreibe Satzzeichen mit. Überspringe Pausen, gehaltene Folgetöne und weitere Noten eines
@@ -149,6 +230,7 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
         record['lyrics'] = lyrics
         record['prosody'] = plan
         record['prosody_usage'] = analysis_usage
+        record['lyrics_discussion'] = discussion or []
     try:
         if mode=='analysis':record['answer']=readable(reply['answer'])
         elif mode=='revise':
@@ -223,6 +305,7 @@ def apply(api,record,score_id,path):
     mode=record['mode']
     if mode=='analysis':raise c.ScoreError('Eine Analyse verändert keine Noten.')
     if record.get('applied'):raise c.ScoreError('Dieser Arbeitsstand wurde bereits angewendet. Bitte in Maestro prüfen.')
+    if record.get('stage') == 'lyrics_review':raise c.ScoreError('Bitte erst den Liedtextdialog prüfen und die Komposition ausdrücklich freigeben.')
     if record.get('validation_error'):raise c.ScoreError('Die Antwort ist noch nicht technisch gültig: '+record['validation_error'])
     source=record.get('source')
     if mode=='compose':code=w.score_lua(record['composition'],mode,provider=record.get('provider','Import'),model=record.get('model','unbekannt'))
@@ -258,6 +341,12 @@ def load(api,text,save=True):
     if value.get('mode') in MODES:
         record=copy.deepcopy(value);record['id']=uuid.uuid4().hex;record.pop('saved_path',None)
         if record['mode']=='analysis':record['answer']=readable(record.get('answer') or record.get('raw_response',''))
+        elif record['mode']=='compose' and record.get('stage')=='lyrics_review':
+            if not isinstance(record.get('lyrics'),str) or not c.lyric_verses(record['lyrics']):
+                raise c.ScoreError('Der gespeicherte Liedtext fehlt.')
+            prosody.validate(record.get('prosody'),prosody.source_lines(record['lyrics']))
+            record['composition']=None
+            if not isinstance(record.get('discussion',[]),list):record['discussion']=[]
         elif record['mode']=='revise':
             w.validate_source(record['source'])
             if record.get('revise_kind')=='replace':
@@ -311,7 +400,23 @@ def dispatch(server,route,body,api):
         return source
     if route=='/workspace/run':
         source=server.workspaces.get(body.get('source_id'))
-        record=run(api,body,source);server.compositions[record['id']]=record;return record
+        record=review_lyrics(api,body) if body.get('mode')=='compose' and c.lyric_verses(body.get('lyrics','')) else run(api,body,source)
+        server.compositions[record['id']]=record;return record
+    if route=='/workspace/lyrics/discuss':
+        record=server.compositions.get(body.get('id'))
+        if not record:raise c.ScoreError('Liedtextanalyse nicht gefunden. Bitte erneut analysieren.')
+        updated=discuss_lyrics(api,record,body)
+        server.compositions[record['id']]=updated;return updated
+    if route=='/workspace/lyrics/compose':
+        review=server.compositions.get(body.get('id'))
+        if not review or review.get('stage')!='lyrics_review':raise c.ScoreError('Liedtextanalyse nicht gefunden. Bitte erneut analysieren.')
+        if body.get('lyrics')!=review.get('lyrics'):
+            raise c.ScoreError('Der Liedtext wurde geändert. Bitte zuerst erneut analysieren und die neuen Wünsche abstimmen.')
+        compose_body=dict(body);compose_body['mode']='compose'
+        record=run(api,compose_body,None,approved_plan=review['prosody'],
+                   analysis_usage=review.get('prosody_usage',{}),discussion=review.get('discussion',[]))
+        record['lyrics_review_id']=review['id'];record['stage']='composition_ready'
+        server.compositions[record['id']]=record;return record
     if route=='/workspace/repair':
         original=server.compositions.get(body.get('id'))
         result=repair(api,original,body)
