@@ -3,18 +3,24 @@ import json
 import re
 from composition import ScoreError
 
-PROMPT = """Analysiere den Liedtext als gesprochenes Gedicht, bevor Musik geschrieben wird.
-Bestimme Aussage, Sprecherhaltung, Stimmung und Entwicklung über alle Strophen. Lies jede
-Zeile im Satzzusammenhang: Wortakzent und Satzakzent sind verschieden. Berücksichtige Reime,
-Rhythmus, Enjambements, Atemstellen und Spannungsverlauf. Empfiehl, wo ein Auftakt, eine
-Dehnung oder ein Melisma dem Sinn dient, und wie die Begleitung diesen Verlauf trägt.
-Bei mehreren Strophen erläutere Akzentkonflikte auf einer gemeinsamen Melodie.
+PROMPT = """Analysiere den Liedtext vor der Komposition in klarer, knapper Sprache für Musiker ohne
+Fachstudium. Erkläre Fachwörter sofort und vermeide bildhafte oder übertriebene Formulierungen.
+Benenne Thema, Stimmung und Entwicklung des Textes in zwei bis drei kurzen Sätzen. Lies jede
+Zeile im Satzzusammenhang und unterscheide Wortbetonung von Satzbetonung. Berücksichtige Reim,
+Rhythmus, Satzzeichen und den Sinnzusammenhang über Zeilengrenzen hinweg.
 Antworte nur als JSON: {"deutung":"...","strophen":[[{"woerter":[
 {"silben":["nas","sen"],"akzent":1}],"sprechbogen":"...","vertonung":"..."}]]}.
 Eine Liste je Strophe, ein Objekt je Originalzeile, ein Wortobjekt je durch Leerraum getrenntem
 Originalwort. Silben ergeben einschließlich Satzzeichen exakt das Originalwort. akzent ist
-der Index der Hauptakzentsilbe ab 1, 0 für unbetonte Wörter. Im Sprechbogen die tatsächlich
-hervorgehobenen Wörter benennen. Eine gedruckte Zeilengrenze erfordert keine Atempause."""
+der Index der Hauptbetonung im einzelnen Wort ab 1; 0 gilt für unbetonte Wörter. Im Sprechbogen
+nenne konkret, welche Wörter in der gesprochenen Zeile hervorstechen und wo Satzzeichen oder
+Satzbau einen sinnvollen Ruhepunkt nahelegen. Eine gedruckte Zeilengrenze allein bedeutet weder
+Pause noch Atemverbot. Schreibe keine absoluten Befehle wie „hier darf auf keinen Fall geatmet
+werden“. Beschreibe musikalische Einfälle als Vorschläge, nicht als zwingende Regeln.
+In „vertonung“ erkläre in höchstens zwei kurzen Sätzen, wie Melodie oder Begleitung den Text
+unterstützen könnten. Behaupte keine musikalischen Notwendigkeiten, die sich nicht aus dem Text
+ableiten lassen. Bei mehreren Strophen benenne knapp, wenn dieselbe Melodie wegen abweichender
+Silbenzahl oder Betonung angepasst werden müsste."""
 
 
 def source_lines(text):

@@ -1,11 +1,14 @@
-# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.3
+# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.4
 
-Liedaufträge analysieren vor der Komposition den Originaltext mit erhaltenen Zeilengrenzen. Der zweite Modellaufruf erhält die geprüfte Analyse. Der Arbeitsstand enthält Lesart, Akzente, musikalische Vorschläge und den Verbrauch der Analyse. Die Oberflächen zeigen das Ergebnis unter „Liedtextanalyse“. Ältere Arbeitsstände bleiben lesbar. Die technische Kontrolle vergleicht die vertonte Silbengliederung mit der Analyse. Die musikalische Angemessenheit braucht einen Hörtest.
+**Arbeitszweig:** `fix/song-analysis-readable-3.0.4`, abgeleitet von `main`.
 
-Fünf Liedtexttests mit vorgegebenen Modellantworten und Lua 5.4 sowie die beiden UI-Simulationen bestanden. Reale Modellantwort und Maestro-Hörtest stehen aus.
+Der Liedtextanalysebereich ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee sind getrennt beschriftet. Eine sichtbare Legende erklärt die Punkte und Großschreibung. Die Analyseanweisung verlangt knappe, einfache Sprache und verbietet absolute Atembefehle; Zeilenenden werden nicht automatisch als Pausen behandelt. Beide Oberflächen und die Mac-/Windows-Versionsangaben wurden auf 3.0.4 gestellt.
 
-Nächster Schritt: Eine kurze deutsche Liedstrophe mit dem installierten Desktop-Programm vertonen, Analyse und gehörte Akzente vergleichen.
+**Prüfung:** Noch nicht ausgeführt. Es wurden weder Modellaufrufe noch Maestro-Hosttests ausgeführt. Der bestehende Befund aus 3.0.3 bleibt: fünf Liedtexttests und UI-Simulationen waren mit vorgegebenen Modellantworten erfolgreich; reale Modellantworten und der Maestro-Hörtest standen aus. Die aktuelle Änderung wartet auf automatisierte CI sowie Hörprüfung auf dem Zielrechner. Keine Freigabe.
 
+**Nächster Schritt:** GitHub Actions für diesen Entwicklungszweig ausführen lassen und anschließend eine kurze deutsche Liedstrophe in Maestro anhören. Dabei Silben, Wortbetonung, Atemstellen und den Zusammenhang von Stimme und Begleitung mit dem Originaltext vergleichen.
+
+---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
 
 **Entwicklungszweig `dev/maestro-compatibility`.** Unter „Neu komponieren“ wird ein deutscher Liedtext als zusätzliche einstimmige Gesangspartie mit bis zu sechs Strophen vertont. Die vorhandene Besetzung begleitet. Beide Oberflächen, KI-Auftrag, Import, Rhythmusreparatur und Lua-Schreiber verwenden die erweiterte Zuordnung. Der Schreiber kontrolliert die übertragenen Texte, Strophennummern und Bindestriche am erzeugten Eintrag.

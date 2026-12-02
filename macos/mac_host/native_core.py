@@ -2,7 +2,7 @@
 import json,platform,sys
 from pathlib import Path
 from urllib.parse import urlsplit
-VERSION='3.0.0'
+VERSION='3.0.4'
 APP_NAME='Maestro Composition Lab'
 
 def data_folder(home=None):return Path(home or Path.home())/'Library/Application Support/Maestro-Composition-Lab'

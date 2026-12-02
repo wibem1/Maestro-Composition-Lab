@@ -1,7 +1,5 @@
-# Maestro Composition Lab 3.0.3 – Prüffassung 1
+# Maestro Composition Lab 3.0.4 – Prüfkandidat
 
-Die Liedvertonung beginnt mit einer separaten KI-Textanalyse. Beide Anfragen nutzen das ausgewählte Modell. Die Vertonung übernimmt die geprüfte Silbengliederung. Die Analyse ist im Arbeitsstand einsehbar.
+Die Liedtextanalyse ist jetzt in klar getrennte Abschnitte gegliedert: Gesamtdeutung, Silben und vermutete Betonung, Sprachfluss sowie musikalische Idee. Die Anzeige erläutert ihre Markierungen. Analysen sollen knapp und verständlich bleiben; Vorschläge zu Phrasierung und Vertonung sind keine bindenden Regeln.
 
-Deutschen Liedtext im Bereich „Neu komponieren“ eingeben. Die gewählte Besetzung begleitet das neue Gesangssystem. Strophen durch Leerzeilen trennen. Das Lab prüft den vollständigen Wortlaut, Worttrennung und Notenanker und kontrolliert beim Schreiben die gespeicherten Silben. Die Gesangsstimme und die Sprache werden in Maestro eingestellt.
-
-Der native Schreib- und Hörtest steht aus.
+Die neue Fassung ist noch nicht geprüft. Vor der Freigabe sind die automatisierten Prüfungen und ein echter Maestro-Hörtest erforderlich.
