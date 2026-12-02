@@ -1,9 +1,12 @@
 Prüfstand 02.12.2026 — 3.0.5
 
-Änderungsstand: Draft-PR [#3](https://github.com/wibem1/Maestro-Composition-Lab/pull/3), Quellcode aus Commit `63332cd`.
+**Automatisierte CI bestanden; reale Fensterprüfung noch offen.** GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831), Programmcommit `8ec9125`, erfolgreich:
+- 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
+- Windows- und Mac-UI-Simulationen sowie native Windows-Desktoptests
+- Windows-Paketbau und Mac-Bundleprüfung für Intel und Apple Silicon
 
-**UNGETESTETER Prüfkandidat. Keine Freigabe.** Der Nutzer meldete beim Start des Windows-Prüfpakets 3.0.4 ein leeres Fenster ohne Menü oder Ladeanzeige. Ein Screenshot belegt das Erscheinungsbild; ein Start-/WebView2-Log liegt nicht vor.
+Der Windows-Prüfstand ist als Actions-Artefakt `Maestro-Composition-Lab-3.0.5-Windows` verfügbar (SHA-256 `a1df9a632af58727adb121e9dc1fe94efacdbb5153955ee970c3a395d385b66e`). Der Build und die Backend-/Pakettests ersetzen keinen sichtbaren Start auf dem betroffenen Rechner. Der Screenshot mit dem leeren 3.0.4-Fenster ist der bisher einzige reale Windows-Befund.
 
-Die Windows-Oberfläche wurde auf getrennte Layoutzeilen für Menü, WebView2 und Status-/Fehleranzeige umgestellt. Die Statuszeile soll einen Navigationsfehler einschließlich WebView2-Fehlerstatus zeigen. CI, Paketbau und erneuter Start auf dem betroffenen Rechner stehen noch aus. Der Codebefund zu überlappenden Dock-Fill-Steuerelementen ist eine plausible Ursache, keine bestätigte Diagnose.
+Die neue Oberfläche trennt Menü, WebView2 und Fehleranzeige; Navigationsfehler sollen mit Status sichtbar bleiben. Die genaue Ursache des 3.0.4-Fehlers bleibt unbestätigt.
 
-Vor Freigabe: CI und Windows-Paketierung erfolgreich ausführen; Paket auf dem betroffenen Windows-Rechner starten und prüfen, dass Menü und Oberfläche erscheinen. Falls der Start fehlschlägt, Text der sichtbaren Statuszeile und `%LOCALAPPDATA%\Maestro-Composition-Lab\Letzter-Startfehler.txt` sichern. Danach in Maestro mit einer neuen leeren Testpartitur Liedtextanalyse, Dialogantwort, Textänderung mit erneuter Analyse, Sperre bis zum ausdrücklichen OK und „Gloria“ über genau drei Takte prüfen. Eingefügte Partitur anhören. Keine Veröffentlichung vor diesem Integrationstest.
+**Vor einer Freigabe:** das 3.0.5-Windows-Paket vollständig entpacken und starten. Prüfen, dass Menü und Oberfläche erscheinen. Falls nicht, die sichtbare Statusmeldung sowie `%LOCALAPPDATA%\Maestro-Composition-Lab\Letzter-Startfehler.txt` sichern. Danach in Maestro mit einer neuen leeren Testpartitur Liedtextanalyse, Dialogantwort, Textänderung mit erneuter Analyse, Sperre bis zum ausdrücklichen OK und „Gloria“ über genau drei Takte prüfen. Eingefügte Partitur anhören. Keine Veröffentlichung ohne diesen Integrationstest.
