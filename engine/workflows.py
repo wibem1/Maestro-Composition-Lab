@@ -78,8 +78,9 @@ Beantworte die konkrete Frage verständlich, greife frühere Gesprächsbeiträge
 deutlich, welche Zuordnungen Vorschläge und welche ausdrücklich bestätigte Wünsche sind.
 Es gibt keine einzig richtige Zuordnung von Textsilben zu Noten. Besprich konkrete Möglichkeiten,
 etwa eine Silbe auf einen Ton oder als Melisma über mehrere Töne, und erkläre die Wirkung.
-Erfinde keinen geänderten Liedtext. Die Silbenteile müssen je Wort einschließlich Satzzeichen
-exakt das Original ergeben. Gib ausschließlich JSON mit den Schlüsseln „antwort“ und „analyse“
+Schreibe den Liedtext nicht selbst um. Wenn der Nutzer nach einer Verbesserung fragt, nenne
+mögliche Formulierungen nur in der Antwort als klar markierte Vorschläge; ersetze nicht still
+seinen Text. Die Silbenteile müssen je Wort einschließlich Satzzeichen exakt das Original ergeben. Gib ausschließlich JSON mit den Schlüsseln „antwort“ und „analyse“
 aus. „analyse“ hat dasselbe Format wie die bestehende Liedtextanalyse:
 {"deutung":"...","strophen":[[{"woerter":[{"silben":["..."],"akzent":1}],
 "sprechbogen":"...","vertonung":"..."}]]}. Halte alle übrigen Analyseangaben konsistent.
