@@ -79,8 +79,11 @@ class GermanSongTests(unittest.TestCase):
             record = self.generate(score)
             self.assertIsNone(record['composition'])
             self.assertIn('Originaltext', record['validation_error'])
+            loaded = workflows.load(api, json.dumps(record), save=False)
+            self.assertIsNone(loaded['composition'])
+            self.assertIn('Originaltext', loaded['validation_error'])
             with self.assertRaisesRegex(ValueError, 'Originaltext'):
-                workflows.load(api, json.dumps(record), save=False)
+                workflows.apply(api, loaded, 'target', '')
 
     def test_duplicate_rest_tie_and_invalid_word_ending(self):
         for case in ('duplicate', 'rest', 'tie', 'ending'):
