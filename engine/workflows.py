@@ -408,6 +408,8 @@ def load(api,text,save=True):
             if not isinstance(record.get('lyrics'),str) or not c.lyric_verses(record['lyrics']):
                 raise c.ScoreError('Der gespeicherte Liedtext fehlt.')
             prosody.validate(record.get('prosody'),prosody.source_lines(record['lyrics']))
+            record['bars']=c.integer(record.get('bars',16),1,1024,'Taktzahl')
+            record['setting_constraints']=validate_setting_constraints(record.get('setting_constraints',[]),record['lyrics'],record['prosody'],record['bars'])
             record['composition']=None
             if not isinstance(record.get('discussion',[]),list):record['discussion']=[]
         elif record['mode']=='revise':
