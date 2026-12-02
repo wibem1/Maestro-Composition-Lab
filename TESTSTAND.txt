@@ -1,4 +1,11 @@
-Prüfstand 02.12.2026 — 3.0.6\n\n**Prüfkandidat; Tests und Paketbau noch offen.** Der Nutzer-Arbeitsstand zeigt eine genaue Ursache: Die KI wiederholte Teile des Liedtextes in beiden Strophen. Die Textprüfung stoppte die Einfügung; der bestehende Reparaturpfad unterstützte nur rhythmische Fehler. 3.0.6 ergänzt die ausschließlich auf Liedsilben begrenzte Reparatur und bewahrt ungültige Arbeitsstände beim Import.\n\nRegressionsprüfungen decken gültige Korrektur, Ablehnung weiterhin fehlerhafter Korrekturen, unveränderte Noten und Import des fehlerhaften Entwurfs ab. GitHub Actions Lauf [46970995245](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46970995245) ist erfolgreich: 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows-Desktoptests, UI-Simulationen und Windows-/Mac-Paketbau. Der Windows-Prüfkandidat ist als Artefakt verfügbar; Hash SHA-256 `1ce0482ce816c201c93f0764924efd12b8888d475bc76ab4c6ee01d79a2dd68e`. Echte Maestro-Integration und Hörprüfung bleiben offen. Keine Freigabe.\n\nPrüfstand 02.12.2026 — 3.0.5
+Prüfstand 02.12.2026 — 3.0.7
+
+**UNGETESTETER Prüfkandidat; keine Freigabe.** Die angehängte MusicXML zu „Alle Jahre wieder“ enthält Liedtext in den Takten 3–10 und neue Gesangsnoten in den Takten 11–16. Der Text selbst ist vollständig unterlegt; der Gesang läuft jedoch ohne Text weiter. 3.0.7 schärft die Erzeugungsanweisung und weist eine Gesangslinie mit neuen Noten nach dem letzten Liedtexttakt zurück. Ein gebundener Ausklang bleibt zulässig.
+
+Die Regressionstests, GitHub Actions, Paketbau und Maestro-Hörprüfung wurden für 3.0.7 noch nicht ausgeführt. Die 3.0.6-Ergebnisse sind keine Prüfung dieses neuen Quellstands. Keine Freigabe.
+
+
+
 
 **Automatisierte CI bestanden; reale Fensterprüfung noch offen.** GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831), Programmcommit `8ec9125`, erfolgreich:
 - 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
