@@ -6,9 +6,9 @@ Die Liedtextanalyse ist verständlicher gegliedert: Gesamtdeutung, Silbentrennun
 
 Das Windows-Konsolenprotokoll zeigte zuvor einen vollständigen Abbruch bei der Bestätigung der Textlinie „rit.“. Die Bestätigung prüft nun systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
 
-**Prüfstatus:** GitHub Actions Lauf 35 führte 125 Kernprüfungen aus: 124 bestanden, eine schlug wegen eines veralteten UI-Test-Erwartungswerts (3.0.3 statt 3.0.4) fehl. Der Test wurde korrigiert; CI für den neuen Commit steht aus. Windows-/Mac-Paketierung und Maestro-Hostprüfung sind noch offen. Keine Freigabe.
+**Prüfstatus:** GitHub Actions Lauf [46912008235](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235) für Commit `896fc0e` ist erfolgreich: 125 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows- und Mac-UI-Simulationen, Windows-Desktoptests sowie Paketbau und Bundleprüfung für Windows, Intel-Mac und Apple Silicon. Der Ablauf deckte zwei veraltete Versionsassertionen, den angepassten Liedtext-UI-Selbsttest und fehlende Start-/Dialoghandler in der Mac-Oberfläche auf; diese wurden korrigiert. Die CI-Pakete sind Prüfkandidaten, keine Freigabe. Der vorgeschriebene echte Einsatz und Hörtest in Maestro ist noch offen.
 
-**Nächster Schritt:** Ergebnis der CI nach dem Versions-Testfix abwarten. Bei Erfolg Paketierung und anschließend in Maestro Analyse, Dialog, Textänderung, Rückfragen, Drei-Takt-Vorgabe, Freigabe und Einfügung prüfen. Danach Silben, Wortbetonung, Liedtext und Begleitung anhören.
+**Nächster Schritt:** Mit einem CI-Paket auf dem Zielrechner eine kurze deutsche Strophe in Maestro prüfen: Analyse lesen, Dialogfrage und KI-Rückfrage beantworten, Text ändern und neu analysieren, vor OK sicherstellen, dass nichts komponiert wird, dann „Gloria“ über genau drei Takte anfordern, bestätigen und die Partitur einfügen. Anschließend Silben, Wortbetonung, Liedtext und Begleitung anhören. Erst nach diesem Integrationstest darf die Version freigegeben werden.
 
 ---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
