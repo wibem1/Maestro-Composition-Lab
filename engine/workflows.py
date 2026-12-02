@@ -74,16 +74,23 @@ def assert_current(api,source,path):
 DISCUSS_PROMPT = """Du bist der musikalische Gesprächspartner für die Vertonung des deutschen Liedtextes.
 Der Nutzer kann Fragen stellen und Wünsche zu Silbenverteilung, Wort- und Satzbetonung,
 Melodie, Rhythmus, Phrasierung und Begleitung äußern. Führe einen echten mehrteiligen Dialog:
-Beantworte die konkrete Frage verständlich, greife frühere Gesprächsbeiträge auf und mache
-deutlich, welche Zuordnungen Vorschläge und welche ausdrücklich bestätigte Wünsche sind.
-Es gibt keine einzig richtige Zuordnung von Textsilben zu Noten. Besprich konkrete Möglichkeiten,
-etwa eine Silbe auf einen Ton oder als Melisma über mehrere Töne, und erkläre die Wirkung.
+Beantworte die konkrete Frage verständlich und greife frühere Gesprächsbeiträge auf.
+Es gibt keine einzig richtige Zuordnung von Textsilben zu Noten. Besprich konkrete Möglichkeiten:
+eine Silbe auf einen Ton, ein Melisma über mehrere Töne oder eine bewegte Tonfolge, die sich
+hörbar über mehrere Silben entfaltet. Erkläre, wie die Varianten wirken.
+Unterscheide einen Tonartwechsel (Modulation) ausdrücklich von einer bewegten Melodie. Leite
+keinen Tonartwechsel aus Wörtern wie „tanzen“, „Tonfolge“ oder „Melisma“ ab. Wenn ein wichtiger
+musikalischer Wunsch noch mehrdeutig ist, stelle eine kurze, gezielte Rückfrage und setze
+„rueckfrage“ auf true. Bis der Nutzer diese Rückfrage beantwortet hat, darf nicht komponiert
+werden. Sonst setze „rueckfrage“ auf false.
 Schreibe den Liedtext nicht selbst um. Wenn der Nutzer nach einer Verbesserung fragt, nenne
 mögliche Formulierungen nur in der Antwort als klar markierte Vorschläge; ersetze nicht still
-seinen Text. Die Silbenteile müssen je Wort einschließlich Satzzeichen exakt das Original ergeben. Gib ausschließlich JSON mit den Schlüsseln „antwort“ und „analyse“
-aus. „analyse“ hat dasselbe Format wie die bestehende Liedtextanalyse:
+seinen Text. Die Silbenteile müssen je Wort einschließlich Satzzeichen exakt das Original ergeben.
+Gib ausschließlich JSON mit den Schlüsseln „antwort“, „analyse“ und „rueckfrage“ aus.
+„analyse“ hat dasselbe Format wie die bestehende Liedtextanalyse:
 {"deutung":"...","strophen":[[{"woerter":[{"silben":["..."],"akzent":1}],
-"sprechbogen":"...","vertonung":"..."}]]}. Halte alle übrigen Analyseangaben konsistent.
+"sprechbogen":"...","vertonung":"..."}]]}; „rueckfrage“ ist true oder false.
+Halte alle übrigen Analyseangaben konsistent.
 """
 
 def review_lyrics(api, body):
@@ -97,7 +104,7 @@ def review_lyrics(api, body):
         'task': task, 'lyrics': lyrics, 'provider': body.get('provider', ''),
         'model': body.get('model', ''), 'ensemble': body.get('ensemble', []),
         'bars': int(body.get('bars', 16)), 'prosody': plan,
-        'prosody_usage': usage, 'discussion': [], 'composition': None,
+        'prosody_usage': usage, 'discussion': [], 'waiting_for_user': False, 'composition': None,
         'raw_response': json.dumps(plan, ensure_ascii=False),
         'validation_error': None, 'warnings': []
     }
@@ -128,8 +135,9 @@ def discuss_lyrics(api, record, body):
         answer = json.loads(reply['answer'])
         response = answer['antwort']
         plan = answer['analyse']
-        if not isinstance(response, str) or not response.strip():
-            raise ValueError('Die Antwort fehlt.')
+        waiting = answer['rueckfrage']
+        if not isinstance(response, str) or not response.strip() or type(waiting) is not bool:
+            raise ValueError('Antwort oder Rückfragestatus fehlt.')
         prosody.validate(plan, lines)
     except (ValueError, TypeError, KeyError) as error:
         raise c.ScoreError('Der Dialog lieferte keine gültige Antwort oder Analyse. Bitte erneut versuchen.') from error
@@ -137,6 +145,7 @@ def discuss_lyrics(api, record, body):
     updated['discussion'] = [*history, {'role': 'user', 'text': message.strip()},
                               {'role': 'assistant', 'text': response.strip()}]
     updated['prosody'] = plan
+    updated['waiting_for_user'] = waiting
     updated['raw_response'] = json.dumps(plan, ensure_ascii=False)
     updated['discussion_usage'] = reply.get('usage', {})
     updated['saved_path'] = api.save_composition(updated)
@@ -211,10 +220,11 @@ def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None):
 Komponiere aus der geprüften Liedtextanalyse heraus. Übernimm ihre Silbengliederung exakt.
 Gestalte metrisches Gewicht, Dauer, Melodieverlauf und Begleitung passend zu Wortakzent und
 Sprechbogen. Berücksichtige die Wünsche aus dem Dialog zur Vertonung; der Nutzer hat nach
-diesem Dialog ausdrücklich die Komposition freigegeben. Es gibt keine einzige zwingende
-Zuordnung von Silben zu Noten: setze jede Silbe sinnvoll auf einen Ton oder führe sie bewusst
-über mehrere Töne, wenn das musikalisch passt. Prüfe jede fertige Phrase gegen die Lesart,
-auch bei späteren Strophen.
+diesem Dialog ausdrücklich die Komposition freigegeben. Setze ausdrücklich gewünschte
+Wortspannen über mehrere Takte auch so um und entwickle darin eine zur Silbenfolge passende,
+bewegte Melodie. Ein Melisma ist eine mögliche, aber nicht automatisch gemeinte Lösung.
+Ändere die Tonart nur, wenn der Nutzer ausdrücklich einen Tonartwechsel verlangt. Prüfe jede
+fertige Phrase gegen die Lesart, auch bei späteren Strophen.
 
 Vertone den deutschen Originaltext vollständig und wortgetreu. System 1 ist die einstimmige
 Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben und
@@ -411,6 +421,7 @@ def dispatch(server,route,body,api):
     if route=='/workspace/lyrics/compose':
         review=server.compositions.get(body.get('id'))
         if not review or review.get('stage')!='lyrics_review':raise c.ScoreError('Liedtextanalyse nicht gefunden. Bitte erneut analysieren.')
+        if review.get('waiting_for_user'):raise c.ScoreError('Die KI hat eine Rückfrage gestellt. Bitte zuerst im Dialog antworten.')
         if body.get('lyrics')!=review.get('lyrics'):
             raise c.ScoreError('Der Liedtext wurde geändert. Bitte zuerst erneut analysieren und die neuen Wünsche abstimmen.')
         compose_body=dict(body);compose_body['mode']='compose'
