@@ -1,38 +1,22 @@
 # Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.7
 
-**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** UNGETESTET; keine Freigabe.
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau erfolgreich; Maestro-Hörtest offen, keine Freigabe.
 
 ## Nutzerbefund und konkrete Ursache
 
-Die MusicXML-Datei „Alle Jahre wieder“ weist die vollständige erste Strophe in Takten 3–10 der Gesangsstimme aus. Die Stimme enthält in Takten 11–16 weitere, nicht mit Text versehene Noten. Damit ist der Text selbst nicht ausgelassen, aber die Gesangsmelodie läuft deutlich länger als der Text. Der Nutzer meldet außerdem englisch klingende Aussprache; die MusicXML kann die verfügbare deutsche Maestro-Stimme nicht festlegen.
+Die MusicXML-Datei „Alle Jahre wieder“ weist die vollständige erste Strophe in Takten 3–10 der Gesangsstimme aus. Die Stimme enthält in Takten 11–16 weitere, nicht mit Text versehene Noten. Damit ist der Text selbst vollständig unterlegt, aber die Gesangsmelodie läuft deutlich länger als der Text. Der Nutzer meldet außerdem englisch klingende Aussprache; die MusicXML kann keine auf dem Rechner verfügbare deutsche Maestro-Gesangsstimme auswählen.
 
 ## Änderung 3.0.7
 
-Der Generatorprompt verlangt eine Gesangslinie, die deutsche Wort- und Satzbetonung hörbar abbildet, alle Strophen vollständig vertont und nach dem letzten Texttakt keine neuen Gesangsnoten anhängt. Die Prüfung weist neue untextierte Noten nach dem letzten Liedtexttakt zurück; gebundene Ausklänge bleiben möglich. Das Instrumentalnachspiel gehört ausschließlich in die Begleitstimmen. Diese Prüfung komponiert oder korrigiert nichts nachträglich.
+Der Generatorprompt verlangt eine Gesangslinie, die deutsche Wort- und Satzbetonung hörbar abbildet, alle Strophen vollständig vertont und nach dem letzten Texttakt keine neuen Gesangsnoten anhängt. Die Prüfung weist neue untextierte Noten in späteren Takten zurück; gebundene Ausklänge bleiben möglich. Ein Instrumentalnachspiel gehört ausschließlich in die Begleitstimmen. Die Prüfung komponiert oder korrigiert nichts nachträglich.
 
 ## Prüfung und offene Schritte
 
-UNGETESTET: Regressionstests, GitHub Actions, Paketbau und erneuter Maestro-Integrationstest. Das Verhalten der deutschen Gesangsstimme ist von der im Maestro-Mixer ausgewählten Stimme und Liedtextsprache abhängig; der Scriptgenerator wählt keine Stimmen aus. Erst nach Tests und erfolgreichem realem Maestro-Hörtest kann die Version freigegeben werden.
+GitHub Actions Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062), Quellcommit `597114e`, erfolgreich: 130 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows-Desktoptests, UI-Simulationen und Paketprüfungen für Windows, Intel-Mac und Apple Silicon. Windows-Prüfpaket SHA-256 `ebffab31e5b4c382f9fbcf3e0be991672767294361edb210738292858231201f`. Ein neuer Maestro-Einfüge- und Hörtest steht aus. Die deutsche Aussprache hängt von der im Maestro-Mixer gewählten Stimme und Liedtextsprache ab; der Scriptgenerator wählt keine Stimme aus. Keine Freigabe bis zum realen Hörtest.
 
 ---
 
-
-**Arbeitszweig:** `fix/windows-blank-start-3.0.5`. **Draft-PR #3:** https://github.com/wibem1/Maestro-Composition-Lab/pull/3. Der ältere 3.0.4-Entwurf #2 ist geschlossen.
-
-## Nutzerbefund und Änderung
-
-Der Nutzer meldete beim Start des Windows-Prüfpakets 3.0.4 ein vollständig leeres Fenster ohne Menü oder Ladeanzeige. Ein Screenshot belegt das Erscheinungsbild; auf dem Zielrechner liegt noch kein unabhängiger Diagnosebericht vor.
-
-In 3.0.5 erhalten Menü, WebView2 und Status-/Fehleranzeige getrennte Tabellenlayout-Zeilen. Navigationsfehler zeigen nun den WebView2-Fehlerstatus in der sichtbaren Zeile. Die frühere Überlappung von Dock-Fill-Steuerelementen ist eine plausible Ursache, aber die konkrete Ursache des Nutzerfehlers ist noch nicht bestätigt.
-
-## Prüfung und offener Schritt
-
-GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831) für Programmcommit `8ec9125` ist erfolgreich: 125 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows- und Mac-UI-Simulationen, native Windows-Desktoptests und Paketbau/Bundleprüfung für Windows, Intel-Mac und Apple Silicon. Das Windows-Artefakt `Maestro-Composition-Lab-3.0.5-Windows` wurde erstellt (SHA-256 `a1df9a632af58727adb121e9dc1fe94efacdbb5153955ee970c3a395d385b66e`). Die Paketprüfung ist kein sichtbarer GUI-Starttest.
-
-**Noch nötig:** Das Windows-Artefakt auf dem betroffenen Rechner starten. Menü und Oberfläche müssen sichtbar sein; falls nicht, den Text der Statuszeile und `%LOCALAPPDATA%\Maestro-Composition-Lab\Letzter-Startfehler.txt` sichern. Danach in Maestro Analyse, Dialog, ausdrückliche Bestätigung, „Gloria“ über genau drei Takte, Einfügung und Hörtest prüfen. Keine Veröffentlichung vor dem echten Windows-/Maestro-Integrationstest.
-
----
-## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
+# Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
 
 **Entwicklungszweig `dev/maestro-compatibility`.** Unter „Neu komponieren“ wird ein deutscher Liedtext als zusätzliche einstimmige Gesangspartie mit bis zu sechs Strophen vertont. Die vorhandene Besetzung begleitet. Beide Oberflächen, KI-Auftrag, Import, Rhythmusreparatur und Lua-Schreiber verwenden die erweiterte Zuordnung. Der Schreiber kontrolliert die übertragenen Texte, Strophennummern und Bindestriche am erzeugten Eintrag.
 
