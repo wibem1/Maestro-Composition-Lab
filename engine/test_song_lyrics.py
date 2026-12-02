@@ -85,6 +85,20 @@ class GermanSongTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'Originaltext'):
                 workflows.apply(api, loaded, 'target', '')
 
+    def test_vocal_melody_cannot_continue_after_last_lyric_bar(self):
+        score = copy.deepcopy(self.score)
+        vocal = score['staves'][0]
+        vocal['bars'].append({'voices': [[['w', ['G4']]]]})
+        with self.assertRaisesRegex(ValueError, 'nach dem Liedtext'):
+            composition.check_song_text(score, self.text)
+
+    def test_vocal_tie_may_sustain_after_last_lyric_bar(self):
+        score = copy.deepcopy(self.score)
+        vocal = score['staves'][0]
+        vocal['bars'].append({'voices': [[['w', ['G4'], [], True]]]})
+        vocal['bars'].append({'voices': [[['w', ['G4'], [], False]]]})
+        composition.check_song_text(score, self.text)
+
     def test_duplicate_rest_tie_and_invalid_word_ending(self):
         for case in ('duplicate', 'rest', 'tie', 'ending'):
             score = copy.deepcopy(self.score)
