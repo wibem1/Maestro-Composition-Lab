@@ -309,12 +309,89 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
     record['saved_path']=api.save_composition(record)
     return record
 
+def repair_lyrics(api, record, body, original):
+    """Repair only a failed lyric-to-note mapping; keep all generated music unchanged."""
+    lyrics = record.get('lyrics', '')
+    verses = c.lyric_verses(lyrics)
+    if not verses or not original.get('staves'):
+        raise c.ScoreError('Originaltext oder Gesangssystem fehlt; Original bleibt erhalten.')
+    plan = record.get('prosody')
+    if not isinstance(plan, dict):
+        raise c.ScoreError('Die bestätigte Silbenanalyse fehlt; Original bleibt erhalten.')
+    staff = original['staves'][0]
+    anchors = []
+    tied_in = False
+    for bar_number, bar in enumerate(staff.get('bars', []), 1):
+        voices = bar.get('voices', [])
+        voice = voices[0] if voices else []
+        for entry_number, event in enumerate(voice, 1):
+            pitches = event[1] if len(event) > 1 and isinstance(event[1], list) else []
+            if len(pitches) == 1 and not tied_in:
+                anchors.append([bar_number, entry_number, event[0], pitches])
+            tied_in = bool(event[3]) if len(event) > 3 else False
+    if not anchors:
+        raise c.ScoreError('Keine singbaren Notenanker gefunden; Original bleibt erhalten.')
+    prompt = """Korrigiere ausschließlich die Liedsilben-Zuordnung einer bereits komponierten Gesangsstimme.
+Gib ausschließlich JSON der Form {"lyrics":[[Takt,Eintrag,Strophe,"Silbe",Bindestrich_folgt],...]} aus.
+Ändere keine Noten, Takte, Stimme, Begleitung, Bögen, Dynamik oder sonstige Partiturdaten.
+Verwende nur die mitgelieferten singbaren Notenanker [Takt,Eintrag,Dauer,Töne].
+Unterlege den vollständigen Originaltext jeder Strophe genau einmal, in der Reihenfolge des Textes.
+Jede Silbe der bestätigten Analyse muss genau einmal in einer passenden Strophe erscheinen.
+Silben desselben Wortes: Bindestrich_folgt=true, außer bei der letzten Silbe des Wortes.
+Schreibe vorhandene Satzzeichen an die jeweilige letzte Silbe des Wortes.
+Lasse längere Melismen ohne zusätzliche Silben auf weiteren Noten stehen.
+Keine Silbe doppelt ausgeben und keine Zeile wiederholen, sofern der Originaltext sie nicht wiederholt.
+Nutze nur den Originaltext und die Silbenanalyse; erfinde, kürze oder normalisiere keinen Text."""
+    context = {
+        'Originaltext_Strophen': verses,
+        'Bestaetigte_Silbenanalyse': plan,
+        'Bisherige_Zuordnung': staff.get('lyrics', []),
+        'Singbare_Notenanker': anchors
+    }
+    reply = api.query_model(body['provider'], body['key'], body['model'],
+                            prompt, json.dumps(context, ensure_ascii=False),
+                            body.get('limit', 8192), json_output=True)
+    try:
+        answer = w.parse_json(reply['answer'])
+        corrected = answer['lyrics']
+        if not isinstance(corrected, list):
+            raise ValueError('lyrics ist keine Liste')
+        revised = copy.deepcopy(original)
+        revised['staves'][0]['lyrics'] = corrected
+        warnings = []
+        validated = prepare_score(revised, record['mode'], record.get('source'),
+                                  record.get('ensemble', []), record['bars'],
+                                  record.get('transition_bars', 0), warnings)
+        c.check_song_text(validated, lyrics)
+        prosody.check_setting(validated, plan)
+        constraints = record.get('setting_constraints', [])
+        if constraints:
+            constraints = validate_setting_constraints(constraints, lyrics, plan, record['bars'])
+            check_lyric_spans(validated, plan, constraints)
+    except (KeyError, TypeError, ValueError, IndexError) as error:
+        raise c.ScoreError('Die KI konnte die Silbenzuordnung nicht gültig korrigieren: ' + str(error) + '. Original bleibt erhalten.') from None
+    result = copy.deepcopy(record)
+    result.update(id=uuid.uuid4().hex, composition=validated, validation_error=None,
+                  warnings=warnings, raw_response=json.dumps(revised, ensure_ascii=False),
+                  repair_of=record['id'], repair_location={'kind': 'lyrics'},
+                  repair_usage=reply.get('usage', {}), repair_model=body['model'], applied=False)
+    result.pop('saved_path', None)
+    result['saved_path'] = api.save_composition(result)
+    if not result['saved_path']:
+        raise c.ScoreError('Silbenzuordnung gültig, aber Sicherung fehlgeschlagen; Original unverändert.')
+    return result
+
+
 def repair(api, record, body):
     """Repair one invalid voice, retaining the original composition."""
     import re
     if not isinstance(record,dict) or not record.get('validation_error') or record.get('mode') not in ('compose','continue','instruments'):
         raise c.ScoreError('Kein korrigierbarer Kompositionsentwurf ausgewählt.')
     error=record['validation_error']
+    if error.startswith('Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe '):
+        original=score_response.decode(record['raw_response'],[])
+        result=repair_lyrics(api,record,body,original)
+        return result
     match=re.search(r'System (\d+), Takt (\d+), Stimme (\d+): .* statt .*',error)
     if not match:raise c.ScoreError('Dieser Fehler benötigt eine andere Korrektur. Original bleibt erhalten.')
     si,bi,vi=(int(v)-1 for v in match.groups())
