@@ -1,7 +1,9 @@
 # Maestro Composition Lab 3.0.4 – Prüfkandidat
 
-Die Liedtextanalyse ist in klare Abschnitte gegliedert: Gesamtdeutung, Silben und vermutete Betonung, Sprachfluss sowie musikalische Idee. Die Anzeige erläutert ihre Markierungen. Analysen sollen knapp und verständlich bleiben; Vorschläge zu Phrasierung und Vertonung sind unverbindlich.
+Beim Vertonen eines deutschen Liedtexts hält der Ablauf nach der Analyse an. Die klar gegliederte Analyse bleibt sichtbar; der Nutzer kann den Liedtext ändern. Bei einer Änderung wird vor dem Weiterarbeiten neu analysiert.
 
-Das Maestro-Konsolenprotokoll zeigte, dass die Übertragung einer Komposition beim Bestätigen der Textlinie „rit.“ abbrach und Maestro die Skriptänderungen zurückrollte. Die Bestätigung prüft jetzt zusätzlich systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
+Ein mehrteiliger KI-Dialog ermöglicht Fragen und Wünsche zur Umsetzung: Silben können einem einzelnen Ton oder einem Melisma zugeordnet werden; Wortbetonung, Melodieverlauf, Rhythmus, Phrasierung und Begleitung lassen sich besprechen. Die KI antwortet auf jeden Beitrag und bezieht den bisherigen Dialog in den Kompositionsauftrag ein. Erst die ausdrückliche Bestätigung „Analyse bestätigen und komponieren“ startet die Vertonung.
 
-Die Codeänderung wurde auf dem Entwicklungszweig gespeichert. Der Schreibvorgang muss noch in der laufenden Maestro-App geprüft werden. Bis dahin bleibt 3.0.4 ein Prüfkandidat ohne Freigabe.
+Der Konsolenfehler bei der Bestätigung der Textlinie „rit.“ wurde ebenfalls adressiert: Die Prüfung sucht nun systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
+
+Die Änderungen sind noch nicht automatisiert und nicht in der laufenden Maestro-App geprüft. 3.0.4 bleibt ein Prüfkandidat ohne Freigabe.
