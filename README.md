@@ -4,7 +4,9 @@ Unter **Neu komponieren → Deutschen Liedtext vertonen** den Originaltext einf�
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
-**Prüfkandidat, noch keine Freigabe.** Nach einem Nutzerbericht über ein leeres Windows-Fenster wurde die native Fensteraufteilung angepasst; 3.0.5 muss noch gebaut und im echten Windows-/Maestro-Start geprüft werden. Der vorherige 3.0.4-Prüfstand ist nicht als funktionsfähig bestätigt.\n\n- [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
+**Prüfkandidat, noch keine Freigabe.** Nach einem Nutzerbericht über ein leeres Windows-Fenster wurde die native Fensteraufteilung angepasst; 3.0.5 muss noch gebaut und im echten Windows-/Maestro-Start geprüft werden. Der vorherige 3.0.4-Prüfstand ist nicht als funktionsfähig bestätigt.
+
+- [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
 - [Teststand und Einschränkungen](TESTSTAND.txt)
 - [Installation](LIESMICH.txt)
 - [Änderungen](VERSIONS.md)
