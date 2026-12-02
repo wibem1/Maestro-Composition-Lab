@@ -77,6 +77,7 @@ class LyricsRepairTests(unittest.TestCase):
         record = self.make_record()
         body = json.dumps(record, ensure_ascii=False)
         with patch.object(workflows.w, 'ensemble', return_value=[{'name': 'Gesang', 'clef': 'treble'}]), \
+             patch.object(workflows.prosody, 'validate'), \
              patch.object(workflows.prosody, 'check_setting'):
             loaded = workflows.load(api, body)
         self.assertIsNone(loaded['composition'])
