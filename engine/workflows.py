@@ -431,6 +431,9 @@ def load(api,text,save=True):
             if 'prosody' in record:
                 prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
                 prosody.check_setting(record['composition'], record['prosody'])
+                if record.get('setting_constraints'):
+                    record['setting_constraints']=validate_setting_constraints(record['setting_constraints'],record['lyrics'],record['prosody'],record['bars'])
+                    check_lyric_spans(record['composition'],record['prosody'],record['setting_constraints'])
             if record['mode']=='continue' and record.get('transition_bars'):
                 record['composition']=t.validate(record['composition'],record['source'],record['transition_bars'],record['bars'])
         # A saved successful operation must not be replayed onto the same source.
