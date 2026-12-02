@@ -2,13 +2,13 @@
 
 **Arbeitszweig:** `fix/song-analysis-readable-3.0.4`, abgeleitet von `main`.
 
-Die Liedtextanalyse ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee sind getrennt beschriftet. Eine sichtbare Legende erklärt die Markierungen; Atemvorschläge bleiben unverbindlich.
+Die Liedtextanalyse ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee erscheinen getrennt. Beim Vertonen hält der Ablauf danach an. Der Nutzer kann den Text bearbeiten und in einem mehrteiligen Dialog mit der KI über Silben-Noten-Zuordnung, Betonung, melodische Bewegung und Begleitung sprechen. Der Dialog unterscheidet eine bewegte Tonfolge von einem Tonartwechsel. Bei wichtigen Unklarheiten stellt die KI eine Rückfrage; diese muss beantwortet werden, bevor die Komposition freigegeben werden kann. Textänderungen erzwingen eine neue Analyse. Erst ein ausdrückliches Bestätigen startet die Komposition.
 
-**Fehlerbefund aus dem Windows-Konsolenprotokoll:** Die Zielpartitur hatte drei Systeme und null Noten. Beim Übertragen brach das Skript mit `Maestro hat eine Spielanweisung entfernt oder nicht geschrieben: textLine` ab. Der Fehler trat bei der abschließenden Bestätigung der Textlinie „rit.“ auf. Weil Maestro Skriptänderungen bei einem Fehler zurückrollt, blieb die Partitur leer. Die Bestätigung suchte Textlinien bisher nur im Textlinienfeld des ersten Takts; der Prüfkandidat durchsucht nun zusätzlich systemweite Textangaben und Textlinien in allen Takten aller Systeme.
+Das Windows-Konsolenprotokoll zeigte zuvor einen vollständigen Abbruch bei der Bestätigung der Textlinie „rit.“. Die Bestätigung prüft nun systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
 
-**Prüfstatus:** Die Codeänderung ist auf dem Entwicklungszweig gespeichert. Sie wurde noch nicht gegen die laufende Maestro-App geprüft; keine automatisierten Prüfungen oder Freigabe. Die Diagnose belegt den Abbruchgrund, aber der erfolgreiche Schreibvorgang muss in Maestro noch bestätigt werden.
+**Prüfstatus:** Code und Projektbeschreibung wurden auf dem Entwicklungszweig aktualisiert. Der Dialog, die neue Freigabestufe und der Textlinien-Schreibvorgang wurden noch nicht automatisiert oder in der laufenden Maestro-App geprüft. Keine Freigabe.
 
-**Nächster Schritt:** Den Arbeitsstand erneut in eine leere Partitur einsetzen. Prüfen, ob Noten, Liedtext und „rit.“ stehen bleiben; danach Ergebnis anhören. Erst nach dieser Hostprüfung kann 3.0.4 freigegeben werden.
+**Nächster Schritt:** Automatisierte CI ausführen, anschließend in Maestro Analyse, mehrteiligen Dialog, Textänderung mit erneuter Analyse, Antwort auf KI-Rückfragen, ausdrückliche Freigabe und Einfügung prüfen. Danach Silben, Wortbetonung, Liedtext und Begleitung anhören.
 
 ---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
