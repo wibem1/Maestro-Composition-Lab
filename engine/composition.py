@@ -205,6 +205,19 @@ def check_song_text(score, original):
         if actual.rstrip() != expected:
             raise ScoreError(f'Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe {number}.')
 
+    # A melody must not continue with newly attacked notes after the text ends.
+    # Tied continuations may sustain the final sung note; the accompaniment may continue.
+    last_lyric_bar = max(row[0] for row in score['staves'][0].get('lyrics', []))
+    tied_in = False
+    for bar_number, bar in enumerate(score['staves'][0]['bars'], 1):
+        voices = bar.get('voices', [])
+        voice = voices[0] if voices else []
+        for event in voice:
+            pitches = event[1] if len(event) > 1 and isinstance(event[1], list) else []
+            if bar_number > last_lyric_bar and pitches and not tied_in:
+                raise ScoreError('Die Gesangsmelodie enthält nach dem Liedtext noch neue Noten. Kürze die Gesangslinie oder setze dort eine Pause; die Begleitung darf ausklingen.')
+            tied_in = bool(event[3]) if len(event) > 3 else False
+
 
 def lua_quote(s):
     out='"'
