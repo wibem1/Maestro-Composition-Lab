@@ -1,4 +1,4 @@
-# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
+# 3.0.6 — 02. Dezember 2026 · Prüfkandidat\n\n- Ursache aus dem Nutzer-Arbeitsstand eingegrenzt: In beiden Strophen wiederholte die KI Liedzeilen in der Textunterlegung. Die Originaltext-Prüfung wies den Entwurf deshalb zurück.\n- Neue Reparatur korrigiert nur die Silbenzuordnung und validiert den vollständigen Liedtext erneut; Noten und Begleitung bleiben erhalten.\n- Fehlerhafte, gespeicherte Entwürfe bleiben nach dem Import für diese Reparatur verfügbar.\n- Neue Regressionstests; Ausführung durch CI und Maestro-Praxistest stehen aus. Keine Freigabe.\n\n# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
 - Windows-Fensteraufbau reserviert getrennte Layoutzeilen für Menü, WebView2 und Start-/Fehlerstatus.
 - WebView2-Navigationsfehler werden sichtbar im Fenster gemeldet.
