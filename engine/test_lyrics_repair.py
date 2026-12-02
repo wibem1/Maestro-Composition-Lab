@@ -56,14 +56,14 @@ class LyricsRepairTests(unittest.TestCase):
                              [1, 3, 1, 'Tag', False]]}
         api = FakeAPI(answer)
         record = self.make_record()
-        original_music = json.loads(record['raw_response'])['staves'][0]['bars']
+        original_score = json.loads(record['raw_response'])
         body = {'provider': 'Google', 'key': 'secret', 'model': 'test-model', 'limit': 8192}
         with patch.object(workflows.w, 'ensemble', return_value=[{'name': 'Gesang', 'clef': 'treble'}]), \
              patch.object(workflows.prosody, 'check_setting'):
             result = workflows.repair(api, record, body)
         self.assertIsNone(result['validation_error'])
         self.assertEqual(result['composition']['staves'][0]['lyrics'], answer['lyrics'])
-        self.assertEqual(result['composition']['staves'][0]['bars'], original_music)
+        repaired_raw = json.loads(result['raw_response'])\n        self.assertEqual(repaired_raw['staves'][0]['bars'], original_score['staves'][0]['bars'])\n        self.assertEqual(repaired_raw['staves'][1:], original_score['staves'][1:])
         self.assertEqual(result['repair_of'], 'original')
         self.assertEqual(result['repair_location'], {'kind': 'lyrics'})
         self.assertEqual(record['validation_error'],
