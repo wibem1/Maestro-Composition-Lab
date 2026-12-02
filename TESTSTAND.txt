@@ -1,7 +1,13 @@
 Prüfstand 02.12.2026 — 3.0.4
 
-**Prüfkandidat, keine Freigabe.** Die Erweiterung für Liedtextanalyse, mehrteiligen KI-Dialog, erneute Analyse nach Textänderungen, ausdrückliche Kompositionsfreigabe und Textlinienbestätigung wurde noch nicht automatisiert geprüft. Kein Build und kein nativer Maestro-Hosttest für diesen Quellstand.
+**CI bestanden; Prüfkandidat, noch keine Freigabe.** GitHub Actions Lauf [46912008235](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235), Quellcommit `896fc0e`, ist vollständig erfolgreich:
+- 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
+- Windows- und Mac-UI-Ablaufsimulationen
+- Windows-Desktoptests und Paketbau
+- Mac-Paketbau, Bundleprüfung und gebündelte Laufzeit für Intel und Apple Silicon
 
-Der letzte dokumentierte Stand 3.0.3 bestand fünf Liedtexttests mit vorgegebenen Modellantworten und Lua 5.4 sowie beide UI-Ablaufsimulationen. Das prüft nicht die Qualität realer Modellantworten, Maestro-Import, Aussprache oder musikalische Wirkung. Diese Punkte benötigen CI und einen Hörtest in Maestro.
+Die CI fand und korrigierte veraltete Versionsassertionen, eine veraltete UI-Testannahme zum früheren automatischen Einsetzen sowie fehlende Start- und Dialoghandler in der Mac-Oberfläche. Die gebauten Pakete sind verfügbar als Actions-Artefakte für [Windows](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235), [Mac Intel](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235) und [Mac Apple Silicon](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235).
 
-Vor Freigabe: GitHub Actions für Quellstand 3.0.4 erfolgreich ausführen; anschließend unter macOS oder Windows eine kurze deutsche Liedstrophe vertonen. Dialogfragen zu einer konkreten Silbe, einem Wort über mehrere Takte, Melisma und Wortbetonung stellen; prüfen, dass eine KI-Rückfrage vor einer Freigabe beantwortet werden muss; eine Textänderung mit neuer Analyse auslösen; prüfen, dass vor dem ausdrücklichen OK keine Komposition startet. Bei „Gloria“ über drei Takte prüfen, dass der Entwurf die Silbenanker über genau drei Takte verteilt und ein abweichender Entwurf nicht übertragen wird. Danach Einfügung, Liedtext und Begleitung in Maestro prüfen und anhören.
+**Noch offen ist der vorgeschriebene reale Integrationstest in Maestro.** Die CI bestätigt Build, native Paketstruktur, UI-Simulationen und Engine-Tests, ersetzt aber keine Prüfung in der installierten Maestro-App, keinen Import-/Einfügetest und keinen Hörtest. Deshalb bleibt 3.0.4 unveröffentlicht.
+
+Vor Freigabe auf dem Zielrechner eine kurze deutsche Liedstrophe vertonen. Analyse prüfen; Dialogfrage zu Silben, Wortbetonung und melodischer Bewegung stellen; bei einer KI-Rückfrage antworten; den Text ändern und neu analysieren. Sicherstellen, dass vor dem ausdrücklichen OK keine Komposition startet. Für „Gloria“ über drei Takte prüfen, dass die Silbenanker über genau diese Takte reichen und ein abweichender Entwurf nicht übertragen wird. Danach den bestätigten Entwurf in Maestro einsetzen, Textzuordnung prüfen und anhören.
