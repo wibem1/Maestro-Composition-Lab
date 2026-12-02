@@ -3,7 +3,7 @@
 - Windows-Fensteraufbau reserviert getrennte Layoutzeilen für Menü, WebView2 und Start-/Fehlerstatus.
 - WebView2-Navigationsfehler werden sichtbar im Fenster gemeldet.
 - Ursache des leeren 3.0.4-Fensters auf dem Zielrechner noch nicht unabhängig bestätigt.
-- CI, Paketbau und echter Windows-/Maestro-Praxistest offen; keine Freigabe.
+- CI und Paketbau erfolgreich; echter Windows-/Maestro-Praxistest offen. Keine Freigabe.
 
 # 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
