@@ -1,3 +1,11 @@
+# 3.0.7 — 02. Dezember 2026 · UNGETESTETER Prüfkandidat
+
+- Die Kompositionsanweisung fordert eine am Deutschen orientierte Sprachmelodie, vollständige Textverteilung und das Ende der Gesangslinie mit dem Liedtext.
+- Neue, untextierte Gesangsnoten in Takten nach dem letzten Liedtext werden zurückgewiesen; gebundene Ausklänge bleiben möglich.
+- Regressionstests für überlange Gesangsnachläufe und gebundene Ausklänge ergänzt.
+- CI, Paketbau und erneuter Maestro-Integrationstest stehen aus. Keine Freigabe.
+
+
 # 3.0.6 — 02. Dezember 2026 · Prüfkandidat\n\n- Ursache aus dem Nutzer-Arbeitsstand eingegrenzt: In beiden Strophen wiederholte die KI Liedzeilen in der Textunterlegung. Die Originaltext-Prüfung wies den Entwurf deshalb zurück.\n- Neue Reparatur korrigiert nur die Silbenzuordnung und validiert den vollständigen Liedtext erneut; Noten und Begleitung bleiben erhalten.\n- Fehlerhafte, gespeicherte Entwürfe bleiben nach dem Import für diese Reparatur verfügbar.\n- 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, native Windows-Desktoptests, UI-Simulationen und Windows-/Mac-Paketbau in CI erfolgreich (Lauf 46970995245). Maestro-Integration und Hörprüfung offen. Keine Freigabe.\n\n# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
 - Windows-Fensteraufbau reserviert getrennte Layoutzeilen für Menü, WebView2 und Start-/Fehlerstatus.
