@@ -5,7 +5,10 @@
 - Atemstellen folgen Satzbau und Zeichensetzung; ein Zeilenumbruch ist für sich genommen keine Pause und kein Atemverbot.
 - Versionsnummern von Oberfläche, Mac-App, Windows-App, Test und Paketierung auf 3.0.4 gesetzt.
 - Die Bestätigung für Textlinien prüft jetzt systemweite Angaben sowie Textlinien aller Takte und Systeme; sie war zuvor auf den ersten Takt beschränkt.
-- Maestro-Hostprüfung der Einfügung und automatisierte Prüfungen für 3.0.4 noch offen; keine Freigabe.
+- Liedtextvertontung pausiert nach Analyse; mehrteiliger KI-Dialog berücksichtigt Wünsche vor dem Komponieren.
+- Änderungen am Liedtext erzwingen eine erneute Analyse; erst ausdrückliches Bestätigen startet die Komposition.
+- Textlinienbestätigung umfasst systemweite Angaben sowie Textlinien aller Takte und Systeme.
+- Automatisierte Prüfungen und echter Maestro-Hosttest noch offen; keine Freigabe.
 
 # 3.0.0 — 20. Oktober 2026
 
