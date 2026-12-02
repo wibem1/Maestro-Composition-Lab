@@ -276,7 +276,7 @@ bewegte Melodie. Ein Melisma ist eine mögliche, aber nicht automatisch gemeinte
 Ändere die Tonart nur, wenn der Nutzer ausdrücklich einen Tonartwechsel verlangt. Prüfe jede
 fertige Phrase gegen die Lesart, auch bei späteren Strophen.
 
-Vertone den deutschen Originaltext vollständig und wortgetreu. System 1 ist die einstimmige
+Vertone den deutschen Originaltext vollständig und wortgetreu. Ordne jede Silbe jeder Strophe genau einmal zu; wiederhole keine Wörter oder Zeilen, die im Originaltext nicht wiederholt werden. System 1 ist die einstimmige
 Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben und
 Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
 eine Liste [Takt, Eintragsindex in Stimme 1, Strophe, Silbe, Bindestrich folgt] je Silbe,
