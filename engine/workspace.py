@@ -239,6 +239,23 @@ local function fill(staff,offset,generated,defaultTime)
   assert(m.ticks==expected,'Taktart der erzeugten Musik passt nicht zu Takt '..(offset+bi))
   for _,d in ipairs(bar.dynamics) do m.dynamics:add({tick=d[1],marking=d[2]}) end
  end
+ local assigned = {}
+ for _,row in ipairs(generated.lyrics or {}) do
+  local bar,index,verse,text,hyphen = table.unpack(row)
+  local entry = refs[bar][1][index]
+  assigned[entry] = assigned[entry] or {}
+  table.insert(assigned[entry], {verse=verse, text=text, hyphen=hyphen})
+ end
+ for entry,syllables in pairs(assigned) do
+  entry.lyrics = syllables
+  local stored = entry:raw().lyrics
+  assert(type(stored)=='table' and #stored==#syllables,'Maestro hat die Liedsilben nicht gespeichert')
+  for i,s in ipairs(syllables) do
+   local actual = stored[i]
+   assert(actual.verse==s.verse and actual.text==s.text and actual.hyphen==s.hyphen,
+          'Die gespeicherte Liedsilbe stimmt nicht mit der Vorgabe ueberein')
+  end
+ end
  for _,s in ipairs(generated.slurs) do musicalCommand('slur',{refs[s[1]][s[2]][s[3]],refs[s[4]][s[5]][s[6]]}) end
  writeDirections(generated.directions,function(p)return refs[p[1]][p[2]][p[3]]end)
 end

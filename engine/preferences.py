@@ -79,6 +79,7 @@ def save(data):
         workspace=data.get('workspace',{})
         if isinstance(workspace,dict):
             current['workspace']={'reviseKind':'replace' if workspace.get('reviseKind')=='replace' else 'patch','tasks':{k:str(v)[:20000] for k,v in workspace.get('tasks',{}).items() if k in ('compose','analysis','continue','instruments','revise')},'bars':int(workspace.get('bars',16)),'barCounts':{k:int(v) for k,v in workspace.get('barCounts',{}).items() if k in ('compose','continue')},'ensembles':{}}
+            current['workspace']['lyrics'] = str(workspace.get('lyrics', ''))
             current['workspace']['transitionEnabled']=workspace.get('transitionEnabled') is True
             tail=workspace.get('transitionBars',2)
             current['workspace']['transitionBars']=tail if type(tail)==int and tail in (2,3,4) else 2

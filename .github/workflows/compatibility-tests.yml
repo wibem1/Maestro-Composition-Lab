@@ -17,4 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - run: python -m unittest discover -s engine -p 'test_maestro_compatibility.py' -v
+      - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
+      - run: python -m unittest discover -s engine -p 'test_*.py' -v
+      - run: python engine/selftest.py
+      - run: python -m unittest discover -s macos/mac_tests -v
+      - run: node engine/ui_selftest.js windows
+      - run: node engine/ui_selftest.js mac

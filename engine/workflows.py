@@ -74,8 +74,18 @@ def run(api,body,source):
     mode=body.get('mode')
     if mode not in MODES:raise c.ScoreError('Unbekannter Arbeitsbereich.')
     task=body.get('task','').strip()
-    if not task:raise c.ScoreError('Bitte einen Auftrag eingeben.')
-    instruments=w.ensemble(body.get('ensemble',[])) if mode in ('compose','instruments') else []
+    lyrics = body.get('lyrics', '') if mode == 'compose' else ''
+    verses = c.lyric_verses(lyrics)
+    if not task:
+        if not verses:
+            raise c.ScoreError('Bitte einen Auftrag eingeben.')
+        task = 'Vertone den angegebenen deutschen Liedtext.'
+    ensemble = body.get('ensemble', [])
+    if verses:
+        if not isinstance(ensemble, list):
+            raise c.ScoreError('Ungültige Begleitbesetzung.')
+        ensemble = [{'name': 'Gesang', 'clef': 'treble', 'program': 53}, *ensemble]
+    instruments=w.ensemble(ensemble) if mode in ('compose','instruments') else []
     bars=c.integer(int(body.get('bars',16)),1,1024,'Taktzahl') if mode in ('compose','continue') else (source.get('measure_count',0) if source else 0)
     if mode!='compose':
         if source is None:raise c.ScoreError('Bitte die Partitur zuerst aus Maestro einlesen.')
@@ -92,6 +102,8 @@ def run(api,body,source):
     if mode in ('continue','instruments','revise'):assert_current(api,source,body.get('path',''))
     context=w.ai_context(source) if source else None
     user={'Auftrag':task}
+    if verses:
+        user['Liedtext_Strophen'] = verses
     if body.get('review_context'):user['Vorhandene_Analyse']=body['review_context']
     if context:user['Vorhandene_Partitur']=context
     if mode=='analysis':system=api.SYSTEM+'\nDie Daten enthalten das gesamte Stück als Kontext, mit expliziten staff/bar/layer/tick/IDs, globalen Bögen und selected_ids. Bei scope=selection analysiere vorrangig die Auswahl, aber berücksichtige den gesamten musikalischen Zusammenhang. Bei scope=all ist das vollständige Stück enthalten. Zusätzliche leere Vorlagentakte sind keine fehlende Komposition. Unterscheide Partiturlänge und letzten Notentakt. Benenne ein Intervall nicht widersprüchlich.'
@@ -113,16 +125,32 @@ def run(api,body,source):
             user['Anweisung']='Komponiere ausschließlich die zusätzlich gewünschten Instrumente passend zur gesamten vorhandenen Musik. Keine vorhandene Stimme erneut ausgeben. Übernimm den vorhandenen Tempoverlauf; gib keine neuen globalen Tempoangaben oder rit./accel.-Textlinien aus. Übernimm für jeden Takt exakt dessen Taktlänge; nutze time je Takt bei Taktwechseln.'
             user['Neue_Besetzung']=instruments
         else:user['Besetzung']=instruments
+    if verses:
+        system += """
+Vertone den deutschen Originaltext vollständig und wortgetreu. System 1 ist die einstimmige
+Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben
+und Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
+eine Liste [Takt, Eintragsindex in Stimme 1, Strophe, Silbe, Bindestrich folgt] je Silbe,
+alle Nummern ab 1. Beispiel für „Grüße“: [[1,1,1,"Grü",true],[1,2,1,"ße",false]].
+Schreibe Satzzeichen mit. Überspringe Pausen, gehaltene Folgetöne und weitere Noten eines
+Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Strophennummer.
+"""
     reply=api.query_model(body['provider'],body['key'],body['model'],system,json.dumps(user,ensure_ascii=False),body.get('limit',32768),json_output=(mode!='analysis'))
     record={k:v for k,v in reply.items() if k!='answer'}
     record.update(id=uuid.uuid4().hex,mode=mode,task=task,raw_response=reply['answer'],source=copy.deepcopy(source),ensemble=instruments,bars=bars,composition=None,patches=None,replacement=None,revise_kind=revise_kind if mode=='revise' else None,transition_bars=transition_bars,validation_error=None,warnings=[])
+    if verses:
+        record['lyrics'] = lyrics
     try:
         if mode=='analysis':record['answer']=readable(reply['answer'])
         elif mode=='revise':
             if revise_kind=='replace':record['replacement']=r.validate(w.parse_json(reply['answer']),source)
             else:record['patches']=w.patches(w.parse_json(reply['answer']),source)
         else:record['composition']=prepare_score(score_response.decode(reply['answer'],record['warnings']),mode,source,instruments,bars,transition_bars,record['warnings'])
-    except (ValueError,TypeError,KeyError,IndexError) as e:record['validation_error']=str(e)
+        if verses:
+            c.check_song_text(record['composition'], lyrics)
+    except (ValueError,TypeError,KeyError,IndexError) as e:
+        record['validation_error']=str(e)
+        record['composition']=None
     record['saved_path']=api.save_composition(record)
     return record
 
@@ -167,6 +195,7 @@ def repair(api, record, body):
     revised['staves'][si]['bars'][bi]['voices'][vi]=corrected
     warnings=[]
     validated=prepare_score(revised,record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),warnings)
+    c.check_song_text(validated, record.get('lyrics', ''))
     result=copy.deepcopy(record)
     result.update(id=uuid.uuid4().hex,composition=validated,validation_error=None,warnings=warnings,
                   raw_response=json.dumps(revised,ensure_ascii=False),repair_of=record['id'],
@@ -232,6 +261,7 @@ def load(api,text,save=True):
                 record['composition']=prepare_score(score_response.decode(record['raw_response'],record['warnings']),record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),record['warnings'])
                 record['recovery']={'previous_error':record['validation_error'],'version':api.VERSION}
             else:record['composition']=c.validate(record['composition'])
+            c.check_song_text(record['composition'], record.get('lyrics', ''))
             if record['mode']=='continue' and record.get('transition_bars'):
                 record['composition']=t.validate(record['composition'],record['source'],record['transition_bars'],record['bars'])
         # A saved successful operation must not be replayed onto the same source.
