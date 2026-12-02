@@ -503,12 +503,16 @@ def load(api,text,save=True):
                 record['warnings']=[]
                 try:
                     candidate=prepare_score(score_response.decode(record['raw_response'],record['warnings']),record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),record['warnings'])
-                    c.check_song_text(candidate, record.get('lyrics', ''))
                     if 'prosody' in record:
+                        # Verify the original text-to-analysis binding before deciding whether
+                        # only the generated syllable mapping is invalid.
                         prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
-                        prosody.check_setting(candidate, record['prosody'])
                         if record.get('setting_constraints'):
                             record['setting_constraints']=validate_setting_constraints(record['setting_constraints'],record['lyrics'],record['prosody'],record['bars'])
+                    c.check_song_text(candidate, record.get('lyrics', ''))
+                    if 'prosody' in record:
+                        prosody.check_setting(candidate, record['prosody'])
+                        if record.get('setting_constraints'):
                             check_lyric_spans(candidate,record['prosody'],record['setting_constraints'])
                     if record['mode']=='continue' and record.get('transition_bars'):
                         candidate=t.validate(candidate,record['source'],record['transition_bars'],record['bars'])
