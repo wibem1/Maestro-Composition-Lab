@@ -72,6 +72,19 @@ class LyricsRepairTests(unittest.TestCase):
         self.assertEqual(api.saved[-1]['raw_response'], result['raw_response'])
         self.assertNotIn('secret', json.dumps(result))
 
+    def test_load_preserves_invalid_lyrics_draft_for_repair(self):
+        api = FakeAPI({'lyrics': []})
+        record = self.make_record()
+        body = json.dumps(record, ensure_ascii=False)
+        with patch.object(workflows.w, 'ensemble', return_value=[{'name': 'Gesang', 'clef': 'treble'}]), \
+             patch.object(workflows.prosody, 'check_setting'):
+            loaded = workflows.load(api, body)
+        self.assertIsNone(loaded['composition'])
+        self.assertEqual(loaded['validation_error'],
+                         'Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe 1.')
+        self.assertEqual(json.loads(loaded['raw_response'])['staves'][0]['lyrics'],
+                         score_with_bad_lyrics()['staves'][0]['lyrics'])
+
     def test_rejects_bad_repair_and_keeps_original(self):
         api = FakeAPI({'lyrics': [[1, 1, 1, 'Gu', True], [1, 2, 1, 'ten', False],
                                   [1, 3, 1, 'Tagg', False]]})
