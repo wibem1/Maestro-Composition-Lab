@@ -1,7 +1,7 @@
 Prüfstand 02.12.2026 — 3.0.4
 
-**Prüfkandidat, keine Freigabe.** Die Änderungen an Liedtextanalyse, Oberflächen und Versionsangaben sind noch nicht automatisiert geprüft. Kein Build, keine Anbieteranfrage und kein nativer Maestro-Hosttest wurden für 3.0.4 ausgeführt.
+**Prüfkandidat, keine Freigabe.** Die Erweiterung für Liedtextanalyse, mehrteiligen KI-Dialog, erneute Analyse nach Textänderungen, ausdrückliche Kompositionsfreigabe und Textlinienbestätigung wurde noch nicht automatisiert geprüft. Kein Build und kein nativer Maestro-Hosttest für diesen Quellstand.
 
 Der letzte dokumentierte Stand 3.0.3 bestand fünf Liedtexttests mit vorgegebenen Modellantworten und Lua 5.4 sowie beide UI-Ablaufsimulationen. Das prüft nicht die Qualität realer Modellantworten, Maestro-Import, Aussprache oder musikalische Wirkung. Diese Punkte benötigen CI und einen Hörtest in Maestro.
 
-Vor Freigabe: GitHub Actions für Quellstand 3.0.4 erfolgreich ausführen; anschließend unter macOS oder Windows eine kurze deutsche Liedstrophe mit Maestro vertonen, als Maestro-Datei prüfen und Silben, Wortakzent, Phrasierung und Begleitung anhören.
+Vor Freigabe: GitHub Actions für Quellstand 3.0.4 erfolgreich ausführen; anschließend unter macOS oder Windows eine kurze deutsche Liedstrophe vertonen. Dialogfragen zu einer konkreten Silbe, Melisma und Wortbetonung stellen; eine Textänderung mit neuer Analyse auslösen; prüfen, dass vor dem ausdrücklichen OK keine Komposition startet. Danach Einfügung, Liedtext und Begleitung in Maestro prüfen und anhören.
