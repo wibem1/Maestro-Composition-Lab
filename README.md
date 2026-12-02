@@ -4,7 +4,7 @@ Unter **Neu komponieren → Deutschen Liedtext vertonen** den Originaltext einf�
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
-**Prüfkandidat, noch keine Freigabe.** 3.0.6 ergänzt eine Reparatur für falsche Liedsilben-Zuordnungen. Dabei bleiben alle erzeugten Noten unverändert. Ein fehlerhafter Arbeitsstand lässt sich nach dem Import weiter reparieren. Zusätzlich enthält die Version die Windows-Fensterkorrektur aus 3.0.5. CI, Paketbau und der Praxistest mit Maestro stehen noch aus.
+**Prüfkandidat, noch keine Freigabe.** 3.0.6 ergänzt eine Reparatur für falsche Liedsilben-Zuordnungen. Dabei bleiben alle erzeugten Noten unverändert. Ein fehlerhafter Arbeitsstand lässt sich nach dem Import weiter reparieren. Zusätzlich enthält die Version die Windows-Fensterkorrektur aus 3.0.5. CI und Paketbau sind erfolgreich. Der Test der reparierten Silbenzuordnung und das Einsetzen in Maestro stehen noch aus.
 
 - [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
 - [Teststand und Einschränkungen](TESTSTAND.txt)
