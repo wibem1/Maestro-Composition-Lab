@@ -1,5 +1,7 @@
 Prüfstand 02.12.2026 — 3.0.5
 
+Änderungsstand: Draft-PR [#3](https://github.com/wibem1/Maestro-Composition-Lab/pull/3), Quellcode aus Commit `63332cd`.
+
 **UNGETESTETER Prüfkandidat. Keine Freigabe.** Der Nutzer meldete beim Start des Windows-Prüfpakets 3.0.4 ein leeres Fenster ohne Menü oder Ladeanzeige. Ein Screenshot belegt das Erscheinungsbild; ein Start-/WebView2-Log liegt nicht vor.
 
 Die Windows-Oberfläche wurde auf getrennte Layoutzeilen für Menü, WebView2 und Status-/Fehleranzeige umgestellt. Die Statuszeile soll einen Navigationsfehler einschließlich WebView2-Fehlerstatus zeigen. CI, Paketbau und erneuter Start auf dem betroffenen Rechner stehen noch aus. Der Codebefund zu überlappenden Dock-Fill-Steuerelementen ist eine plausible Ursache, keine bestätigte Diagnose.
