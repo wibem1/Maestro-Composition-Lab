@@ -6,7 +6,7 @@
 - Versionsnummern von Oberfläche, Mac-App, Windows-App, Test und Paketierung auf 3.0.4 gesetzt.
 - Die Bestätigung für Textlinien prüft jetzt systemweite Angaben sowie Textlinien aller Takte und Systeme; sie war zuvor auf den ersten Takt beschränkt.
 - Liedtextvertonung pausiert nach Analyse; der mehrteilige Dialog klärt Wünsche und Rückfragen vor dem Komponieren.
-- Bewegte Melodie über mehrere Silben und Takte wird von Melisma und Tonartwechsel unterschieden.
+- Bewegte Melodie über mehrere Silben und Takte wird von Melisma und Tonartwechsel unterschieden; konkrete Wortspannen werden im Partiturentwurf geprüft.
 - Änderungen am Liedtext erzwingen eine erneute Analyse; eine offene KI-Rückfrage sperrt die Freigabe. Erst ausdrückliches Bestätigen startet die Komposition.
 - Automatisierte Prüfungen und echter Maestro-Hosttest noch offen; keine Freigabe.
 
