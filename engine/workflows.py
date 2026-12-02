@@ -498,24 +498,41 @@ def load(api,text,save=True):
         else:
             if record['mode']!='compose':w.validate_source(record['source'])
             if record['mode'] in ('compose','continue','instruments') and record.get('validation_error') and record.get('composition') is None:
-                # Revalidate the saved model answer locally, without another AI call.
-                # All musical checks and the original source binding still apply.
+                # Preserve invalid but intact drafts so supported repairs remain available after import.
+                previous_error=record['validation_error']
                 record['warnings']=[]
-                record['composition']=prepare_score(score_response.decode(record['raw_response'],record['warnings']),record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),record['warnings'])
-                record['recovery']={'previous_error':record['validation_error'],'version':api.VERSION}
-            else:record['composition']=c.validate(record['composition'])
-            c.check_song_text(record['composition'], record.get('lyrics', ''))
-            if 'prosody' in record:
-                prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
-                prosody.check_setting(record['composition'], record['prosody'])
-                if record.get('setting_constraints'):
-                    record['setting_constraints']=validate_setting_constraints(record['setting_constraints'],record['lyrics'],record['prosody'],record['bars'])
-                    check_lyric_spans(record['composition'],record['prosody'],record['setting_constraints'])
-            if record['mode']=='continue' and record.get('transition_bars'):
-                record['composition']=t.validate(record['composition'],record['source'],record['transition_bars'],record['bars'])
+                try:
+                    candidate=prepare_score(score_response.decode(record['raw_response'],record['warnings']),record['mode'],record.get('source'),record.get('ensemble',[]),record['bars'],record.get('transition_bars',0),record['warnings'])
+                    c.check_song_text(candidate, record.get('lyrics', ''))
+                    if 'prosody' in record:
+                        prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
+                        prosody.check_setting(candidate, record['prosody'])
+                        if record.get('setting_constraints'):
+                            record['setting_constraints']=validate_setting_constraints(record['setting_constraints'],record['lyrics'],record['prosody'],record['bars'])
+                            check_lyric_spans(candidate,record['prosody'],record['setting_constraints'])
+                    if record['mode']=='continue' and record.get('transition_bars'):
+                        candidate=t.validate(candidate,record['source'],record['transition_bars'],record['bars'])
+                except (ValueError,TypeError,KeyError,IndexError) as error:
+                    record['composition']=None
+                    record['validation_error']=str(error)
+                else:
+                    record['composition']=candidate
+                    record['recovery']={'previous_error':previous_error,'version':api.VERSION}
+                    record['validation_error']=None
+            else:
+                record['composition']=c.validate(record['composition'])
+                c.check_song_text(record['composition'], record.get('lyrics', ''))
+                if 'prosody' in record:
+                    prosody.validate(record['prosody'], prosody.source_lines(record['lyrics']))
+                    prosody.check_setting(record['composition'], record['prosody'])
+                    if record.get('setting_constraints'):
+                        record['setting_constraints']=validate_setting_constraints(record['setting_constraints'],record['lyrics'],record['prosody'],record['bars'])
+                        check_lyric_spans(record['composition'],record['prosody'],record['setting_constraints'])
+                if record['mode']=='continue' and record.get('transition_bars'):
+                    record['composition']=t.validate(record['composition'],record['source'],record['transition_bars'],record['bars'])
+                record['validation_error']=None
         # A saved successful operation must not be replayed onto the same source.
         if record['mode']=='compose':record.pop('applied',None);record.pop('inserted_into',None)
-        record['validation_error']=None
     else:
         raw=value.get('edited_data') or (json.dumps(value['composition'],ensure_ascii=False) if value.get('composition') else value.get('raw_response')) or text
         record={'id':uuid.uuid4().hex,'mode':'compose','task':value.get('task',''),'composition':c.parse_composition(raw),'raw_response':raw,'source':None,'provider':value.get('provider','Import'),'model':value.get('model','unbekannt'),'usage':value.get('usage',{}),'validation_error':None}
