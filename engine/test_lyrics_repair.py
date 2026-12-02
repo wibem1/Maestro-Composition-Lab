@@ -63,7 +63,9 @@ class LyricsRepairTests(unittest.TestCase):
             result = workflows.repair(api, record, body)
         self.assertIsNone(result['validation_error'])
         self.assertEqual(result['composition']['staves'][0]['lyrics'], answer['lyrics'])
-        repaired_raw = json.loads(result['raw_response'])\n        self.assertEqual(repaired_raw['staves'][0]['bars'], original_score['staves'][0]['bars'])\n        self.assertEqual(repaired_raw['staves'][1:], original_score['staves'][1:])
+        repaired_raw = json.loads(result['raw_response'])
+        self.assertEqual(repaired_raw['staves'][0]['bars'], original_score['staves'][0]['bars'])
+        self.assertEqual(repaired_raw['staves'][1:], original_score['staves'][1:])
         self.assertEqual(result['repair_of'], 'original')
         self.assertEqual(result['repair_location'], {'kind': 'lyrics'})
         self.assertEqual(record['validation_error'],
