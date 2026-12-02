@@ -4,7 +4,8 @@
 - Analyseprompt fordert kurze, klare Sprache und markiert musikalische Vorschläge ausdrücklich als unverbindlich.
 - Atemstellen folgen Satzbau und Zeichensetzung; ein Zeilenumbruch ist für sich genommen keine Pause und kein Atemverbot.
 - Versionsnummern von Oberfläche, Mac-App, Windows-App, Test und Paketierung auf 3.0.4 gesetzt.
-- Automatisierte Prüfungen und realer Maestro-Hörtest für 3.0.4 noch offen; keine Freigabe.
+- Die Bestätigung für Textlinien prüft jetzt systemweite Angaben sowie Textlinien aller Takte und Systeme; sie war zuvor auf den ersten Takt beschränkt.
+- Maestro-Hostprüfung der Einfügung und automatisierte Prüfungen für 3.0.4 noch offen; keine Freigabe.
 
 # 3.0.0 — 20. Oktober 2026
 
