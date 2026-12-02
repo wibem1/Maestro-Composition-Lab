@@ -1,4 +1,4 @@
-Prüfstand 02.12.2026 — 3.0.5
+Prüfstand 02.12.2026 — 3.0.6\n\n**Prüfkandidat; Tests und Paketbau noch offen.** Der Nutzer-Arbeitsstand zeigt eine genaue Ursache: Die KI wiederholte Teile des Liedtextes in beiden Strophen. Die Textprüfung stoppte die Einfügung; der bestehende Reparaturpfad unterstützte nur rhythmische Fehler. 3.0.6 ergänzt die ausschließlich auf Liedsilben begrenzte Reparatur und bewahrt ungültige Arbeitsstände beim Import.\n\nRegressionsprüfungen decken gültige Korrektur, Ablehnung weiterhin fehlerhafter Korrekturen, unveränderte Noten und Import des fehlerhaften Entwurfs ab. GitHub Actions muss diese Änderungen noch ausführen. Echte Maestro-Integration und Hörprüfung sind offen. Keine Freigabe.\n\nPrüfstand 02.12.2026 — 3.0.5
 
 **Automatisierte CI bestanden; reale Fensterprüfung noch offen.** GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831), Programmcommit `8ec9125`, erfolgreich:
 - 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
