@@ -2,7 +2,7 @@
 
 Beim Vertonen eines deutschen Liedtexts hält der Ablauf nach der Analyse an. Die klar gegliederte Analyse bleibt sichtbar; der Nutzer kann den Liedtext ändern. Bei einer Änderung wird vor dem Weiterarbeiten neu analysiert.
 
-Ein mehrteiliger KI-Dialog ermöglicht Fragen und Wünsche zur Umsetzung: Silben können einem einzelnen Ton oder einem Melisma zugeordnet werden; Wortbetonung, Melodieverlauf, Rhythmus, Phrasierung und Begleitung lassen sich besprechen. Die KI antwortet auf jeden Beitrag und bezieht den bisherigen Dialog in den Kompositionsauftrag ein. Erst die ausdrückliche Bestätigung „Analyse bestätigen und komponieren“ startet die Vertonung.
+Ein mehrteiliger KI-Dialog ermöglicht Fragen und Wünsche zur Umsetzung: Silben können einem einzelnen Ton oder einem Melisma zugeordnet werden; eine bewegte Melodie kann sich über mehrere Silben und Takte entfalten. Die KI unterscheidet dies von einem Tonartwechsel, antwortet auf jeden Beitrag und bezieht den bisherigen Dialog in den Kompositionsauftrag ein. Wenn eine wichtige Vorgabe unklar ist, stellt sie eine Rückfrage und sperrt die Freigabe, bis der Nutzer geantwortet hat. Erst die ausdrückliche Bestätigung „Analyse bestätigen und komponieren“ startet die Vertonung.
 
 Der Konsolenfehler bei der Bestätigung der Textlinie „rit.“ wurde ebenfalls adressiert: Die Prüfung sucht nun systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
 
