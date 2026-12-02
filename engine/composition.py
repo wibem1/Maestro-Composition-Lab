@@ -69,7 +69,7 @@ def validate(c, warnings=None):
     n_bars=None;total=0
     for si,staff in enumerate(staves,1):
         if not isinstance(staff,dict):raise ScoreError('Ungültiges System.')
-        if set(staff)-{'name','clef','bars','slurs','program','directions'}:raise ScoreError('Nicht unterstützte Systemfelder.')
+        if set(staff)-{'name','clef','bars','slurs','program','directions','lyrics'}:raise ScoreError('Nicht unterstützte Systemfelder.')
         name=staff.get('name');clef=staff.get('clef')
         if not isinstance(name,str) or not name.strip() or len(name)>120 or not isinstance(clef,str) or clef not in CLEFS:raise ScoreError('Name oder Schlüssel in System '+str(si)+' ungültig.')
         bars=staff.get('bars')
@@ -141,10 +141,70 @@ def validate(c, warnings=None):
                 if warnings is None:raise
                 warnings.append(f'System {si}, Phrasierungsbogen {number} ausgelassen: {error} Noten bleiben unverändert.')
         if 'directions' in staff:out['directions']=expression.staff_directions({**out,'directions':staff['directions']},warnings=warnings,staff_number=si)
+        if 'lyrics' in staff:
+            out['lyrics'] = validate_lyrics(out, staff['lyrics'])
         result['staves'].append(out)
     for bi in range(n_bars):
         if len({tuple(st['bars'][bi].get('time',meter)) for st in result['staves']})!=1:raise ScoreError('Taktarten der Systeme stimmen nicht überein.')
     return result
+
+def validate_lyrics(staff, rows):
+    """Check note anchors and keep syllables in sung order."""
+    if not isinstance(rows, list):
+        raise ScoreError('lyrics muss eine Liste von Silben sein.')
+    anchors = {}
+    tied_in = False
+    for bar, measure in enumerate(staff['bars'], 1):
+        for index, event in enumerate(measure['voices'][0], 1):
+            if len(event[1]) == 1 and not tied_in:
+                anchors[bar, index] = True
+            tied_in = event[3]
+
+    placed = {}
+    for row in rows:
+        if not isinstance(row, list) or len(row) != 5:
+            raise ScoreError('Liedsilbe erwartet [Takt, Eintrag, Strophe, Text, Bindestrich].')
+        bar, index, verse, text, hyphen = row
+        if type(bar) != int or type(index) != int or (bar, index) not in anchors:
+            raise ScoreError('Liedsilbe muss auf einem neu angeschlagenen Einzelton in Stimme 1 liegen.')
+        integer(verse, 1, 6, 'Strophe')
+        if not isinstance(text, str) or not text or not text.isprintable() or any(ch.isspace() for ch in text):
+            raise ScoreError('Eine Liedsilbe muss Text ohne Leerzeichen enthalten.')
+        if type(hyphen) != bool or (bar, index, verse) in placed:
+            raise ScoreError('Ungültige Worttrennung oder doppelte Silbe an einer Note.')
+        placed[bar, index, verse] = list(row)
+    result = [placed[key] for key in sorted(placed)]
+    for verse in {row[2] for row in result}:
+        last = next(row for row in reversed(result) if row[2] == verse)
+        if last[4]:
+            raise ScoreError(f'Das letzte Wort in Strophe {verse} ist unvollständig.')
+    return result
+
+
+def lyric_verses(text):
+    if not isinstance(text, str):
+        raise ScoreError('Liedtext muss Text sein.')
+    verses = re.split(r'\n\s*\n', text.strip().replace('\r\n', '\n').replace('\r', '\n'))
+    if len(verses) > 6:
+        raise ScoreError('Maestro unterstützt bis zu sechs Strophen.')
+    return [' '.join(verse.split()) for verse in verses if verse.strip()]
+
+
+def check_song_text(score, original):
+    verses = lyric_verses(original)
+    if not verses:
+        return
+    if any(staff.get('lyrics') for staff in score['staves'][1:]):
+        raise ScoreError('Liedsilben gehören ausschließlich in das Gesangssystem.')
+    sung = [''] * len(verses)
+    for _, _, verse, text, hyphen in score['staves'][0].get('lyrics', []):
+        if verse > len(verses):
+            raise ScoreError(f'Unerwartete Strophe {verse}.')
+        sung[verse - 1] += text + ('' if hyphen else ' ')
+    for number, (actual, expected) in enumerate(zip(sung, verses), 1):
+        if actual.rstrip() != expected:
+            raise ScoreError(f'Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe {number}.')
+
 
 def lua_quote(s):
     out='"'

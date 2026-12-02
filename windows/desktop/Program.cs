@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace MaestroDesktop {
  static class Program {
-  public const string Version="3.0.0";
+  public const string Version="3.0.3";
   public static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
   public static readonly string Data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Maestro-Composition-Lab");
   public static readonly JavaScriptSerializer Json=new JavaScriptSerializer { MaxJsonLength=32000000 };
@@ -80,7 +80,7 @@ namespace MaestroDesktop {
    display.DropDownItems.Add("Verkleinern",null,(s,e)=>view.ZoomFactor=Math.Max(0.6,view.ZoomFactor-0.1));
    display.DropDownItems.Add("Originalgröße",null,(s,e)=>view.ZoomFactor=1);
    var help=new ToolStripMenuItem("Hilfe");help.DropDownItems.Add("Diagnose speichern …",null,async(s,e)=>await SaveDiagnostics());
-   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n20.10.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
+   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n02.12.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
    menu.Items.AddRange(new ToolStripItem[]{file,display,help});return menu;
   }
   async Task StartAsync() {

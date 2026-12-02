@@ -1,0 +1,25 @@
+name: Maestro compatibility regression
+on:
+  push:
+    branches: [dev/maestro-compatibility]
+    paths:
+      - 'engine/**'
+      - '.github/workflows/compatibility-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
+      - run: python -m unittest discover -s engine -p 'test_*.py' -v
+      - run: python engine/selftest.py
+      - run: python -m unittest discover -s macos/mac_tests -v
+      - run: node engine/ui_selftest.js windows
+      - run: node engine/ui_selftest.js mac
