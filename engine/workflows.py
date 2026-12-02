@@ -513,6 +513,8 @@ def load(api,text,save=True):
                     if record['mode']=='continue' and record.get('transition_bars'):
                         candidate=t.validate(candidate,record['source'],record['transition_bars'],record['bars'])
                 except (ValueError,TypeError,KeyError,IndexError) as error:
+                    if not str(error).startswith('Die zugeordneten Silben ergeben nicht den vollständigen Originaltext von Strophe '):
+                        raise
                     record['composition']=None
                     record['validation_error']=str(error)
                 else:
