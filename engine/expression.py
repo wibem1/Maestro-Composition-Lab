@@ -171,6 +171,17 @@ local function writeDirections(directions,resolve)
     twoOctavesUp='octaves',twoOctavesDown='octaves',text='texts'})[command]
   local function writtenItems()
    if command=='tempoMark' or (command=='text' and d.category=='tempo') then return items(score.systemTexts) end
+   if command=='textLine' then
+    -- Maestro may store text lines above a system or on a measure.
+    -- Check both locations so the post-write check matches Maestro's storage.
+    local result=items(score.systemTexts)
+    for _,staff in ipairs(score.staves) do
+     for _,measure in ipairs(staff.measures) do
+      for _,line in ipairs(items(measure.textLines)) do result[#result+1]=line end
+     end
+    end
+    return result
+   end
    if command=='glissando' or command=='wavyGlissando' then return items(score.glissandos) end
    return collection and items(first.measure[collection]) or nil
   end
