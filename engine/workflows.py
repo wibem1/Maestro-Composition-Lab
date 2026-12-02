@@ -276,6 +276,17 @@ bewegte Melodie. Ein Melisma ist eine mögliche, aber nicht automatisch gemeinte
 Ändere die Tonart nur, wenn der Nutzer ausdrücklich einen Tonartwechsel verlangt. Prüfe jede
 fertige Phrase gegen die Lesart, auch bei späteren Strophen.
 
+Die Gesangslinie muss aus deutscher Sprachmelodie entstehen: Betone die analysierten Wort- und
+Satzakzente hörbar, führe unbetonte Silben musikalisch leichter und vermeide englisch wirkende
+Betonungsmuster. Verteile den gesamten Originaltext jeder Strophe vollständig und in Reihenfolge
+auf eine natürliche, singbare Melodie. Nutze die vorgegebene Taktzahl als Obergrenze für den
+Gesang: Der letzte Textabschnitt muss musikalisch schlüssig enden; danach dürfen in der
+Gesangsstimme keine neuen Noten mehr beginnen. Verwende dort nur Pausen oder gebundene
+Ausklänge. Ein Instrumentalnachspiel darf ausschließlich in den Begleitstimmen stehen.
+Verlängere die Gesangsmelodie nicht mit Noten ohne Text, nur um alle Takte zu füllen. Wenn
+Silbenzahl, Betonung oder gewünschte Wortspannen nicht in die gewählte Taktzahl passen, plane
+eine passende kürzere Melodie oder frage nach, statt Textstellen auszulassen oder anzuhängen.
+
 Vertone den deutschen Originaltext vollständig und wortgetreu. Ordne jede Silbe jeder Strophe genau einmal zu; wiederhole keine Wörter oder Zeilen, die im Originaltext nicht wiederholt werden. System 1 ist die einstimmige
 Gesangsmelodie. Richte Taktbetonung, Tonlänge und Phrasierung an den betonten Wortsilben und
 Satzenden aus. Weitere Systeme begleiten. Gib auf dem ersten System das Feld lyrics aus:
