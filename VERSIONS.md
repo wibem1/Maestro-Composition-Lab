@@ -1,9 +1,16 @@
-# 3.0.4 — 02. Dezember 2026 · Prüfkandidat
+# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
+
+- Windows-Fensteraufbau reserviert getrennte Layoutzeilen für Menü, WebView2 und Start-/Fehlerstatus.
+- WebView2-Navigationsfehler werden sichtbar im Fenster gemeldet.
+- Ursache des leeren 3.0.4-Fensters auf dem Zielrechner noch nicht unabhängig bestätigt.
+- CI, Paketbau und echter Windows-/Maestro-Praxistest offen; keine Freigabe.
+
+# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
 - Liedtextanalyse in beiden Oberflächen verständlich beschriftet; Legende erläutert Silbentrennung und vermutete Betonung.
 - Analyseprompt fordert kurze, klare Sprache und markiert musikalische Vorschläge ausdrücklich als unverbindlich.
 - Atemstellen folgen Satzbau und Zeichensetzung; ein Zeilenumbruch ist für sich genommen keine Pause und kein Atemverbot.
-- Versionsnummern von Oberfläche, Mac-App, Windows-App, Test und Paketierung auf 3.0.4 gesetzt.
+- Versionsnummern von Oberfläche, Mac-App, Windows-App, Test und Paketierung auf 3.0.5 gesetzt.
 - Die Bestätigung für Textlinien prüft jetzt systemweite Angaben sowie Textlinien aller Takte und Systeme; sie war zuvor auf den ersten Takt beschränkt.
 - Liedtextvertonung pausiert nach Analyse; der mehrteilige Dialog klärt Wünsche und Rückfragen vor dem Komponieren.
 - Bewegte Melodie über mehrere Silben und Takte wird von Melisma und Tonartwechsel unterschieden; konkrete Wortspannen werden im Partiturentwurf geprüft.

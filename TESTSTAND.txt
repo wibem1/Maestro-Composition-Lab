@@ -1,13 +1,7 @@
-Prüfstand 02.12.2026 — 3.0.4
+Prüfstand 02.12.2026 — 3.0.5
 
-**CI bestanden; Prüfkandidat, noch keine Freigabe.** GitHub Actions Lauf [46912008235](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235), Quellcommit `896fc0e`, ist vollständig erfolgreich:
-- 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
-- Windows- und Mac-UI-Ablaufsimulationen
-- Windows-Desktoptests und Paketbau
-- Mac-Paketbau, Bundleprüfung und gebündelte Laufzeit für Intel und Apple Silicon
+**UNGETESTETER Prüfkandidat. Keine Freigabe.** Der Nutzer meldete beim Start des Windows-Prüfpakets 3.0.4 ein leeres Fenster ohne Menü oder Ladeanzeige. Ein Screenshot belegt das Erscheinungsbild; ein Start-/WebView2-Log liegt nicht vor.
 
-Die CI fand und korrigierte veraltete Versionsassertionen, eine veraltete UI-Testannahme zum früheren automatischen Einsetzen sowie fehlende Start- und Dialoghandler in der Mac-Oberfläche. Die gebauten Pakete sind verfügbar als Actions-Artefakte für [Windows](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235), [Mac Intel](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235) und [Mac Apple Silicon](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235).
+Die Windows-Oberfläche wurde auf getrennte Layoutzeilen für Menü, WebView2 und Status-/Fehleranzeige umgestellt. Die Statuszeile soll einen Navigationsfehler einschließlich WebView2-Fehlerstatus zeigen. CI, Paketbau und erneuter Start auf dem betroffenen Rechner stehen noch aus. Der Codebefund zu überlappenden Dock-Fill-Steuerelementen ist eine plausible Ursache, keine bestätigte Diagnose.
 
-**Noch offen ist der vorgeschriebene reale Integrationstest in Maestro.** Die CI bestätigt Build, native Paketstruktur, UI-Simulationen und Engine-Tests, ersetzt aber keine Prüfung in der installierten Maestro-App, keinen Import-/Einfügetest und keinen Hörtest. Deshalb bleibt 3.0.4 unveröffentlicht.
-
-Vor Freigabe auf dem Zielrechner eine kurze deutsche Liedstrophe vertonen. Analyse prüfen; Dialogfrage zu Silben, Wortbetonung und melodischer Bewegung stellen; bei einer KI-Rückfrage antworten; den Text ändern und neu analysieren. Sicherstellen, dass vor dem ausdrücklichen OK keine Komposition startet. Für „Gloria“ über drei Takte prüfen, dass die Silbenanker über genau diese Takte reichen und ein abweichender Entwurf nicht übertragen wird. Danach den bestätigten Entwurf in Maestro einsetzen, Textzuordnung prüfen und anhören.
+Vor Freigabe: CI und Windows-Paketierung erfolgreich ausführen; Paket auf dem betroffenen Windows-Rechner starten und prüfen, dass Menü und Oberfläche erscheinen. Falls der Start fehlschlägt, Text der sichtbaren Statuszeile und `%LOCALAPPDATA%\\Maestro-Composition-Lab\\Letzter-Startfehler.txt` sichern. Danach in Maestro mit einer neuen leeren Testpartitur Liedtextanalyse, Dialogantwort, Textänderung mit erneuter Analyse, Sperre bis zum ausdrücklichen OK und „Gloria“ über genau drei Takte prüfen. Eingefügte Partitur anhören. Keine Veröffentlichung vor diesem Integrationstest.

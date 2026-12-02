@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace MaestroDesktop {
  static class Program {
-  public const string Version="3.0.4";
+  public const string Version="3.0.5";
   public static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
   public static readonly string Data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Maestro-Composition-Lab");
   public static readonly JavaScriptSerializer Json=new JavaScriptSerializer { MaxJsonLength=32000000 };
@@ -56,7 +56,7 @@ namespace MaestroDesktop {
  }
  sealed class MainWindow : Form {
   readonly WebView2 view=new WebView2 { Dock=DockStyle.Fill,DefaultBackgroundColor=Color.FromArgb(237,241,240) };
-  readonly Label loading=new Label { Dock=DockStyle.Fill,Text="Maestro Composition Lab wird gestartet …",TextAlign=ContentAlignment.MiddleCenter,Font=new Font("Segoe UI",13) };
+  readonly Label loading=new Label { Dock=DockStyle.Fill,AutoSize=false,Text="Maestro Composition Lab wird gestartet …",TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(10,0,10,0),Font=new Font("Segoe UI",9) };
   readonly BackendSession backend=new BackendSession(Program.Data);
   readonly OwnedProcessJob job=new OwnedProcessJob();
   bool ready,closing,closed,allowClose;
@@ -64,7 +64,17 @@ namespace MaestroDesktop {
   public MainWindow() {
    Text="Maestro Composition Lab";MinimumSize=new Size(760,580);Size=new Size(1180,850);StartPosition=FormStartPosition.CenterScreen;
    Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-   Controls.Add(view);Controls.Add(loading);Controls.Add(BuildMenu());MainMenuStrip=Controls.OfType<MenuStrip>().First();
+   var menu=BuildMenu();
+   var shell=new TableLayoutPanel { Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Margin=Padding.Empty,Padding=Padding.Empty };
+   shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
+   shell.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+   shell.RowStyles.Add(new RowStyle(SizeType.Percent,100));
+   shell.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+   menu.Dock=DockStyle.Fill;menu.Margin=Padding.Empty;
+   view.Dock=DockStyle.Fill;
+   loading.Dock=DockStyle.Fill;loading.Height=26;loading.Margin=Padding.Empty;
+   shell.Controls.Add(menu,0,0);shell.Controls.Add(view,0,1);shell.Controls.Add(loading,0,2);
+   Controls.Add(shell);MainMenuStrip=menu;
    backend.OnStarted=job.Own;
    RestoreBoundsFromFile();Shown+=async(s,e)=>await StartAsync();FormClosing+=ClosingAsync;
    FormClosed+=(s,e)=>{closed=true;backend.Dispose();job.Dispose();};
@@ -103,12 +113,12 @@ namespace MaestroDesktop {
     };
     view.NavigationCompleted+=(s,e)=>{
      if(e.IsSuccess){ready=true;loading.Visible=false;}
-     else {loading.Text="Die Oberfläche konnte nicht geladen werden. Bitte die App neu starten.";}
+     else {loading.Visible=true;loading.Text="Oberfläche nicht geladen ("+e.WebErrorStatus+"). Bitte die App neu starten.";}
     };
     view.Source=backend.Address;
    }catch(WebView2RuntimeNotFoundException){
-    loading.Text="Die Microsoft WebView2-Runtime fehlt. Bitte die Evergreen Runtime von Microsoft installieren.\nhttps://developer.microsoft.com/microsoft-edge/webview2/";
-   }catch(Exception e){if(!closed&&!closing){loading.Text="Start fehlgeschlagen: "+e.Message;Program.ReportError(e);}}
+    loading.Visible=true;loading.Text="Die Microsoft WebView2-Runtime fehlt. Bitte die Evergreen Runtime von Microsoft installieren.\nhttps://developer.microsoft.com/microsoft-edge/webview2/";
+   }catch(Exception e){if(!closed&&!closing){loading.Visible=true;loading.Text="Start fehlgeschlagen: "+e.Message;Program.ReportError(e);}}
   }
   bool IsOwnPage(string value) { return Uri.TryCreate(value,UriKind.Absolute,out var u)&&backend.Address!=null&&u.Scheme=="http"&&u.Host=="127.0.0.1"&&u.Port==backend.Address.Port; }
   async Task<bool> IsBusy() {

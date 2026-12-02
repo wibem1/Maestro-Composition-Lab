@@ -1,14 +1,20 @@
-# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.4
+# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.5
 
-**Arbeitszweig:** `fix/song-analysis-readable-3.0.4`, abgeleitet von `main`.
+**Arbeitszweig:** `fix/windows-blank-start-3.0.5`, auf Basis des 3.0.4-Prüfstands.
 
-Die Liedtextanalyse ist verständlicher gegliedert: Gesamtdeutung, Silbentrennung mit vermuteter Betonung, Sprachfluss und Vertonungsidee erscheinen getrennt. Beim Vertonen hält der Ablauf danach an. Der Nutzer kann den Text bearbeiten und in einem mehrteiligen Dialog mit der KI über Silben-Noten-Zuordnung, Betonung, melodische Bewegung und Begleitung sprechen. Der Dialog unterscheidet eine bewegte Tonfolge von einem Tonartwechsel. Bei wichtigen Unklarheiten stellt die KI eine Rückfrage; diese muss beantwortet werden, bevor die Komposition freigegeben werden kann. Konkrete Wortspannen, etwa „Gloria“ über drei Takte, werden als Vorgabe gespeichert und nach der Komposition an den gesetzten Silben geprüft; bei falscher Taktspanne wird nichts übertragen. Textänderungen erzwingen eine neue Analyse. Erst ein ausdrückliches Bestätigen startet die Komposition.
+## Aktueller Befund
 
-Das Windows-Konsolenprotokoll zeigte zuvor einen vollständigen Abbruch bei der Bestätigung der Textlinie „rit.“. Die Bestätigung prüft nun systemweite Textangaben sowie Textlinien in allen Takten und Systemen.
+Der Nutzer meldete am 02.12.2026 beim Start des Windows-Prüfpakets 3.0.4 ein vollständig leeres Fenster. Im Screenshot sind weder Menü noch Lade-/Fehleranzeige zu sehen. Der Fehler ist auf dem Zielrechner noch nicht unabhängig reproduziert; der reale Start bleibt deshalb der Nutzerbefund.
 
-**Prüfstatus:** GitHub Actions Lauf [46912008235](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46912008235) für Commit `896fc0e` ist erfolgreich: 125 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows- und Mac-UI-Simulationen, Windows-Desktoptests sowie Paketbau und Bundleprüfung für Windows, Intel-Mac und Apple Silicon. Der Ablauf deckte zwei veraltete Versionsassertionen, den angepassten Liedtext-UI-Selbsttest und fehlende Start-/Dialoghandler in der Mac-Oberfläche auf; diese wurden korrigiert. Die CI-Pakete sind Prüfkandidaten, keine Freigabe. Der vorgeschriebene echte Einsatz und Hörtest in Maestro ist noch offen.
+Die Windows-Oberfläche legte zuvor WebView2, Ladeanzeige und Menü als überlappende Dock-Fill-Steuerelemente direkt in dasselbe Formular. Das ist eine plausible Ursache dafür, dass ein fehlgeschlagener WebView2-Start nur als leeres Fenster erscheint. 3.0.5 ordnet Menü, WebView und sichtbare Status-/Fehlerzeile in getrennte Tabellenlayout-Zeilen. Navigationsfehler werden mit WebView2-Fehlerstatus in der Statuszeile gezeigt. Das ist eine gezielte Korrektur der Fensterstruktur; die Ursache auf dem Benutzerrechner ist damit noch nicht bestätigt.
 
-**Nächster Schritt:** Mit einem CI-Paket auf dem Zielrechner eine kurze deutsche Strophe in Maestro prüfen: Analyse lesen, Dialogfrage und KI-Rückfrage beantworten, Text ändern und neu analysieren, vor OK sicherstellen, dass nichts komponiert wird, dann „Gloria“ über genau drei Takte anfordern, bestätigen und die Partitur einfügen. Anschließend Silben, Wortbetonung, Liedtext und Begleitung anhören. Erst nach diesem Integrationstest darf die Version freigegeben werden.
+## Stand 3.0.5
+
+Die bereits in 3.0.4 enthaltene Liedtextanalyse, der pausierende KI-Dialog, die erneute Analyse nach Textänderungen, die Bestätigung vor dem Komponieren und die Prüfung konkreter Wortspannen bleiben enthalten. Die neue Kandidatenfassung erhält eine eigene Versionsnummer. Paketbau, CI und erneuter Starttest in der echten Maestro-Umgebung stehen noch aus. Keine Freigabe.
+
+## Nächster Schritt
+
+3.0.5 über CI bauen und die Windows-Desktoptests ausführen. Anschließend das Paket auf dem Zielrechner starten. Menü und Statuszeile müssen sichtbar sein; bei einem Fehler muss die Statuszeile den Start-/Navigationsfehler anzeigen. Danach die Liedtextanalyse, den Dialog, die ausdrückliche Bestätigung und „Gloria“ über genau drei Takte in Maestro testen.
 
 ---
 ## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
