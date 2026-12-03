@@ -1,10 +1,10 @@
 Prüfstand 03.12.2026 — 3.0.8
 
-**UNGETESTETER Prüfkandidat; keine Freigabe.** Nutzerprotokoll zum leeren Fenster in 3.0.7 meldet `FileNotFoundException` für `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine Abhängigkeit. Die Windows-Paketierung kopierte diese NuGet-Assemblies und den x64 WebView2Loader nicht ausdrücklich. Der frühere CI-Test startete nur den Backenddienst und prüfte den Desktop-Host im `--self-test`, nicht das Hauptfenster.
+**CI-geprüfter Prüfkandidat; echter Start auf dem Nutzerrechner und Maestro-Integration noch offen.** Nutzerprotokoll zum leeren Fenster in 3.0.7 meldet `FileNotFoundException` für `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine Abhängigkeit. Die Windows-Paketierung kopierte diese NuGet-Assemblies und den x64 WebView2Loader nicht ausdrücklich. Der frühere CI-Test startete nur den Backenddienst und prüfte den Desktop-Host im `--self-test`, nicht das Hauptfenster.
 
 3.0.8 kopiert und prüft die WebView2-Dateien. `--ui-self-test` instanziiert das WinForms-Hauptfenster und kontrolliert Menü, WebView2-Control und Statuszeile; der Windows-Paketbau muss diese Prüfung bestehen. Versionsstände von Host, Dienst, UI und Paketen werden auf 3.0.8 vereinheitlicht.
 
-GitHub Actions und Windows-Paketbau für 3.0.8 stehen noch aus. Auch nach erfolgreicher CI ist der Start auf dem Nutzerrechner zu bestätigen. Keine Freigabe.
+GitHub Actions [47113328079](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/47113328079) bestanden: Engine-Tests, Selbsttests, Mac-Hosttests, UI-Simulationen, native Windows-Hosttests, Windows-Paketbau mit WebView2-Dateien und WinForms-UI-Selbsttest sowie Mac Intel- und Apple-Silicon-Paketprüfungen. Der Start auf dem Nutzerrechner ist noch zu bestätigen. Prüfpaket; keine endgültige Freigabe.
 
 ## 3.0.7 — Fehlerbericht
 
