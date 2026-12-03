@@ -1,9 +1,9 @@
-# Maestro Composition Lab 3.0.8 — UNGETESTETER Prüfkandidat
+# Maestro Composition Lab 3.0.8 — CI-geprüfter Prüfkandidat
 
 - Stellt die WebView2 Core- und WinForms-Assemblies und den x64 Loader ausdrücklich im Windows-Paket bereit.
 - Initialisiert das WinForms-Hauptfenster beim Paket-Selbsttest; fehlende UI-Abhängigkeiten stoppen den Build.
 - Versionsangaben von Windows-Host, Dienst, Oberfläche und Paket auf 3.0.8 angeglichen.
-- CI, Paketbau und echter Windows-Start stehen aus. Keine Freigabe.
+- Engine-, Mac- und Windows-CI einschließlich Windows-Paketbau und WinForms-UI-Selbsttest bestanden (Lauf 47113328079). Start auf dem Nutzerrechner noch offen; Prüfpaket, keine endgültige Freigabe.
 
 # Maestro Composition Lab 3.0.7 — gesperrt
 
