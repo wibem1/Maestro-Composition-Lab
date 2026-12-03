@@ -1,9 +1,9 @@
-# 3.0.8 — 03. Dezember 2026 · UNGETESTETER Prüfkandidat
+# 3.0.8 — 03. Dezember 2026 · CI-geprüfter Prüfkandidat
 
 - Windows-Paketierung stellt WebView2 Core, WinForms und den x64 Loader ausdrücklich bereit und prüft deren Vorhandensein.
 - Neuer Windows-UI-Selbsttest initialisiert das Hauptfenster und prüft Menü, WebView2-Control und Statuszeile.
 - Windows-Host, Dienst, UI und Pakete auf 3.0.8 vereinheitlicht.
-- CI, Paketbau und Windows-Integrationstest stehen aus. Keine Freigabe.
+- Vollständige GitHub Actions einschließlich Windows-Paketbau und WinForms-Fensterinitialisierung bestanden (Lauf 47113328079). Start auf dem Nutzerrechner und Maestro-Integration noch offen; Prüfpaket, keine endgültige Freigabe.
 
 # 3.0.7 — 02. Dezember 2026 · gesperrt
 
