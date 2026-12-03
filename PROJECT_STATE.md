@@ -1,20 +1,22 @@
-# Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.7
+# Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.8
 
-**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** 3.0.7 hat einen Nutzerbericht über ein leeres Windows-Fenster; nicht veröffentlichen. Ursache noch nicht belegt.
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** Implementiert, CI noch ausstehend; keine Freigabe.
 
-## Aktueller Windows-Befund
+## Nutzerbefund und Ursache
 
-Der Nutzer meldet, dass das 3.0.7-Prüfpaket erneut ein leeres Fenster zeigt. GitHub Actions Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062) war grün, prüfte aber nur den lokalen Python-Dienst, IPC/Import und den `--self-test` des Hosts. Er instanziierte `MainWindow` nicht und bestätigte nicht, dass WinForms-Menü, Ladeanzeige und WebView2 sichtbar erscheinen. Der CI-Erfolg ist somit kein Nachweis für einen sichtbaren App-Start.
+Der Windows-Startfehler aus 3.0.7 wurde durch das Nutzerprotokoll identifiziert: Beim Erzeugen des Hauptfensters fehlte `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine dazugehörige Assembly. Das Paket enthielt nicht alle benötigten WebView2-Dateien.
 
-Zusätzlicher Versionsfehler: `windows/desktop/MaestroDesktop.csproj`, Oberfläche und Paket heißen 3.0.7, `Program.Version` in `windows/desktop/Program.cs`, der Desktop-Dienst und der native Hosttest melden noch 3.0.6. Es ist nicht belegt, dass diese Abweichung das leere Fenster verursacht.
+Der CI-Test war unzureichend: Er startete den Backend-Dienst, IPC/Import und den Host-\`--self-test\`, instanziierte aber nicht `MainWindow`. Deshalb blieb der fehlende Windows-UI-Verweis unentdeckt. Zusätzlich waren Host und Dienst noch auf Version 3.0.6, obwohl Paket und Oberfläche 3.0.7 hießen.
 
-## Weitere geprüfte Fakten
+## Änderung 3.0.8
 
-Die WinForms-Startlogik zeigt laut Code bei Ausnahmen eine sichtbare Lade-/Fehlermeldung und schreibt `%LOCALAPPDATA%\\Maestro-Composition-Lab\\Letzter-Startfehler.txt`. Bei fehlendem WebView2 meldet sie dies in der Ladezeile. Ein realer Desktop-Start auf dem Nutzerrechner und das dortige Fehlerprotokoll liegen nicht vor.
+Die Windows-Paketierung kopiert jetzt WebView2 Core, WinForms und den x64 Loader ausdrücklich aus dem wiederhergestellten NuGet-Paket und prüft, dass alle Dateien im Paket liegen. Ein neuer `--ui-self-test` initialisiert das echte WinForms-Hauptfenster und prüft Menü, WebView2-Control und Statuszeile; der Build führt ihn vor dem Backendtest aus. Versionsangaben werden auf 3.0.8 vereinheitlicht. Die Liedtextverbesserungen aus 3.0.7 bleiben enthalten.
 
-## Nächster Schritt
+## Prüfung und offene Schritte
 
-Ursache mit dem Startfehlerprotokoll und einem aktuellen Screenshot eingrenzen. Danach die UI-Initialisierung korrigieren, eine echte native Fensterstartprüfung ergänzen und die Windows-Versionen vereinheitlichen. Softwareänderungen erhalten eine neue Versionsnummer. Bis dahin kein neues Paket und keine Freigabe. Der 3.0.7-PR bleibt Draft.
+UNGETESTET: GitHub Actions-Lauf und Paketbau für 3.0.8. Danach muss der Nutzer das neue Windows-Prüfpaket starten und die sichtbare Oberfläche bestätigen. Kein neues Release vor erfolgreichem Windows-Integrationstest.
+
+---
 
 ---
 
