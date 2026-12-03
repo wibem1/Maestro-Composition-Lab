@@ -1,12 +1,12 @@
 # Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.8
 
-**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** Implementiert, CI noch ausstehend; keine Freigabe.
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau bestanden; Zielrechner-Test offen, keine endgültige Freigabe.
 
 ## Nutzerbefund und Ursache
 
 Der Windows-Startfehler aus 3.0.7 wurde durch das Nutzerprotokoll identifiziert: Beim Erzeugen des Hauptfensters fehlte `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine dazugehörige Assembly. Das Paket enthielt nicht alle benötigten WebView2-Dateien.
 
-Der CI-Test war unzureichend: Er startete den Backend-Dienst, IPC/Import und den Host-\`--self-test\`, instanziierte aber nicht `MainWindow`. Deshalb blieb der fehlende Windows-UI-Verweis unentdeckt. Zusätzlich waren Host und Dienst noch auf Version 3.0.6, obwohl Paket und Oberfläche 3.0.7 hießen.
+Der CI-Test war unzureichend: Er startete den Backend-Dienst, IPC/Import und den Host-`--self-test`, instanziierte aber nicht `MainWindow`. Deshalb blieb der fehlende Windows-UI-Verweis unentdeckt. Zusätzlich waren Host und Dienst noch auf Version 3.0.6, obwohl Paket und Oberfläche 3.0.7 hießen.
 
 ## Änderung 3.0.8
 
@@ -14,7 +14,7 @@ Die Windows-Paketierung kopiert jetzt WebView2 Core, WinForms und den x64 Loader
 
 ## Prüfung und offene Schritte
 
-UNGETESTET: GitHub Actions-Lauf und Paketbau für 3.0.8. Danach muss der Nutzer das neue Windows-Prüfpaket starten und die sichtbare Oberfläche bestätigen. Kein neues Release vor erfolgreichem Windows-Integrationstest.
+GitHub Actions [47113328079](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/47113328079) bestanden. Der Windows-Paketbau enthält die WebView2-Abhängigkeiten; der UI-Selbsttest initialisiert das WinForms-Hauptfenster erfolgreich. Als nächstes muss der Nutzer das Prüfpaket auf dem Zielrechner starten und die sichtbare Oberfläche sowie die Maestro-Integration bestätigen. Kein endgültiges Release vor diesem Integrationstest.
 
 ---
 
