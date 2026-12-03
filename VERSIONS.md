@@ -1,9 +1,15 @@
-# 3.0.7 — 02. Dezember 2026 · Prüfkandidat
+# 3.0.8 — 03. Dezember 2026 · UNGETESTETER Prüfkandidat
 
-- Die Kompositionsanweisung richtet die Gesangslinie an deutscher Wort- und Satzbetonung aus, verlangt vollständige Textverteilung und beendet die Gesangslinie mit dem Text.
-- Neue, untextierte Gesangsnoten in Takten nach dem Liedtext werden zurückgewiesen; gebundene Ausklänge bleiben möglich.
-- Regressionstests für überlange Gesangsnachläufe und gebundene Ausklänge ergänzt.
-- GitHub Actions Lauf #82 erfolgreich: 130 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests sowie Windows- und Mac-Paketprüfungen. Echter Maestro-Hörtest offen; keine Freigabe.
+- Windows-Paketierung stellt WebView2 Core, WinForms und den x64 Loader ausdrücklich bereit und prüft deren Vorhandensein.
+- Neuer Windows-UI-Selbsttest initialisiert das Hauptfenster und prüft Menü, WebView2-Control und Statuszeile.
+- Windows-Host, Dienst, UI und Pakete auf 3.0.8 vereinheitlicht.
+- CI, Paketbau und Windows-Integrationstest stehen aus. Keine Freigabe.
+
+# 3.0.7 — 02. Dezember 2026 · gesperrt
+
+- Liedtextkomposition nach deutscher Sprachmelodie und vollständiger Textverteilung nachgeschärft; untextierte Gesangsnoten in Takten nach dem Liedtext werden zurückgewiesen.
+- Nutzerprotokoll belegte im Windows-Paket eine fehlende `Microsoft.Web.WebView2.WinForms`-Assembly oder Abhängigkeit.
+- Vorherige CI prüfte nicht das sichtbare Hauptfenster. Version 3.0.7 ist nicht freigabefähig.
 
 # 3.0.6 — 02. Dezember 2026 · Prüfkandidat\n\n- Ursache aus dem Nutzer-Arbeitsstand eingegrenzt: In beiden Strophen wiederholte die KI Liedzeilen in der Textunterlegung. Die Originaltext-Prüfung wies den Entwurf deshalb zurück.\n- Neue Reparatur korrigiert nur die Silbenzuordnung und validiert den vollständigen Liedtext erneut; Noten und Begleitung bleiben erhalten.\n- Fehlerhafte, gespeicherte Entwürfe bleiben nach dem Import für diese Reparatur verfügbar.\n- 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, native Windows-Desktoptests, UI-Simulationen und Windows-/Mac-Paketbau in CI erfolgreich (Lauf 46970995245). Maestro-Integration und Hörprüfung offen. Keine Freigabe.\n\n# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
