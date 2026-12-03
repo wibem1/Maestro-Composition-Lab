@@ -1,9 +1,14 @@
-Prüfstand 03.12.2026 — Windows-Start 3.0.7
+Prüfstand 03.12.2026 — 3.0.8
 
-**Fehler gemeldet; keine Freigabe.** Der Nutzer berichtet beim Windows-Prüfpaket 3.0.7 erneut ein leeres Fenster. CI-Lauf 46989897062 war erfolgreich, hat jedoch keinen sichtbaren WinForms-/WebView2-Start geprüft. Die Windows-Desktoptests starten den Python-Dienst und testen IPC/Import; `--self-test` umgeht das Hauptfenster.
+**UNGETESTETER Prüfkandidat; keine Freigabe.** Nutzerprotokoll zum leeren Fenster in 3.0.7 meldet `FileNotFoundException` für `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine Abhängigkeit. Die Windows-Paketierung kopierte diese NuGet-Assemblies und den x64 WebView2Loader nicht ausdrücklich. Der frühere CI-Test startete nur den Backenddienst und prüfte den Desktop-Host im `--self-test`, nicht das Hauptfenster.
 
-`Program.Version` und der Dienst melden aktuell noch 3.0.6, während Paket, csproj und Oberfläche 3.0.7 melden. Ursache des leeren Fensters ist ungeklärt. Vor einer weiteren Version Startfehlerprotokoll/Screenshot auswerten, tatsächlichen sichtbaren Windows-Fensterstart testen und alle Versionsangaben vereinheitlichen.
+3.0.8 kopiert und prüft die WebView2-Dateien. `--ui-self-test` instanziiert das WinForms-Hauptfenster und kontrolliert Menü, WebView2-Control und Statuszeile; der Windows-Paketbau muss diese Prüfung bestehen. Versionsstände von Host, Dienst, UI und Paketen werden auf 3.0.8 vereinheitlicht.
 
+GitHub Actions und Windows-Paketbau für 3.0.8 stehen noch aus. Auch nach erfolgreicher CI ist der Start auf dem Nutzerrechner zu bestätigen. Keine Freigabe.
+
+## 3.0.7 — Fehlerbericht
+
+Der Nutzer meldete nach dem grünen Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062) ein leeres Windows-Fenster. Das Protokoll belegte die fehlende WebView2.WinForms-Assembly oder Abhängigkeit. Der CI-Test hatte das Hauptfenster nicht erzeugt. 3.0.7 ist deshalb nicht freigabefähig.
 
 **Automatisierte CI bestanden; reale Fensterprüfung noch offen.** GitHub Actions Lauf [46931446831](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46931446831), Programmcommit `8ec9125`, erfolgreich:
 - 125 Engine-Tests, 14 Selbsttests und 11 Mac-Hosttests
