@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace MaestroDesktop {
  static class Program {
-  public const string Version="3.0.6";
+  public const string Version="3.0.8";
   public static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
   public static readonly string Data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Maestro-Composition-Lab");
   public static readonly JavaScriptSerializer Json=new JavaScriptSerializer { MaxJsonLength=32000000 };
@@ -22,6 +22,7 @@ namespace MaestroDesktop {
   [DllImport("user32.dll")]static extern bool ShowWindow(IntPtr hWnd,int nCmdShow);
   [STAThread] static int Main(string[] args) {
    Directory.CreateDirectory(Data);
+   if(args.Contains("--ui-self-test"))return UiSelfTest();
    if(args.Contains("--self-test"))return SelfTest();
    using(var mutex=new Mutex(true,"Local\\MaestroCompositionLab.Desktop",out bool first)) {
     if(!first) {
@@ -38,6 +39,22 @@ namespace MaestroDesktop {
   public static void ReportError(Exception e) {
    try { File.WriteAllText(Path.Combine(Data,"Letzter-Startfehler.txt"),DateTime.Now.ToString("s")+"\n"+e.GetType().Name+"\n"+e.Message,Encoding.UTF8); }catch{}
    MessageBox.Show(e.Message+"\n\nDiagnose: "+Data,"Maestro Composition Lab",MessageBoxButtons.OK,MessageBoxIcon.Error);
+  }
+  static int UiSelfTest() {
+   try {
+    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+    using(var window=new MainWindow()) {
+     window.CreateControl();window.PerformLayout();
+     var shell=window.Controls.OfType<TableLayoutPanel>().FirstOrDefault();
+     if(shell==null||shell.RowCount!=3)throw new InvalidOperationException("Das Hauptlayout hat nicht drei getrennte Zeilen.");
+     if(window.MainMenuStrip==null||window.MainMenuStrip.Items.Count<3)throw new InvalidOperationException("Das Windows-Menü wurde nicht initialisiert.");
+     if(!(shell.GetControlFromPosition(0,0) is MenuStrip))throw new InvalidOperationException("Menüzeile fehlt.");
+     if(!(shell.GetControlFromPosition(0,1) is WebView2))throw new InvalidOperationException("WebView2-Zeile fehlt.");
+     if(!(shell.GetControlFromPosition(0,2) is Label))throw new InvalidOperationException("Startstatuszeile fehlt.");
+    }
+    Console.WriteLine("PASS: WinForms-Hauptfenster, WebView2-Control, Menü und sichtbare Statuszeile initialisiert.");
+    return 0;
+   }catch(Exception e){Console.Error.WriteLine(e.ToString());return 1;}
   }
   static int SelfTest() {
    try {
