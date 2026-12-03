@@ -11,7 +11,14 @@
 - Nutzerprotokoll belegte im Windows-Paket eine fehlende `Microsoft.Web.WebView2.WinForms`-Assembly oder Abhängigkeit.
 - Vorherige CI prüfte nicht das sichtbare Hauptfenster. Version 3.0.7 ist nicht freigabefähig.
 
-# 3.0.6 — 02. Dezember 2026 · Prüfkandidat\n\n- Ursache aus dem Nutzer-Arbeitsstand eingegrenzt: In beiden Strophen wiederholte die KI Liedzeilen in der Textunterlegung. Die Originaltext-Prüfung wies den Entwurf deshalb zurück.\n- Neue Reparatur korrigiert nur die Silbenzuordnung und validiert den vollständigen Liedtext erneut; Noten und Begleitung bleiben erhalten.\n- Fehlerhafte, gespeicherte Entwürfe bleiben nach dem Import für diese Reparatur verfügbar.\n- 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, native Windows-Desktoptests, UI-Simulationen und Windows-/Mac-Paketbau in CI erfolgreich (Lauf 46970995245). Maestro-Integration und Hörprüfung offen. Keine Freigabe.\n\n# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
+# 3.0.6 — 02. Dezember 2026 · Prüfkandidat
+
+- Ursache aus dem Nutzer-Arbeitsstand eingegrenzt: In beiden Strophen wiederholte die KI Liedzeilen in der Textunterlegung. Die Originaltext-Prüfung wies den Entwurf deshalb zurück.
+- Neue Reparatur korrigiert nur die Silbenzuordnung und validiert den vollständigen Liedtext erneut; Noten und Begleitung bleiben erhalten.
+- Fehlerhafte, gespeicherte Entwürfe bleiben nach dem Import für diese Reparatur verfügbar.
+- 128 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, native Windows-Desktoptests, UI-Simulationen und Windows-/Mac-Paketbau in CI erfolgreich (Lauf 46970995245). Maestro-Integration und Hörprüfung offen. Keine Freigabe.
+
+# 3.0.5 — 02. Dezember 2026 · Prüfkandidat
 
 - Windows-Fensteraufbau reserviert getrennte Layoutzeilen für Menü, WebView2 und Start-/Fehlerstatus.
 - WebView2-Navigationsfehler werden sichtbar im Fenster gemeldet.
