@@ -9,7 +9,16 @@
 
 Der Nutzer meldete ein leeres Windows-Fenster. Das Protokoll belegte eine fehlende WebView2.WinForms-Assembly oder Abhängigkeit. Die grüne CI hatte das Hauptfenster nicht gestartet; 3.0.7 ist nicht freigabefähig.
 
-# Maestro Composition Lab 3.0.6 – Prüfkandidat\n\n- Erkennt den konkreten Fall, in dem die KI Liedtextzeilen wiederholt und dadurch die Silbenzuordnung den Originaltext verfehlt.\n- Repariert ausschließlich die Silbenzuordnung; Noten, Takte und Begleitung bleiben unverändert. Der korrigierte Entwurf wird vollständig erneut geprüft.\n- Ungültige gespeicherte Entwürfe bleiben nach dem Import mit ihrem ursprünglichen Fehler für eine unterstützte Reparatur verfügbar.\n- Enthält die Windows-Fensterkorrektur aus 3.0.5.\n\nDie Arbeitsstanddatei des Nutzers zeigte doppelte Liedzeilen in beiden Strophen. Die ursprüngliche Komposition blieb erhalten. CI-Lauf [46970995245](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46970995245) ist erfolgreich; Windows- und Mac-Pakete wurden gebaut. Keine Freigabe vor Prüfung des reparierten Arbeitsstands und dem Maestro-Integrationstest.\n\n# Maestro Composition Lab 3.0.5 – Prüfkandidat
+# Maestro Composition Lab 3.0.6 – Prüfkandidat
+
+- Erkennt den konkreten Fall, in dem die KI Liedtextzeilen wiederholt und dadurch die Silbenzuordnung den Originaltext verfehlt.
+- Repariert ausschließlich die Silbenzuordnung; Noten, Takte und Begleitung bleiben unverändert. Der korrigierte Entwurf wird vollständig erneut geprüft.
+- Ungültige gespeicherte Entwürfe bleiben nach dem Import mit ihrem ursprünglichen Fehler für eine unterstützte Reparatur verfügbar.
+- Enthält die Windows-Fensterkorrektur aus 3.0.5.
+
+Die Arbeitsstanddatei des Nutzers zeigte doppelte Liedzeilen in beiden Strophen. Die ursprüngliche Komposition blieb erhalten. CI-Lauf [46970995245](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46970995245) ist erfolgreich; Windows- und Mac-Pakete wurden gebaut. Keine Freigabe vor Prüfung des reparierten Arbeitsstands und dem Maestro-Integrationstest.
+
+# Maestro Composition Lab 3.0.5 – Prüfkandidat
 
 - Windows-Fensteraufbau geändert: Menü, WebView2 und Status-/Fehleranzeige liegen in getrennten Layoutzeilen.
 - Fehler beim Laden der Oberfläche zeigen nun den WebView2-Navigationsstatus in einer reservierten Statuszeile.
