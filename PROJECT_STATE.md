@@ -1,18 +1,20 @@
-# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.7
+# Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.7
 
-**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau erfolgreich; Maestro-Hörtest offen, keine Freigabe.
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** 3.0.7 hat einen Nutzerbericht über ein leeres Windows-Fenster; nicht veröffentlichen. Ursache noch nicht belegt.
 
-## Nutzerbefund und konkrete Ursache
+## Aktueller Windows-Befund
 
-Die MusicXML-Datei „Alle Jahre wieder“ weist die vollständige erste Strophe in Takten 3–10 der Gesangsstimme aus. Die Stimme enthält in Takten 11–16 weitere, nicht mit Text versehene Noten. Damit ist der Text selbst vollständig unterlegt, aber die Gesangsmelodie läuft deutlich länger als der Text. Der Nutzer meldet außerdem englisch klingende Aussprache; die MusicXML kann keine auf dem Rechner verfügbare deutsche Maestro-Gesangsstimme auswählen.
+Der Nutzer meldet, dass das 3.0.7-Prüfpaket erneut ein leeres Fenster zeigt. GitHub Actions Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062) war grün, prüfte aber nur den lokalen Python-Dienst, IPC/Import und den `--self-test` des Hosts. Er instanziierte `MainWindow` nicht und bestätigte nicht, dass WinForms-Menü, Ladeanzeige und WebView2 sichtbar erscheinen. Der CI-Erfolg ist somit kein Nachweis für einen sichtbaren App-Start.
 
-## Änderung 3.0.7
+Zusätzlicher Versionsfehler: `windows/desktop/MaestroDesktop.csproj`, Oberfläche und Paket heißen 3.0.7, `Program.Version` in `windows/desktop/Program.cs`, der Desktop-Dienst und der native Hosttest melden noch 3.0.6. Es ist nicht belegt, dass diese Abweichung das leere Fenster verursacht.
 
-Der Generatorprompt verlangt eine Gesangslinie, die deutsche Wort- und Satzbetonung hörbar abbildet, alle Strophen vollständig vertont und nach dem letzten Texttakt keine neuen Gesangsnoten anhängt. Die Prüfung weist neue untextierte Noten in späteren Takten zurück; gebundene Ausklänge bleiben möglich. Ein Instrumentalnachspiel gehört ausschließlich in die Begleitstimmen. Die Prüfung komponiert oder korrigiert nichts nachträglich.
+## Weitere geprüfte Fakten
 
-## Prüfung und offene Schritte
+Die WinForms-Startlogik zeigt laut Code bei Ausnahmen eine sichtbare Lade-/Fehlermeldung und schreibt `%LOCALAPPDATA%\\Maestro-Composition-Lab\\Letzter-Startfehler.txt`. Bei fehlendem WebView2 meldet sie dies in der Ladezeile. Ein realer Desktop-Start auf dem Nutzerrechner und das dortige Fehlerprotokoll liegen nicht vor.
 
-GitHub Actions Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062), Quellcommit `597114e`, erfolgreich: 130 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows-Desktoptests, UI-Simulationen und Paketprüfungen für Windows, Intel-Mac und Apple Silicon. Windows-Prüfpaket SHA-256 `ebffab31e5b4c382f9fbcf3e0be991672767294361edb210738292858231201f`. Ein neuer Maestro-Einfüge- und Hörtest steht aus. Die deutsche Aussprache hängt von der im Maestro-Mixer gewählten Stimme und Liedtextsprache ab; der Scriptgenerator wählt keine Stimme aus. Keine Freigabe bis zum realen Hörtest.
+## Nächster Schritt
+
+Ursache mit dem Startfehlerprotokoll und einem aktuellen Screenshot eingrenzen. Danach die UI-Initialisierung korrigieren, eine echte native Fensterstartprüfung ergänzen und die Windows-Versionen vereinheitlichen. Softwareänderungen erhalten eine neue Versionsnummer. Bis dahin kein neues Paket und keine Freigabe. Der 3.0.7-PR bleibt Draft.
 
 ---
 
