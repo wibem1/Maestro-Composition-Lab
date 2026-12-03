@@ -1,12 +1,12 @@
-# Maestro Composition Lab 3.0.7
+# Maestro Composition Lab 3.0.8
 
-Unter **Neu komponieren → Deutschen Liedtext vertonen** wird zuerst der Text analysiert. Danach bespricht der Nutzer mit der KI Silbenverteilung, Wort- und Satzbetonung, Melodie und Begleitung; die Komposition startet erst nach ausdrücklicher Freigabe. 3.0.7 richtet die Gesangslinie stärker an deutscher Sprachmelodie und vollständigem Text aus. Unbeschriftete Nachklänge der Gesangsstimme werden abgefangen; ein Instrumentalnachspiel gehört in die Begleitung.
+Die App analysiert deutsche Liedtexte vor der Vertonung und führt einen Dialog über Silbenverteilung, Wort- und Satzbetonung, Melodie und Begleitung. Die Komposition beginnt erst nach ausdrücklicher Freigabe. 3.0.8 behebt die fehlenden WebView2-Dateien im Windows-Paket und prüft beim Paketbau die Initialisierung des tatsächlichen WinForms-Fensters. Die deutschen Liedtextverbesserungen aus 3.0.7 bleiben enthalten.
 
-Im Maestro-Mixer für die Gesangsstimme Deutsch als Liedtextsprache und eine passende installierte deutsche Stimme auswählen. Die tatsächliche Aussprache hängt von dieser Maestro-Auswahl ab; der Generator kann keine Stimme installieren oder auswählen.
+Im Maestro-Mixer für die Gesangsstimme Deutsch als Liedtextsprache und eine passende installierte deutsche Stimme auswählen. Die tatsächliche Aussprache hängt von dieser Maestro-Auswahl ab.
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
-**Prüfkandidat, nicht freigegeben.** GitHub Actions Lauf [46989897062](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/46989897062) bestand mit 130 Engine-Tests, 14 Selbsttests, 11 Mac-Hosttests, Windows-Desktoptests, UI-Simulationen und Paketprüfungen für Windows sowie beide Mac-Architekturen. Der erneute Einfüge- und Hörtest in Maestro steht noch aus.
+**Prüfkandidat, nicht freigegeben.** Das Nutzerprotokoll aus 3.0.7 belegte eine fehlende WebView2.WinForms-Assembly oder Abhängigkeit. Die neue Paketprüfung soll diesen Fehler vor dem Bereitstellen abfangen. GitHub Actions und Windows-Integrationstest für 3.0.8 stehen noch aus.
 
 - [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
 - [Teststand und Einschränkungen](TESTSTAND.txt)
