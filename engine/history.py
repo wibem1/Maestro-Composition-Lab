@@ -36,7 +36,7 @@ def summary(path,stat):
         mode=data.get('mode') or ('compose' if 'composition' in data or 'raw_response' in data else 'unknown')
         composition=data.get('composition') or {};source=data.get('source') or {}
         title=(composition.get('title') if isinstance(composition,dict) else '') or (source.get('title') if isinstance(source,dict) else '') or data.get('title') or data.get('task') or path.stem
-        state='Prüfung fehlgeschlagen' if data.get('validation_error') else 'Angewendet' if data.get('applied') or data.get('inserted_into') else 'Analyse' if mode=='analysis' else 'Vorschlag'
+        state='Prüfung fehlgeschlagen' if data.get('validation_error') else 'Wartet auf OK' if data.get('stage')=='lyrics_review' else 'Angewendet' if data.get('applied') or data.get('inserted_into') else 'Analyse' if mode=='analysis' else 'Vorschlag'
         if (data.get('transfer') or {}).get('error'):state='Übertragung fehlgeschlagen'
         item.update(title=text(title,200),mode=mode,kind=LABELS.get(mode,'Arbeitsstand'),
                     created_at=data.get('created') or item['created_at'],provider=text(data.get('provider')),

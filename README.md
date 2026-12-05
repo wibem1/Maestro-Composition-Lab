@@ -1,10 +1,12 @@
-# Maestro Composition Lab 3.0.3
+# Maestro Composition Lab 3.0.8
 
-Unter **Neu komponieren → Deutschen Liedtext vertonen** den Originaltext einfügen. Leerzeilen trennen bis zu sechs Strophen auf derselben Melodie. Zuerst analysiert das Modell Inhalt, Silben, Wort- und Satzakzente sowie Phrasierung zeilenweise. Ein zweiter Modellaufruf erhält diese Analyse für Melodie und Begleitung. Im Ergebnis lässt sie sich unter **Liedtextanalyse** nachlesen. Das Lab ergänzt vor der gewählten Begleitung ein eigenes Gesangssystem. Wörter, Satzzeichen und Silbenzuordnung werden vor dem Einsetzen geprüft. Im Maestro-Mixer für dieses System eine deutsche Gesangsstimme und Deutsch als Liedtextsprache auswählen. Native Wiedergabeprüfung steht aus.
+Die App analysiert deutsche Liedtexte vor der Vertonung und führt einen Dialog über Silbenverteilung, Wort- und Satzbetonung, Melodie und Begleitung. Die Komposition beginnt erst nach ausdrücklicher Freigabe. 3.0.8 behebt die fehlenden WebView2-Dateien im Windows-Paket und prüft beim Paketbau die Initialisierung des tatsächlichen WinForms-Fensters. Die deutschen Liedtextverbesserungen aus 3.0.7 bleiben enthalten.
+
+Im Maestro-Mixer für die Gesangsstimme Deutsch als Liedtextsprache und eine passende installierte deutsche Stimme auswählen. Die tatsächliche Aussprache hängt von dieser Maestro-Auswahl ab.
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
-**Prüfkandidat, noch kein vollständig freigegebenes stabiles Release.** Installierbare ZIP-Pakete werden nach erfolgreichen nativen Tests in [GitHub Actions](https://github.com/wibem1/Maestro-Composition-Lab/actions) bereitgestellt. Echte Maestro-Praxistests stehen aus.
+**Prüfkandidat, nicht freigegeben.** Das Nutzerprotokoll aus 3.0.7 belegte eine fehlende WebView2.WinForms-Assembly oder Abhängigkeit. GitHub Actions hat den Windows-Paketbau und die Initialisierung des WinForms-Hauptfensters bestanden ([Lauf 47113328079](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/47113328079)). Der konkrete Start auf deinem Rechner mit Maestro bleibt noch zu bestätigen; deshalb ist 3.0.8 ein Prüfpaket und noch keine endgültige Freigabe.
 
 - [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
 - [Teststand und Einschränkungen](TESTSTAND.txt)
@@ -12,13 +14,3 @@ Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit
 - [Änderungen](VERSIONS.md)
 
 Die unveränderte ZIP-Grundlage ist im Branch `reference/v3.0-source-package` erhalten. Archivierte Integrationsdateien werden nicht ausgeliefert.
-
-Lokal prüfen:
-```sh
-python -m unittest discover -s engine -p 'test_*.py'
-python engine/selftest.py
-python -m unittest discover -s macos/mac_tests
-node engine/ui_selftest.js windows
-node engine/ui_selftest.js mac
-```
-Lua-5.4-Systembibliothek für Schreibsimulationen erforderlich. Native Pakete werden ausschließlich auf dem jeweiligen Betriebssystem getestet.

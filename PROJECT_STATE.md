@@ -1,12 +1,26 @@
-# Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.3
+# Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.8
 
-Liedaufträge analysieren vor der Komposition den Originaltext mit erhaltenen Zeilengrenzen. Der zweite Modellaufruf erhält die geprüfte Analyse. Der Arbeitsstand enthält Lesart, Akzente, musikalische Vorschläge und den Verbrauch der Analyse. Die Oberflächen zeigen das Ergebnis unter „Liedtextanalyse“. Ältere Arbeitsstände bleiben lesbar. Die technische Kontrolle vergleicht die vertonte Silbengliederung mit der Analyse. Die musikalische Angemessenheit braucht einen Hörtest.
+**Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau bestanden; Zielrechner-Test offen, keine endgültige Freigabe.
 
-Fünf Liedtexttests mit vorgegebenen Modellantworten und Lua 5.4 sowie die beiden UI-Simulationen bestanden. Reale Modellantwort und Maestro-Hörtest stehen aus.
+## Nutzerbefund und Ursache
 
-Nächster Schritt: Eine kurze deutsche Liedstrophe mit dem installierten Desktop-Programm vertonen, Analyse und gehörte Akzente vergleichen.
+Der Windows-Startfehler aus 3.0.7 wurde durch das Nutzerprotokoll identifiziert: Beim Erzeugen des Hauptfensters fehlte `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine dazugehörige Assembly. Das Paket enthielt nicht alle benötigten WebView2-Dateien.
 
-## Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
+Der CI-Test war unzureichend: Er startete den Backend-Dienst, IPC/Import und den Host-`--self-test`, instanziierte aber nicht `MainWindow`. Deshalb blieb der fehlende Windows-UI-Verweis unentdeckt. Zusätzlich waren Host und Dienst noch auf Version 3.0.6, obwohl Paket und Oberfläche 3.0.7 hießen.
+
+## Änderung 3.0.8
+
+Die Windows-Paketierung kopiert jetzt WebView2 Core, WinForms und den x64 Loader ausdrücklich aus dem wiederhergestellten NuGet-Paket und prüft, dass alle Dateien im Paket liegen. Ein neuer `--ui-self-test` initialisiert das echte WinForms-Hauptfenster und prüft Menü, WebView2-Control und Statuszeile; der Build führt ihn vor dem Backendtest aus. Versionsangaben werden auf 3.0.8 vereinheitlicht. Die Liedtextverbesserungen aus 3.0.7 bleiben enthalten.
+
+## Prüfung und offene Schritte
+
+GitHub Actions [47113328079](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/47113328079) bestanden. Der Windows-Paketbau enthält die WebView2-Abhängigkeiten; der UI-Selbsttest initialisiert das WinForms-Hauptfenster erfolgreich. Als nächstes muss der Nutzer das Prüfpaket auf dem Zielrechner starten und die sichtbare Oberfläche sowie die Maestro-Integration bestätigen. Kein endgültiges Release vor diesem Integrationstest.
+
+---
+
+---
+
+# Historischer Projektstand vom 02.12.2026 · Maestro Composition Lab 3.0.2
 
 **Entwicklungszweig `dev/maestro-compatibility`.** Unter „Neu komponieren“ wird ein deutscher Liedtext als zusätzliche einstimmige Gesangspartie mit bis zu sechs Strophen vertont. Die vorhandene Besetzung begleitet. Beide Oberflächen, KI-Auftrag, Import, Rhythmusreparatur und Lua-Schreiber verwenden die erweiterte Zuordnung. Der Schreiber kontrolliert die übertragenen Texte, Strophennummern und Bindestriche am erzeugten Eintrag.
 

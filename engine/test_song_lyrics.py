@@ -79,8 +79,27 @@ class GermanSongTests(unittest.TestCase):
             record = self.generate(score)
             self.assertIsNone(record['composition'])
             self.assertIn('Originaltext', record['validation_error'])
+            loaded = workflows.load(api, json.dumps(record), save=False)
+            self.assertIsNone(loaded['composition'])
+            self.assertIn('Originaltext', loaded['validation_error'])
             with self.assertRaisesRegex(ValueError, 'Originaltext'):
-                workflows.load(api, json.dumps(record), save=False)
+                workflows.apply(api, loaded, 'target', '')
+
+    def test_vocal_melody_cannot_continue_after_last_lyric_bar(self):
+        score = copy.deepcopy(self.score)
+        vocal = score['staves'][0]
+        vocal['bars'].append({'voices': [[['w', ['G4']]]]})
+        with self.assertRaisesRegex(ValueError, 'nach dem Liedtext'):
+            composition.check_song_text(score, self.text)
+
+    def test_vocal_tie_may_sustain_after_last_lyric_bar(self):
+        score = copy.deepcopy(self.score)
+        vocal = score['staves'][0]
+        last_sung_note = vocal['bars'][1]['voices'][0][0]
+        last_sung_note[1] = ['G4']
+        last_sung_note.extend([[], True])
+        vocal['bars'].append({'voices': [[['w', ['G4'], [], False]]]})
+        composition.check_song_text(score, self.text)
 
     def test_duplicate_rest_tie_and_invalid_word_ending(self):
         for case in ('duplicate', 'rest', 'tie', 'ending'):

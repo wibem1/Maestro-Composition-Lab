@@ -14,7 +14,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 namespace MaestroDesktop {
  static class Program {
-  public const string Version="3.0.3";
+  public const string Version="3.0.8";
   public static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
   public static readonly string Data=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Maestro-Composition-Lab");
   public static readonly JavaScriptSerializer Json=new JavaScriptSerializer { MaxJsonLength=32000000 };
@@ -22,6 +22,7 @@ namespace MaestroDesktop {
   [DllImport("user32.dll")]static extern bool ShowWindow(IntPtr hWnd,int nCmdShow);
   [STAThread] static int Main(string[] args) {
    Directory.CreateDirectory(Data);
+   if(args.Contains("--ui-self-test"))return UiSelfTest();
    if(args.Contains("--self-test"))return SelfTest();
    using(var mutex=new Mutex(true,"Local\\MaestroCompositionLab.Desktop",out bool first)) {
     if(!first) {
@@ -38,6 +39,22 @@ namespace MaestroDesktop {
   public static void ReportError(Exception e) {
    try { File.WriteAllText(Path.Combine(Data,"Letzter-Startfehler.txt"),DateTime.Now.ToString("s")+"\n"+e.GetType().Name+"\n"+e.Message,Encoding.UTF8); }catch{}
    MessageBox.Show(e.Message+"\n\nDiagnose: "+Data,"Maestro Composition Lab",MessageBoxButtons.OK,MessageBoxIcon.Error);
+  }
+  static int UiSelfTest() {
+   try {
+    Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
+    using(var window=new MainWindow()) {
+     window.CreateControl();window.PerformLayout();
+     var shell=window.Controls.OfType<TableLayoutPanel>().FirstOrDefault();
+     if(shell==null||shell.RowCount!=3)throw new InvalidOperationException("Das Hauptlayout hat nicht drei getrennte Zeilen.");
+     if(window.MainMenuStrip==null||window.MainMenuStrip.Items.Count<3)throw new InvalidOperationException("Das Windows-Menü wurde nicht initialisiert.");
+     if(!(shell.GetControlFromPosition(0,0) is MenuStrip))throw new InvalidOperationException("Menüzeile fehlt.");
+     if(!(shell.GetControlFromPosition(0,1) is WebView2))throw new InvalidOperationException("WebView2-Zeile fehlt.");
+     if(!(shell.GetControlFromPosition(0,2) is Label))throw new InvalidOperationException("Startstatuszeile fehlt.");
+    }
+    Console.WriteLine("PASS: WinForms-Hauptfenster, WebView2-Control, Menü und sichtbare Statuszeile initialisiert.");
+    return 0;
+   }catch(Exception e){Console.Error.WriteLine(e.ToString());return 1;}
   }
   static int SelfTest() {
    try {
@@ -56,7 +73,7 @@ namespace MaestroDesktop {
  }
  sealed class MainWindow : Form {
   readonly WebView2 view=new WebView2 { Dock=DockStyle.Fill,DefaultBackgroundColor=Color.FromArgb(237,241,240) };
-  readonly Label loading=new Label { Dock=DockStyle.Fill,Text="Maestro Composition Lab wird gestartet …",TextAlign=ContentAlignment.MiddleCenter,Font=new Font("Segoe UI",13) };
+  readonly Label loading=new Label { Dock=DockStyle.Fill,AutoSize=false,Text="Maestro Composition Lab wird gestartet …",TextAlign=ContentAlignment.MiddleLeft,Padding=new Padding(10,0,10,0),Font=new Font("Segoe UI",9) };
   readonly BackendSession backend=new BackendSession(Program.Data);
   readonly OwnedProcessJob job=new OwnedProcessJob();
   bool ready,closing,closed,allowClose;
@@ -64,7 +81,17 @@ namespace MaestroDesktop {
   public MainWindow() {
    Text="Maestro Composition Lab";MinimumSize=new Size(760,580);Size=new Size(1180,850);StartPosition=FormStartPosition.CenterScreen;
    Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
-   Controls.Add(view);Controls.Add(loading);Controls.Add(BuildMenu());MainMenuStrip=Controls.OfType<MenuStrip>().First();
+   var menu=BuildMenu();
+   var shell=new TableLayoutPanel { Dock=DockStyle.Fill,ColumnCount=1,RowCount=3,Margin=Padding.Empty,Padding=Padding.Empty };
+   shell.ColumnStyles.Add(new ColumnStyle(SizeType.Percent,100));
+   shell.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+   shell.RowStyles.Add(new RowStyle(SizeType.Percent,100));
+   shell.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+   menu.Dock=DockStyle.Fill;menu.Margin=Padding.Empty;
+   view.Dock=DockStyle.Fill;
+   loading.Dock=DockStyle.Fill;loading.Height=26;loading.Margin=Padding.Empty;
+   shell.Controls.Add(menu,0,0);shell.Controls.Add(view,0,1);shell.Controls.Add(loading,0,2);
+   Controls.Add(shell);MainMenuStrip=menu;
    backend.OnStarted=job.Own;
    RestoreBoundsFromFile();Shown+=async(s,e)=>await StartAsync();FormClosing+=ClosingAsync;
    FormClosed+=(s,e)=>{closed=true;backend.Dispose();job.Dispose();};
@@ -80,7 +107,7 @@ namespace MaestroDesktop {
    display.DropDownItems.Add("Verkleinern",null,(s,e)=>view.ZoomFactor=Math.Max(0.6,view.ZoomFactor-0.1));
    display.DropDownItems.Add("Originalgröße",null,(s,e)=>view.ZoomFactor=1);
    var help=new ToolStripMenuItem("Hilfe");help.DropDownItems.Add("Diagnose speichern …",null,async(s,e)=>await SaveDiagnostics());
-   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n02.12.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
+   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n03.12.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
    menu.Items.AddRange(new ToolStripItem[]{file,display,help});return menu;
   }
   async Task StartAsync() {
@@ -103,12 +130,12 @@ namespace MaestroDesktop {
     };
     view.NavigationCompleted+=(s,e)=>{
      if(e.IsSuccess){ready=true;loading.Visible=false;}
-     else {loading.Text="Die Oberfläche konnte nicht geladen werden. Bitte die App neu starten.";}
+     else {loading.Visible=true;loading.Text="Oberfläche nicht geladen ("+e.WebErrorStatus+"). Bitte die App neu starten.";}
     };
     view.Source=backend.Address;
    }catch(WebView2RuntimeNotFoundException){
-    loading.Text="Die Microsoft WebView2-Runtime fehlt. Bitte die Evergreen Runtime von Microsoft installieren.\nhttps://developer.microsoft.com/microsoft-edge/webview2/";
-   }catch(Exception e){if(!closed&&!closing){loading.Text="Start fehlgeschlagen: "+e.Message;Program.ReportError(e);}}
+    loading.Visible=true;loading.Text="Die Microsoft WebView2-Runtime fehlt. Bitte die Evergreen Runtime von Microsoft installieren.\nhttps://developer.microsoft.com/microsoft-edge/webview2/";
+   }catch(Exception e){if(!closed&&!closing){loading.Visible=true;loading.Text="Start fehlgeschlagen: "+e.Message;Program.ReportError(e);}}
   }
   bool IsOwnPage(string value) { return Uri.TryCreate(value,UriKind.Absolute,out var u)&&backend.Address!=null&&u.Scheme=="http"&&u.Host=="127.0.0.1"&&u.Port==backend.Address.Port; }
   async Task<bool> IsBusy() {
