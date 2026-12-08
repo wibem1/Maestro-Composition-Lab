@@ -1,0 +1,1194 @@
+{
+  "nesting": {
+    "A": {
+      "entries": [
+        [
+          0,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "exported_reimported_ticks": [
+        [
+          0,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 9,
+            "isStart": true,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 9,
+            "isStart": false,
+            "normal": 4
+          },
+          false
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "four_bar_roundtrip": {
+        "features_export": {
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//dynamics": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//key": 1,
+          ".//lyric": 0,
+          ".//part-group": 0,
+          ".//pedal": 0,
+          ".//slur": 0,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//time-modification": 9,
+          ".//transpose": 0,
+          ".//tuplet": 6,
+          ".//unpitched": 0,
+          "part": 1
+        },
+        "features_source": {
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//dynamics": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//key": 1,
+          ".//lyric": 0,
+          ".//part-group": 0,
+          ".//pedal": 0,
+          ".//slur": 0,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//time-modification": 9,
+          ".//transpose": 0,
+          ".//tuplet": 8,
+          ".//unpitched": 0,
+          "part": 1
+        },
+        "lyrics": {
+          "export": 0,
+          "extra": 0,
+          "extra_examples": [],
+          "missing": 0,
+          "missing_examples": [],
+          "source": 0
+        },
+        "notes": {
+          "export": 22,
+          "extra": 21,
+          "extra_examples": [
+            [
+              "P1",
+              0,
+              "1",
+              "0",
+              "71/320",
+              [
+                "C",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              0,
+              "1",
+              "71/320",
+              "107/480",
+              [
+                "D",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              0,
+              "1",
+              "427/960",
+              "71/320",
+              [
+                "E",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              0,
+              "1",
+              "2/3",
+              "71/320",
+              [
+                "F",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              0,
+              "1",
+              "853/960",
+              "107/480",
+              [
+                "G",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              0,
+              "1",
+              "1067/960",
+              "71/320",
+              [
+                "A",
+                "5",
+                "0"
+              ]
+            ]
+          ],
+          "missing": 21,
+          "missing_examples": [
+            [
+              "P1",
+              1,
+              "1",
+              "0",
+              "2/9",
+              [
+                "C",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              1,
+              "1",
+              "2/9",
+              "2/9",
+              [
+                "D",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              1,
+              "1",
+              "4/9",
+              "2/9",
+              [
+                "E",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              1,
+              "1",
+              "2/3",
+              "2/9",
+              [
+                "F",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              1,
+              "1",
+              "8/9",
+              "2/9",
+              [
+                "G",
+                "5",
+                "0"
+              ]
+            ],
+            [
+              "P1",
+              1,
+              "1",
+              "10/9",
+              "2/9",
+              [
+                "A",
+                "5",
+                "0"
+              ]
+            ]
+          ],
+          "source": 22
+        },
+        "voice_numbers": {
+          "export": 22,
+          "extra": 10,
+          "extra_examples": [
+            [
+              "P1",
+              0,
+              "1",
+              "1"
+            ]
+          ],
+          "missing": 10,
+          "missing_examples": [
+            [
+              "P1",
+              1,
+              "1",
+              "1"
+            ],
+            [
+              "P1",
+              4,
+              "1",
+              "1"
+            ]
+          ],
+          "source": 22
+        }
+      },
+      "numeral_labels": []
+    },
+    "B": {
+      "entries": [
+        [
+          0,
+          213,
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "exported_reimported_ticks": [
+        [
+          0,
+          213,
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "numeral_labels": []
+    },
+    "C": {
+      "before_tick_adjustment": [
+        [
+          0,
+          213,
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          213,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          426,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          639,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          852,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1065,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1278,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          1491,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1704,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1917,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "entries": [
+        [
+          0,
+          213,
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "exported_reimported_ticks": [
+        [
+          0,
+          213,
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          213,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          427,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          640,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          853,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1067,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1280,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": true,
+            "normal": 2
+          }
+        ],
+        [
+          1493,
+          214,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1707,
+          213,
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          },
+          {
+            "actual": 3,
+            "isStart": false,
+            "normal": 2
+          }
+        ],
+        [
+          1920,
+          1920,
+          false,
+          false
+        ]
+      ],
+      "numeral_labels": []
+    }
+  },
+  "note_definition": "written pitch; staff, measure, layer, tick, duration; tuplets and lyrics",
+  "paths": {
+    "A": {
+      "breaks": [
+        {
+          "locked": true,
+          "pages": [],
+          "systems": [
+            5
+          ]
+        }
+      ],
+      "create_open_s": 0.0075,
+      "diff_against_lua": {},
+      "first_tuplet": [
+        0,
+        192,
+        384,
+        576,
+        768,
+        960
+      ],
+      "image_count": 0,
+      "lyrics": 4,
+      "matches_lua": true,
+      "note_field_diffs": [],
+      "notes": 62,
+      "roundtrip_equal": true
+    },
+    "B": {
+      "breaks": [
+        {
+          "locked": false,
+          "pages": [],
+          "systems": [
+            5
+          ]
+        }
+      ],
+      "create_open_s": 0.0061,
+      "diff_against_lua": {},
+      "first_tuplet": [
+        0,
+        192,
+        384,
+        576,
+        768,
+        960
+      ],
+      "image_count": 1,
+      "lyrics": 4,
+      "matches_lua": true,
+      "note_field_diffs": [],
+      "notes": 62,
+      "roundtrip_equal": true
+    },
+    "C": {
+      "breaks": [
+        {
+          "locked": false,
+          "pages": [],
+          "systems": [
+            5
+          ]
+        }
+      ],
+      "create_open_s": 0.0031,
+      "diff_against_lua": {},
+      "first_tuplet": [
+        0,
+        192,
+        384,
+        576,
+        768,
+        960
+      ],
+      "image_count": 1,
+      "lyrics": 4,
+      "matches_lua": true,
+      "note_field_diffs": [],
+      "notes": 62,
+      "roundtrip_equal": true
+    }
+  },
+  "status": "PARTIAL"
+}

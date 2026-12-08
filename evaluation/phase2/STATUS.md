@@ -7,3 +7,5 @@
 - Paket 15: drei von vier Layoutänderungen angenommen; musikalischer Bestand identisch.
 
 - Paket 16: drei unveränderte Herstelleranalysen real ausgeführt; Kontroll- und Fehlerfälle bewertet.
+
+- Paket 17: drei Wege für 62 identische Tonereignisse geprüft. Lua erhält verschachtelte N-tolen und berechnet die Rundung selbst.
