@@ -1,0 +1,278 @@
+{
+  "case": 10,
+  "counts": null,
+  "open": {
+    "file": "/tmp/mae/results/10/source.musicxml",
+    "time": "4/4",
+    "composer": "",
+    "title": "Maestro · Paket 10",
+    "score_id": "s1",
+    "staves": [
+      {
+        "clef": "treble",
+        "name": "Flöte",
+        "number": 1
+      }
+    ],
+    "keyFifths": 0,
+    "measures": 4
+  },
+  "layout_s": 0.062,
+  "layout": {
+    "pages": 1,
+    "systems": 1,
+    "measures": 4,
+    "entries": 16,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      4,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 7216,
+      "elapsed_s": 0.008
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 16,
+      "export": 16,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 16,
+      "export": 16,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "formats": {
+    "mxl": {
+      "save": "Saved /tmp/mae/results/10/exchange.mxl.",
+      "open": {
+        "composer": "",
+        "score_id": "s3",
+        "measures": 4,
+        "time": "4/4",
+        "keyFifths": 0,
+        "file": "/tmp/mae/results/10/exchange.mxl",
+        "title": "Maestro · Paket 10",
+        "staves": [
+          {
+            "name": "Flöte",
+            "number": 1,
+            "clef": "treble"
+          }
+        ]
+      },
+      "compare": {
+        "notes": {
+          "source": 16,
+          "export": 16,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "voice_numbers": {
+          "source": 16,
+          "export": 16,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "lyrics": {
+          "source": 0,
+          "export": 0,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "features_source": {
+          "part": 1,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//key": 1,
+          ".//transpose": 0,
+          ".//part-group": 0,
+          ".//slur": 0,
+          ".//pedal": 0,
+          ".//dynamics": 0,
+          ".//tuplet": 0,
+          ".//time-modification": 0,
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//lyric": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//unpitched": 0
+        },
+        "features_export": {
+          "part": 1,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//key": 1,
+          ".//transpose": 0,
+          ".//part-group": 0,
+          ".//slur": 0,
+          ".//pedal": 0,
+          ".//dynamics": 0,
+          ".//tuplet": 0,
+          ".//time-modification": 0,
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//lyric": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//unpitched": 0
+        }
+      }
+    },
+    "mid": {
+      "save": "Saved /tmp/mae/results/10/exchange.mid.",
+      "open": {
+        "staves": [
+          {
+            "number": 1,
+            "name": "Flöte",
+            "clef": "treble"
+          }
+        ],
+        "score_id": "s4",
+        "time": "4/4",
+        "composer": "",
+        "title": "Maestro · Paket 10",
+        "file": "/tmp/mae/results/10/exchange.mid",
+        "keyFifths": 0,
+        "measures": 4
+      },
+      "compare": {
+        "notes": {
+          "source": 16,
+          "export": 16,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "voice_numbers": {
+          "source": 16,
+          "export": 16,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "lyrics": {
+          "source": 0,
+          "export": 0,
+          "missing": 0,
+          "extra": 0,
+          "missing_examples": [],
+          "extra_examples": []
+        },
+        "features_source": {
+          "part": 1,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//key": 1,
+          ".//transpose": 0,
+          ".//part-group": 0,
+          ".//slur": 0,
+          ".//pedal": 0,
+          ".//dynamics": 0,
+          ".//tuplet": 0,
+          ".//time-modification": 0,
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//lyric": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//unpitched": 0
+        },
+        "features_export": {
+          "part": 1,
+          ".//staves": 0,
+          ".//time": 1,
+          ".//key": 1,
+          ".//transpose": 0,
+          ".//part-group": 0,
+          ".//slur": 0,
+          ".//pedal": 0,
+          ".//dynamics": 1,
+          ".//tuplet": 0,
+          ".//time-modification": 0,
+          ".//credit-image": 0,
+          ".//credit-words": 0,
+          ".//lyric": 0,
+          ".//extend": 0,
+          ".//grace": 0,
+          ".//unpitched": 0
+        }
+      }
+    },
+    "musx": {
+      "save": "Saved /tmp/mae/results/10/exchange.musx.",
+      "open": "The file contains no staves: it may be damaged. Try opening a backup copy, or export it again from the program it was made with."
+    }
+  }
+}
