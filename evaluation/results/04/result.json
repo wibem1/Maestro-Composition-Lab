@@ -1,0 +1,243 @@
+{
+  "case": 4,
+  "counts": null,
+  "open": {
+    "title": "Dornröschen",
+    "measures": 8,
+    "file": "/tmp/mae/results/04/source.musicxml",
+    "composer": "",
+    "keyFifths": 0,
+    "staves": [
+      {
+        "name": "Klavier",
+        "number": 1,
+        "clef": "treble"
+      },
+      {
+        "number": 2,
+        "name": "Klavier",
+        "clef": "bass"
+      }
+    ],
+    "time": "4/4",
+    "score_id": "s1"
+  },
+  "layout_s": 0.107,
+  "layout": {
+    "pages": 1,
+    "systems": 2,
+    "measures": 8,
+    "entries": 52,
+    "slurs": 1
+  },
+  "system_breaks": [
+    [
+      1,
+      5,
+      1
+    ],
+    [
+      6,
+      8,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 20892,
+      "elapsed_s": 0.013
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 52,
+      "export": 52,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 52,
+      "export": 52,
+      "missing": 8,
+      "extra": 8,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "3"
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 1,
+      ".//credit-words": 1,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "inspection": {
+    "values": [
+      {
+        "pageTexts": 0,
+        "firstMeasure": [
+          "dynamics",
+          "layers",
+          "pedals"
+        ],
+        "staves": [
+          {
+            "abbr": "Kla.",
+            "perc": false,
+            "name": "Klavier"
+          },
+          {
+            "abbr": "Kla.",
+            "perc": false,
+            "name": "Klavier"
+          }
+        ],
+        "blankPages": 0,
+        "fields": [
+          "composer",
+          "hidesStartMetronome",
+          "key",
+          "playbackStyle",
+          "playbackStyleExact",
+          "saved",
+          "slurs",
+          "staves",
+          "tempo",
+          "time",
+          "title"
+        ],
+        "parts": 1
+      }
+    ],
+    "changes": 0,
+    "output": []
+  },
+  "edit": {
+    "values": [],
+    "changes": 1,
+    "output": []
+  },
+  "edit_changed": true,
+  "edited_reopen_equal": true,
+  "edited_render": [
+    21312
+  ],
+  "undo_equal": true,
+  "source_unchanged": true
+}
