@@ -62,6 +62,26 @@ class ScoreQuality(unittest.TestCase):
                 self.assertEqual(events[0]["raw"]["lyrics"][0]["text"],"Blü")
                 self.assertEqual(sum("innerTuplet" in e["raw"] for e in events),9)
                 self.assertEqual(quality.assess_native(result)["entry_count"],10)
+                import maestro_vendor_analysis
+                vendor=maestro_vendor_analysis.analyze(client,after,binary)
+                self.assertEqual([x["status"] for x in vendor],["ok"]*3)
+                code="""score.staves[1].name='Klavier'
+local m=score.staves[1].measures[1]
+m:layer(1)[3].notes[1].name='E8'"""
+                client.tool("run_script",dict(args,score_id=after,code=code,read_only=False))
+                source=workspace.parse_tool_result(client.tool("run_script",dict(
+                    args,score_id=after,code=workspace.read_lua("all"))))
+                source["scope"]="selection"
+                source["selected_ids"]=[workspace.entries(source)[2]["id"]]
+                plan=quality.plan_native(source)
+                self.assertEqual([(x["before"],x["after"]) for x in plan],[("E8","E5")])
+                transaction=quality.native_revision_lua(source,plan)
+                patched=client.tool("run_script",dict(args,score_id=after,code=transaction,read_only=False))
+                self.assertIn("WORKSPACE_APPLIED",str(patched))
+                replay=content("run_script",dict(args,score_id=after,code=transaction,read_only=False))
+                self.assertIn("error",replay)
+                self.assertEqual(replay["changes"],0)
+
                 client.tool("undo",{"score_id":sid})
                 self.assertEqual(content("run_script",probe)["values"],["Leer"])
             finally:

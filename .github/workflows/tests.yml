@@ -1,7 +1,7 @@
-name: Verify and package 3.0.8
+name: Verify and package 4.0.0
 on:
   push:
-    branches: [main, fix/windows-blank-start-3.0.5, fix/lyrics-alignment-repair-3.0.6]
+    branches: [main, fix/windows-blank-start-3.0.5, fix/lyrics-alignment-repair-3.0.6, dev/score-intelligence-4.0.0]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -20,6 +20,13 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
       - run: python -m unittest discover -s engine -p 'test_*.py' -v
       - run: python engine/selftest.py
+      - name: Verify native score intelligence with vendor Linux engine
+        run: |
+          archive="$RUNNER_TEMP/maestro-linux.tar.gz"
+          curl -fsSL --max-time 120 https://maestroscore.app/files/maestro-script-linux/maestro-script-linux-x86_64.tar.gz -o "$archive"
+          echo "bbf32d679c4c99abe713ee9d49c94d8c64c6cc02bbc33c94c7ce047b1c4c9209  $archive" | sha256sum -c
+          tar -xzf "$archive" -C "$RUNNER_TEMP"
+          MAESTRO_SCRIPT_TEST="$RUNNER_TEMP/maestro-script-linux-x86_64/maestro-script" python -m unittest discover -s engine -p test_score_intelligence.py -v
       - run: python -m unittest discover -s macos/mac_tests -v
       - run: node engine/ui_selftest.js windows
       - run: node engine/ui_selftest.js mac
@@ -40,8 +47,8 @@ jobs:
       - run: python windows/build_windows.py
       - uses: actions/upload-artifact@v4
         with:
-          name: Maestro-Composition-Lab-3.0.8-Windows
-          path: Maestro-Composition-Lab-3.0.8-Windows.zip
+          name: Maestro-Composition-Lab-4.0.0-Windows
+          path: Maestro-Composition-Lab-4.0.0-Windows.zip
           if-no-files-found: error
   mac:
     needs: core
@@ -66,7 +73,7 @@ jobs:
         env:
           LABEL: ${{ matrix.label }}
         run: |
-          PY="$PWD/dist/Maestro-Composition-Lab-3.0.8-Mac-$LABEL/Maestro Composition Lab.app/Contents/Resources/runtime/bin/python3.13"
+          PY="$PWD/dist/Maestro-Composition-Lab-4.0.0-Mac-$LABEL/Maestro Composition Lab.app/Contents/Resources/runtime/bin/python3.13"
           "$PY" -m unittest discover -s engine -p 'test_*.py' -v
           "$PY" engine/selftest.py
           "$PY" -m unittest discover -s macos/mac_tests -v
@@ -76,33 +83,11 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           python -c 'import os; from macos.verify_bundles import verify; verify(os.environ["LABEL"],0x0100000c if os.environ["ARCH"]=="aarch64" else 0x01000007)'
-          APP="dist/Maestro-Composition-Lab-3.0.8-Mac-$LABEL/Maestro Composition Lab.app"
+          APP="dist/Maestro-Composition-Lab-4.0.0-Mac-$LABEL/Maestro Composition Lab.app"
           "$APP/Contents/MacOS/maestro-lab" --self-test
           "$APP/Contents/Resources/runtime/bin/python3.13" -c 'import sys;sys.path.insert(0,"macos/mac_host");import app;print("Native AppKit delegate imported")'
       - uses: actions/upload-artifact@v4
         with:
-          name: Maestro-Composition-Lab-3.0.8-Mac-${{ matrix.label }}
-          path: Maestro-Composition-Lab-3.0.8-Mac-${{ matrix.label }}.zip
+          name: Maestro-Composition-Lab-4.0.0-Mac-${{ matrix.label }}
+          path: Maestro-Composition-Lab-4.0.0-Mac-${{ matrix.label }}.zip
           if-no-files-found: error
-  preview:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [core, windows, mac]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: Maestro-Composition-Lab-3.0.8-*
-          path: packages
-          merge-multiple: true
-      - name: Publish tested installation packages as a prerelease
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh release view v3.0.8-rc.1 >/dev/null 2>&1; then
-            echo 'Existing reference release preserved.'
-            exit 0
-          fi
-          gh release create v3.0.8-rc.1 packages/*.zip --target "$GITHUB_SHA" --prerelease --title 'Maestro Composition Lab 3.0.8 — Prüffassung 1' --notes-file RELEASE_NOTES.md

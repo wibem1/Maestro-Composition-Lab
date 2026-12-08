@@ -174,3 +174,75 @@ def review_draft(score, auto_revise=True):
 def attach_source_report(source):
     source["score_intelligence"] = assess_native(source)
     return source
+
+
+def plan_native(source):
+    """Propose an octave-only correction on an explicitly selected native note."""
+    rows = native_rows(source)
+    chosen = set(source["selected_ids"])
+    by_voice = defaultdict(list)
+    for row in rows:
+        by_voice[row["staff"],row["layer"]].append(row)
+    changes=[]
+    for group in by_voice.values():
+        group.sort(key=lambda e:(e["bar"],e["tick"]))
+        if not PIANO.search(group[0]["name"]):
+            continue
+        for index,row in enumerate(group):
+            if (row["id"] not in chosen or len(row["pitches"])!=1 or row["tied"]
+                    or row.get("is_grace") or row["raw"].get("lyrics")
+                    or (index and group[index-1]["tied"])):
+                continue
+            pitch=row["pitches"][0]
+            current=midi(pitch)
+            if current is None or 21<=current<=108:
+                continue
+            near=[midi(e["pitches"][0]) for e in group[max(0,index-2):index+3]
+                  if e is not row and len(e["pitches"])==1 and not e.get("is_grace")]
+            near=[note for note in near if note is not None and 21<=note<=108]
+            if len(near)<2:
+                continue
+            token=PITCH.fullmatch(pitch)
+            candidates=[pitch[:token.start(3)]+str(octave) for octave in range(9)]
+            distances=sorted((abs(midi(p)-median(near)),p) for p in candidates if 21<=midi(p)<=108)
+            if len(distances)>1 and distances[0][0]==distances[1][0]:
+                continue
+            changes.append(dict(id=row["id"],before=pitch,after=distances[0][1],
+                                staff=row["staff"],bar=row["bar"],layer=row["layer"],tick=row["tick"]))
+    return changes
+
+
+def native_revision_lua(source,changes):
+    """Verify all note data and annotations in the same native transaction."""
+    import workspace
+
+    expected=[dict(id=e["id"],staff=e["staff"],bar=e["bar"],layer=e["layer"],tick=e["tick"],
+                   raw=e["raw"]) for e in workspace.entries(source)]
+    return workspace.LUA_JSON+"\nlocal expected="+workspace.lua(expected)+"""
+assert(json(score:raw())=="""+workspace.lua(source["guard"])+""",'Partiturkopf wurde veraendert')
+local refs={};local count=0
+for e in score:entries() do refs[e.id]=e;count=count+1 end
+assert(count==#expected,'Anzahl der Eintraege wurde veraendert')
+for _,x in ipairs(expected) do local e=assert(refs[x.id],'Eintrag fehlt')
+ assert(e.staff.number==x.staff and e.measure.number==x.bar and e.layer==x.layer and e.tick==x.tick
+        and json(e:raw())==json(x.raw),'Partitur wurde seit dem Einlesen veraendert')
+end
+local edits="""+workspace.lua(changes)+"""
+local touched={}
+for _,change in ipairs(edits) do
+ local e=assert(refs[change.id],'Ziel fehlt');local n=e.notes[1]
+ assert(#e.notes==1 and n.name==change.before,'Tonhoehe weicht von der Vorschau ab')
+ n.name=change.after
+ assert(n.name==change.after and n.midi>=21 and n.midi<=108,'Tonhoehe konnte nicht geschrieben werden')
+ touched[e.id]=true
+end
+for _,x in ipairs(expected) do
+ local r=refs[x.id]:raw()
+ if touched[x.id] then
+  for _,k in ipairs({'step','octave','alter'}) do r.pitches[1][k]=x.raw.pitches[1][k] end
+ end
+ assert(json(r)==json(x.raw),'Musik ausserhalb der erlaubten Tonhoehe wurde veraendert')
+end
+assert(json(score:raw())=="""+workspace.lua(source["guard"])+""",'Partiturmerkmale wurden veraendert')
+print('WORKSPACE_APPLIED')
+"""

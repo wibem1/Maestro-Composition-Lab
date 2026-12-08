@@ -31,7 +31,7 @@ def check_schema(tools):
     props=next((x.get('inputSchema',{}).get('properties',{}) for x in tools if x.get('name')=='run_script'),{})
     if any(props.get(k,{}).get('type')!=v for k,v in [('code','string'),('score_id','string'),('read_only','boolean')]):raise c.ScoreError('Die Maestro-Schnittstelle entspricht nicht der bestätigten API.')
 
-def read(api,score_id,scope,path):
+def read(api,score_id,scope,path,vendor=False):
     if not isinstance(score_id,str) or not score_id:raise c.ScoreError('Bitte eine geöffnete Partitur auswählen.')
     client=api.mcp_for_app(path)
     try:
@@ -39,7 +39,12 @@ def read(api,score_id,scope,path):
         result=client.tool('run_script',{'code':w.read_lua(scope),'score_id':score_id,'read_only':True})
         source=w.parse_tool_result(result)
         source.update(id=uuid.uuid4().hex,score_id=score_id)
-        return score_intelligence.attach_source_report(source)
+        score_intelligence.attach_source_report(source)
+        if vendor:
+            import maestro_vendor_analysis
+            executable,_=api.discover_maestro(path)
+            source['score_intelligence']['vendor']=maestro_vendor_analysis.analyze(client,score_id,executable)
+        return source
     finally:client.close()
 
 def prepare_score(value,mode,source,instruments,bars,transition_bars=0,warnings=None):
@@ -235,7 +240,9 @@ def run(api,body,source,approved_plan=None,analysis_usage=None,discussion=None,s
     if verses:
         user['Liedtext_Strophen'] = verses
     if body.get('review_context'):user['Vorhandene_Analyse']=body['review_context']
-    if context:user['Vorhandene_Partitur']=context
+    if context:
+        user['Vorhandene_Partitur']=context
+        user['Musikalische_Pruefhinweise']=score_intelligence.assess_native(source)
     if mode=='analysis':system=api.SYSTEM+'\nDie Daten enthalten das gesamte Stück als Kontext, mit expliziten staff/bar/layer/tick/IDs, globalen Bögen und selected_ids. Bei scope=selection analysiere vorrangig die Auswahl, aber berücksichtige den gesamten musikalischen Zusammenhang. Bei scope=all ist das vollständige Stück enthalten. Zusätzliche leere Vorlagentakte sind keine fehlende Komposition. Unterscheide Partiturlänge und letzten Notentakt. Benenne ein Intervall nicht widersprüchlich.'
     elif mode=='revise':
         system=r.PROMPT if revise_kind=='replace' else PATCH_PROMPT+'\nDu erhältst das gesamte Stück als Kontext. selected_ids begrenzt nur die erlaubten Änderungen. Berücksichtige die musikalische Gesamtform und die Übergänge.'
@@ -471,7 +478,12 @@ def apply(api,record,score_id,path):
         # Original and proposal must be durably saved before editing existing music.
         record['saved_path']=api.save_composition(record)
         if not record['saved_path']:raise c.ScoreError('Die Sicherung des Originals konnte nicht geschrieben werden. Bitte den Ergebnisordner prüfen.')
-        if mode=='revise':code=r.writer(record['replacement'],source) if record.get('revise_kind')=='replace' else w.patch_lua(record['patches'],source)
+        if record.get('native_quality_changes'):
+            expected=score_intelligence.plan_native(source)
+            if mode!='revise' or source['scope']!='selection' or expected!=record['native_quality_changes']:
+                raise c.ScoreError('Gespeicherte Registerkorrektur passt nicht zur geprüften Auswahl.')
+            code=score_intelligence.native_revision_lua(source,expected)
+        elif mode=='revise':code=r.writer(record['replacement'],source) if record.get('revise_kind')=='replace' else w.patch_lua(record['patches'],source)
         elif mode=='continue' and record.get('transition_bars'):code=t.writer(record['composition'],source,record['transition_bars'],record['bars'])
         else:code=w.score_lua(record['composition'],mode,source)
     if not isinstance(score_id,str) or not score_id:raise c.ScoreError('Bitte die leere Zielpartitur auswählen.')
@@ -484,8 +496,18 @@ def apply(api,record,score_id,path):
         args['read_only']=False;result=client.tool('run_script',args)
         if 'WORKSPACE_APPLIED' not in json.dumps(result,ensure_ascii=False):raise c.ScoreError('Keine eindeutige Einfügebestätigung. Bitte in Maestro nachsehen; die Übertragung wird nicht automatisch wiederholt.')
         record['transfer']['stage']='completed'
+        if record.get('native_quality_changes'):
+            try:
+                actual=w.parse_tool_result(client.tool('run_script',{'code':w.read_lua('all'),
+                    'score_id':score_id,'read_only':True}))
+                record['score_intelligence']=score_intelligence.assess_native(actual)
+                record['score_intelligence']['corrections']=record['native_quality_changes']
+            except Exception as error:
+                record['transfer']['postcheck_error']=str(error)
         record['applied']=True;record['inserted_into']=score_id;record['saved_path']=api.save_composition(record)
-        return {'ok':True,'mode':mode,'score_id':score_id}
+        return {'ok':True,'mode':mode,'score_id':score_id,
+                'score_intelligence':record.get('score_intelligence'),
+                'postcheck_error':record['transfer'].get('postcheck_error')}
     except Exception as error:
         record.setdefault('transfer',{})['error']=str(error)
         record['saved_path']=api.save_composition(record)
@@ -578,11 +600,27 @@ def dispatch(server,route,body,api):
         return instruments.catalog()
     if route=='/workspace/scores':return {'scores':scores(api,body.get('path',''))}
     if route=='/workspace/read':
-        source=read(api,body.get('score_id'),body.get('scope','all'),body.get('path',''))
+        source=read(api,body.get('score_id'),body.get('scope','all'),body.get('path',''),vendor=body.get('vendor') is True)
         # Keep active reads bounded. Proposals keep their own immutable snapshot.
         if len(server.workspaces)>=12:server.workspaces.pop(next(iter(server.workspaces)))
         server.workspaces[source['id']]=source
         return source
+    if route=='/workspace/score-intelligence/revise':
+        source=server.workspaces.get(body.get('source_id'))
+        if not source or source.get('scope')!='selection':
+            raise c.ScoreError('Bitte zuerst die gewünschten Noten in Maestro markieren und einlesen.')
+        changes=score_intelligence.plan_native(source)
+        if not changes:
+            raise c.ScoreError('Keine eindeutige Registerkorrektur in der Auswahl gefunden.')
+        record={'id':uuid.uuid4().hex,'mode':'revise','revise_kind':'patch',
+                'task':'Score Intelligence · Registerkorrektur','source':source,
+                'native_quality_changes':changes,'score_intelligence':{
+                    **score_intelligence.assess_native(source),'corrections':changes},
+                'patches':w.patches({'changes':[{'id':x['id'],'pitches':[x['after']]} for x in changes],
+                    'explanation':'Vorschlag für eindeutig außerhalb des Klavierumfangs liegende Töne.'},source)}
+        record['saved_path']=api.save_composition(record)
+        server.compositions[record['id']]=record
+        return record
     if route=='/workspace/run':
         source=server.workspaces.get(body.get('source_id'))
         record=review_lyrics(api,body) if body.get('mode')=='compose' and c.lyric_verses(body.get('lyrics','')) else run(api,body,source)

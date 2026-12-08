@@ -1,4 +1,4 @@
-Maestro Composition Lab 3.0.8 — Prüfkandidat, 03.12.2026
+Maestro Composition Lab 4.0.0 — Prüfkandidat, 03.12.2026
 Mac: ZIP vollständig entpacken, Maestro Composition Lab.app nach Programme kopieren.
 Windows x64: ZIP vollständig in einen eigenen Ordner entpacken, Maestro Composition Lab.exe starten. Im Menü Datei kann eine Startmenü-Verknüpfung erstellt werden. .NET Framework 4.8 und Microsoft WebView2 Evergreen Runtime werden benötigt.
 Die App-Pakete sind nicht mit einem Entwicklerzertifikat signiert/notarisiert.

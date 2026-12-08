@@ -2,9 +2,11 @@
 
 Arbeitszweig: dev/score-intelligence-4.0.0. Ausgangspunkt: 3.0.8, Commit cdbb3fc. [Entwicklungsauftrag](DEVELOPMENT_4.0.0.md).
 
-Zwischenstand im Entwicklungszweig. Lokale Score-Prüfung für Entwürfe und native Bestandsaufnahmen, konservative Registerkorrektur in geeigneten Entwürfen und native verschachtelte N-tolen implementiert. Linux-Originalengine bestätigte Erstellung, exakte Ticks, Lyrics, Save/Reopen und Undo. Die vorhandenen 130 Engine-Regressionen liefen erfolgreich. Die Bereitstellung eines Installationspakets und native Desktop-Abnahme sind offen.
+Lokale Qualitätsprüfung für Entwürfe und native Bestandsaufnahmen. Konservative Registerkorrekturen mit vollständigem Noteneintragsvergleich sowie erneuter Prüfung im Live-Workflow. Nicht eindeutig entscheidbare musikalische Befunde werden angezeigt. Die automatisierte Korrektur im Produktstand ist auf eindeutige Klavier-Registerausreißer beschränkt. Weitere Phase-II-Korrekturen und die plattformübergreifende Prüfung sind offen.
 
-Nächster Prüfschritt: Bestand und Revision mit dem gemeinsamen Workflow sowie Herstelleranalysen und Plattformpaketen prüfen.
+Die Linux-Originalengine bestätigte native Erstellung, verschachtelte N-tolen mit korrekten Einsatz-Ticks, Liedtext, Save/Reopen und Undo. Sie führte die drei verifizierten Herstelleranalysen schreibgeschützt aus und bestätigte die Ablehnung einer veralteten Registerkorrektur. 132 Engine-Tests einschließlich Echtengine-Prüfung bestanden.
+
+Nächster Prüfschritt: CI-Paketbau für Windows und macOS verifizieren und Programme mit einer realen Maestro-Desktop-Installation integrieren.
 
 ---
 
