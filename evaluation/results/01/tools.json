@@ -1,0 +1,141 @@
+{
+  "tools": [
+    {
+      "inputSchema": {
+        "properties": {},
+        "type": "object",
+        "required": []
+      },
+      "description": "The Lua scripting API of Maestro: object kinds with typed properties and methods, generic field access, notation conventions and an example. Read it before writing scripts.",
+      "name": "describe_api"
+    },
+    {
+      "name": "list_files",
+      "description": "Score files (Maestro, Finale, MusicXML, MuseScore, MIDI) under the allowed folders, as paths to pass to open_score.",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "A folder inside the allowed folders (default: all of them)."
+          }
+        },
+        "type": "object",
+        "required": []
+      }
+    },
+    {
+      "name": "open_score",
+      "description": "Opens a score file and returns its id and a summary (title, staves, measures, import warnings).",
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Path of the file, absolute or relative to the first allowed folder."
+          }
+        },
+        "type": "object",
+        "required": [
+          "path"
+        ]
+      }
+    },
+    {
+      "name": "run_script",
+      "description": "Runs Lua code on an open score (globals: score, selection, params, maestro, print; iterators eachentry, eachcell, eachstaff, each, eachbackwards, pairsbykeys as in RGP Lua; editor.perform for the palette commands). Returns what print wrote, the returned values (as JSON) and how many changes were made; on error the message and line, and nothing changes. With read_only the changes are discarded.",
+      "inputSchema": {
+        "properties": {
+          "code": {
+            "description": "Lua 5.4 code. `return` values come back as JSON.",
+            "type": "string"
+          },
+          "score_id": {
+            "description": "The id returned by open_score.",
+            "type": "string"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Discard any change (default false)."
+          }
+        },
+        "type": "object",
+        "required": [
+          "score_id",
+          "code"
+        ]
+      }
+    },
+    {
+      "inputSchema": {
+        "properties": {
+          "score_id": {
+            "description": "The id returned by open_score.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number, from 1 (default 1).",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "score_id"
+        ]
+      },
+      "description": "Renders one page of an open score (page view) as an image, to check the result visually.",
+      "name": "render_page"
+    },
+    {
+      "inputSchema": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Where to save, absolute or relative to the first allowed folder."
+          },
+          "score_id": {
+            "type": "string",
+            "description": "The id returned by open_score."
+          }
+        },
+        "type": "object",
+        "required": [
+          "score_id",
+          "path"
+        ]
+      },
+      "description": "Saves an open score in a new file inside the allowed folders. The format comes from the extension: .maestro, .musicxml, .mxl, .musx, .mid. Existing files are not overwritten unless the server was started with --allow-overwrite; the original file never is.",
+      "name": "save_score"
+    },
+    {
+      "inputSchema": {
+        "properties": {
+          "score_id": {
+            "type": "string",
+            "description": "The id returned by open_score."
+          }
+        },
+        "type": "object",
+        "required": [
+          "score_id"
+        ]
+      },
+      "description": "Reverts the last script that changed the score.",
+      "name": "undo"
+    },
+    {
+      "inputSchema": {
+        "properties": {
+          "score_id": {
+            "type": "string",
+            "description": "The id returned by open_score."
+          }
+        },
+        "type": "object",
+        "required": [
+          "score_id"
+        ]
+      },
+      "description": "Closes an open score (unsaved changes are lost).",
+      "name": "close_score"
+    }
+  ]
+}
