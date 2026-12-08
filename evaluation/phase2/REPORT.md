@@ -138,3 +138,5 @@ Voraussetzungen sind Linux x86_64, Python 3.10+ mit Pillow, Inkscape, DejaVu San
     python presentation.py /tmp/maestro-phase2 /tmp/maestro-phase2-visual
 
 Die Prüfung vergleicht alle sechs Messberichte semantisch. Laufzeiten und neu generierte Ereignis-IDs werden aus diesem Vergleich herausgenommen. Alle Editionen und Vorher-Nachher-Vergleiche entstehen aus im Lauf erzeugten Maestro-SVGs. Die visuelle Abnahme erfolgte anhand der Renderings. Audio und plattformübergreifende Desktop-Prüfungen waren in dieser Phase offen.
+
+**Frischer GitHub-Checkout geprüft.** Auf Commit e17045385c6e20c1d1ed7208b40265aa353aaa78 reproduzierte der obige Lauf alle sechs semantischen Messberichte. Die fünf PNG-Vergleichstafeln waren byteidentisch. Die drei PDFs enthielten jeweils drei Seiten und denselben extrahierten Text. Alle sechs Belegarchive bestanden die ZIP-Integritätsprüfung. Der Branch-Diff zu Phase I umfasst ausschließlich Dateien in evaluation. Es wurden keine kostenpflichtigen API-Aufrufe oder App-Releases ausgelöst.

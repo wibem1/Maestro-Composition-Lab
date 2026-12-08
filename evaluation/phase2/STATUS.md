@@ -15,3 +15,5 @@
 [Ergebnisbericht mit Fähigkeitsmatrix und Entwicklungsplan](REPORT.md)
 
 Nächster isolierter Test: Eine Desktop-Referenz mit je einem Bild auf dem Titelblatt, an einem Takt und am Systemanfang nativ speichern und in Desktop-Ausgabe und Linux-Render vergleichen. Die konkreten Sollwerte stehen in Paket 13 des Ergebnisberichts.
+
+Frischer GitHub-Checkout: alle sechs Messberichte semantisch gleich, fünf Vergleichstafeln byteidentisch, drei PDF-Ausgaben und sechs Belegarchive geprüft.
