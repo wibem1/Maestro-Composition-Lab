@@ -1,0 +1,202 @@
+{
+  "case": 9,
+  "counts": null,
+  "open": {
+    "time": "4/4",
+    "file": "/tmp/mae/results/09/source.musicxml",
+    "score_id": "s1",
+    "staves": [
+      {
+        "name": "Klavier",
+        "number": 1,
+        "clef": "treble"
+      },
+      {
+        "name": "Klavier",
+        "number": 2,
+        "clef": "bass"
+      }
+    ],
+    "measures": 4,
+    "composer": "",
+    "title": "Maestro · Paket 09",
+    "keyFifths": 0
+  },
+  "layout_s": 0.079,
+  "layout": {
+    "pages": 1,
+    "systems": 1,
+    "measures": 4,
+    "entries": 28,
+    "slurs": 1
+  },
+  "system_breaks": [
+    [
+      1,
+      4,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 18387,
+      "elapsed_s": 0.01
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 32,
+      "export": 32,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 32,
+      "export": 32,
+      "missing": 4,
+      "extra": 4,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "3"
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "inspection": {
+    "values": [
+      {
+        "pageTexts": 0,
+        "blankPages": 0,
+        "firstMeasure": [
+          "dynamics",
+          "layers",
+          "pedals"
+        ],
+        "parts": 1,
+        "fields": [
+          "composer",
+          "hidesStartMetronome",
+          "key",
+          "playbackStyle",
+          "playbackStyleExact",
+          "saved",
+          "slurs",
+          "staves",
+          "tempo",
+          "time",
+          "title"
+        ],
+        "staves": [
+          {
+            "perc": false,
+            "abbr": "Kla.",
+            "name": "Klavier"
+          },
+          {
+            "abbr": "Kla.",
+            "perc": false,
+            "name": "Klavier"
+          }
+        ]
+      }
+    ],
+    "output": [],
+    "changes": 0
+  }
+}
