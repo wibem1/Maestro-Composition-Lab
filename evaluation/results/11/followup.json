@@ -1,0 +1,37 @@
+{
+  "first_entry": {
+    "tick": 0,
+    "s": 1,
+    "l": 1,
+    "notes": [
+      {
+        "octave": 5,
+        "alter": 0,
+        "step": 1
+      }
+    ],
+    "raw": {
+      "tiedToNext": false,
+      "id": "4210E822-6830-4138-8BCF-96ECCCF6FA18",
+      "duration": {
+        "dots": 0,
+        "value": 4
+      },
+      "tuplet": {
+        "normal": 2,
+        "isStart": true,
+        "actual": 3
+      },
+      "pitches": [
+        {
+          "step": 1,
+          "alter": 0,
+          "octave": 5
+        }
+      ]
+    },
+    "duration": "8",
+    "m": 1
+  },
+  "exact_note_only": true
+}

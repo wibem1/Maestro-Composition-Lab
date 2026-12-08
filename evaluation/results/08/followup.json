@@ -1,0 +1,302 @@
+{
+  "control": {
+    "notes": {
+      "source": 18,
+      "export": 18,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 18,
+      "export": 18,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 2,
+      ".//time-modification": 3,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 1,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 2,
+      ".//time-modification": 3,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 1,
+      ".//unpitched": 0
+    }
+  },
+  "render": [
+    10153
+  ],
+  "nested_control": {
+    "notes": {
+      "source": 22,
+      "export": 22,
+      "missing": 21,
+      "extra": 21,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "1",
+          "0",
+          "2/9",
+          [
+            "C",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          1,
+          "1",
+          "2/9",
+          "2/9",
+          [
+            "D",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          1,
+          "1",
+          "4/9",
+          "2/9",
+          [
+            "E",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          1,
+          "1",
+          "2/3",
+          "2/9",
+          [
+            "F",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          1,
+          "1",
+          "8/9",
+          "2/9",
+          [
+            "G",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          1,
+          "1",
+          "10/9",
+          "2/9",
+          [
+            "A",
+            "5",
+            "0"
+          ]
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          0,
+          "1",
+          "0",
+          "71/320",
+          [
+            "C",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          0,
+          "1",
+          "71/320",
+          "107/480",
+          [
+            "D",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          0,
+          "1",
+          "427/960",
+          "71/320",
+          [
+            "E",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          0,
+          "1",
+          "2/3",
+          "71/320",
+          [
+            "F",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          0,
+          "1",
+          "853/960",
+          "107/480",
+          [
+            "G",
+            "5",
+            "0"
+          ]
+        ],
+        [
+          "P1",
+          0,
+          "1",
+          "1067/960",
+          "71/320",
+          [
+            "A",
+            "5",
+            "0"
+          ]
+        ]
+      ]
+    },
+    "voice_numbers": {
+      "source": 22,
+      "export": 22,
+      "missing": 10,
+      "extra": 10,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "1",
+          "1"
+        ],
+        [
+          "P1",
+          4,
+          "1",
+          "1"
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          0,
+          "1",
+          "1"
+        ]
+      ]
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 8,
+      ".//time-modification": 9,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 0,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 6,
+      ".//time-modification": 9,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "nested_render": [
+    9652
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "ranges": {
+    "(1, 1)": [
+      60,
+      110
+    ],
+    "(1, 2)": [
+      67,
+      67
+    ],
+    "(2, 1)": [
+      48,
+      77
+    ]
+  },
+  "findings": [
+    [
+      [
+        1,
+        0
+      ],
+      "same pitch across hands",
+      [
+        74
+      ]
+    ],
+    [
+      [
+        2,
+        0
+      ],
+      "interval for musical review",
+      1
+    ],
+    [
+      [
+        3,
+        0
+      ],
+      "hand crossing",
+      [
+        74,
+        77
+      ]
+    ],
+    [
+      [
+        4,
+        0
+      ],
+      "right-hand span",
+      14
+    ],
+    [
+      [
+        4,
+        0
+      ],
+      "outside A0–C8"
+    ],
+    [
+      [
+        4,
+        960
+      ],
+      "right-hand span",
+      14
+    ],
+    [
+      [
+        4,
+        960
+      ],
+      "outside A0–C8"
+    ],
+    [
+      [
+        4,
+        1920
+      ],
+      "right-hand span",
+      14
+    ],
+    [
+      [
+        4,
+        1920
+      ],
+      "outside A0–C8"
+    ],
+    [
+      [
+        4,
+        2880
+      ],
+      "right-hand span",
+      14
+    ],
+    [
+      [
+        4,
+        2880
+      ],
+      "outside A0–C8"
+    ]
+  ]
+}

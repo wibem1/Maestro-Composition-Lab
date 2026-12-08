@@ -1,0 +1,213 @@
+{
+  "vocal_mid": {
+    "notes": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 96,
+      "export": 0,
+      "missing": 96,
+      "extra": 0,
+      "missing_examples": [
+        [
+          "lyric",
+          "P1",
+          1,
+          "0",
+          "1",
+          "begin",
+          "Blü",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "0",
+          "2",
+          "begin",
+          "Schö",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "1",
+          "end",
+          "ten",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "2",
+          "end",
+          "ne",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "2",
+          "1",
+          "single",
+          "süß",
+          true
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "2",
+          "2",
+          "single",
+          "Nacht",
+          true
+        ]
+      ],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 96,
+      ".//extend": 32,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 4,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "vocal_mxl": {
+    "notes": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 96,
+      "export": 96,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 96,
+      ".//extend": 32,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 96,
+      ".//extend": 32,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "manufacturer_finale": {
+    "measures": 16,
+    "composer": "Ludwig van Beethoven, arr. Maestro",
+    "keyFifths": 2,
+    "file": "/tmp/mae/finalprobes/10/manufacturer.musx",
+    "finaleData": "available as `finale` in scripts (musx)",
+    "time": "4/4",
+    "title": "Inno alla gioia",
+    "staves": [
+      {
+        "clef": "treble",
+        "number": 1,
+        "name": "Pianoforte"
+      },
+      {
+        "name": "Pianoforte",
+        "clef": "bass",
+        "number": 2
+      }
+    ],
+    "score_id": "s5"
+  }
+}

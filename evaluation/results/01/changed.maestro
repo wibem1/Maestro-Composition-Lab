@@ -1,0 +1,93 @@
+{
+  "composer" : "",
+  "hidesStartMetronome" : true,
+  "key" : {
+    "fifths" : 0
+  },
+  "playbackStyle" : "literal",
+  "playbackStyleExact" : "inTempo",
+  "saved" : "2026-12-08T14:46:42Z",
+  "staves" : [
+    {
+      "clef" : "treble",
+      "family" : "keyboards",
+      "id" : "8BE8BC96-1547-4881-947A-197E656A39DD",
+      "measures" : [
+        {
+          "layers" : [
+            [
+              {
+                "duration" : {
+                  "dots" : 0,
+                  "value" : 3
+                },
+                "id" : "8BF72761-ABD2-4221-AA46-FA4855717878",
+                "pitches" : [
+                  {
+                    "alter" : 0,
+                    "octave" : 4,
+                    "step" : 0
+                  }
+                ],
+                "tiedToNext" : false
+              },
+              {
+                "duration" : {
+                  "dots" : 0,
+                  "value" : 3
+                },
+                "id" : "25641047-7470-421C-A670-AD18FB81A9A3",
+                "pitches" : [
+                  {
+                    "alter" : 0,
+                    "octave" : 4,
+                    "step" : 3
+                  }
+                ],
+                "tiedToNext" : false
+              },
+              {
+                "duration" : {
+                  "dots" : 0,
+                  "value" : 3
+                },
+                "id" : "88A8A1C0-6708-4D6A-B72E-5952B288844B",
+                "pitches" : [
+                  {
+                    "alter" : 0,
+                    "octave" : 4,
+                    "step" : 2
+                  }
+                ],
+                "tiedToNext" : false
+              },
+              {
+                "duration" : {
+                  "dots" : 0,
+                  "value" : 3
+                },
+                "id" : "37821C71-C916-42A0-AE62-260732D9E7A0",
+                "pitches" : [
+                  {
+                    "alter" : 0,
+                    "octave" : 4,
+                    "step" : 4
+                  }
+                ],
+                "tiedToNext" : false
+              }
+            ]
+          ]
+        }
+      ],
+      "midiProgram" : 0,
+      "name" : "Flöte"
+    }
+  ],
+  "tempo" : 100,
+  "time" : {
+    "beatType" : 4,
+    "beats" : 4
+  },
+  "title" : "01-four-notes"
+}

@@ -1,0 +1,60 @@
+{
+  "schema": {
+    "values": [
+      {
+        "properties": {
+          "index": {
+            "writable": false,
+            "type": "number"
+          }
+        },
+        "genericFields": true,
+        "methods": {
+          "delete": "() -> nil",
+          "set": "(path, value) -> nil",
+          "raw": "() -> table",
+          "get": "(path) -> any",
+          "fields": "() -> list<string>",
+          "replace": "(table) -> nil"
+        },
+        "kind": "item"
+      },
+      {
+        "properties": [],
+        "genericFields": false,
+        "methods": {
+          "find": "(name) -> staff?",
+          "add": "(value) -> element"
+        },
+        "kind": "list"
+      }
+    ],
+    "output": [],
+    "changes": 0
+  },
+  "edit": {
+    "values": [],
+    "changes": 3,
+    "output": []
+  },
+  "texts": {
+    "changes": 0,
+    "output": [],
+    "values": [
+      [
+        {
+          "x": 100,
+          "y": 95,
+          "text": "Dornröschen · Titelrahmen",
+          "id": "DE2533F7-2565-4D61-BD21-65682838614F"
+        }
+      ]
+    ]
+  },
+  "render": [
+    21333
+  ],
+  "svg_contains_subtitle": true,
+  "svg_contains_frame": true,
+  "music_equal": true
+}
