@@ -1,4 +1,4 @@
-# Architektur und Datenflüsse — 3.0.0
+# Architektur und Datenflüsse — 4.0.0
 
 Ein gemeinsamer Python-Kern; zwei eigenständige native Hosts und zwei getrennte HTML-Ansichten.
 
@@ -14,6 +14,10 @@ Native Host → überwachte Python-Unterinstanz → Loopback-HTTP mit Sitzungsto
 Maestro wird über maestro-script/MCP gelesen: connect → API-Schema → describe_api → read_only-Skript → workspace-Snapshot. Dieser enthält die gesamte Partitur, Auswahlkennungen und einen unveränderlichen Vergleichsstand (guard).
 Auftrag + Snapshot → Anbieteradapter → KI-Antwort → score_response → composition/expression beziehungsweise replacement/workspace → validierter Vorschlag → atomare JSON-Sicherung.
 Anwendung: Original sichern → festen Lua-Schreiber erzeugen → Maestro-Probelauf (read_only) → derselbe Code als Transaktion → Bestätigung → Ergebnisstatus sichern. Modelltext wird niemals als ausführbares Skript benutzt.
+
+## Score Intelligence
+
+Validierter Entwurf → lokale musikalische Prüfung → begrenzte Korrektur → erneute Validierung → nativer Lua-Schreiber. Aus Maestro gelesene Daten werden ohne KI-Kosten geprüft. Ausgewählte Korrekturen erhalten eine Vorschau und werden bei Ausführung erneut gegen den nativen Lesestand abgeglichen. Kontextabhängige Hinweise unterstützen die bestehende Auswahlüberarbeitung. Die Herstelleranalysen laufen schreibgeschützt mit lokal verfügbaren, versionsgeprüften Skripten.
 
 ## Modulabhängigkeiten
 - maestro_analyse: lokaler HTTP-Router, Anbieter, Modelllisten, MCP, atomare Ergebnisspeicherung.

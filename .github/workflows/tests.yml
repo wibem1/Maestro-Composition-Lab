@@ -2,6 +2,7 @@ name: Verify and package 4.0.0
 on:
   push:
     branches: [main, fix/windows-blank-start-3.0.5, fix/lyrics-alignment-repair-3.0.6, dev/score-intelligence-4.0.0]
+    paths-ignore: [PROJECT_STATE.md]
   pull_request:
   workflow_dispatch:
 permissions:

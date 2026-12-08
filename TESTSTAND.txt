@@ -1,3 +1,9 @@
+Prüfstand 08.12.2026 — 4.0.0
+
+Testversion. 133 Engine-Tests inklusive echtem Linux-maestro-script (native Erzeugung, verschachtelte N-tolen, Gesangstext, Speichern und Rücklesen, Undo, Herstelleranalysen, Korrekturen und Konfliktprüfung), 14 Dienst-Selbsttests, 11 Mac-Hosttests unter Linux und beide UI-Regressionsprüfungen bestanden. Windows- und Mac-Ausgaben werden vom Paketlauf mit nativen Tests gebaut. Die Verbindung zur laufenden Maestro-Desktop-App und der Hörtest sind gesonderte Abnahmepunkte. Den Paketlauf zum Quellcommit auf GitHub prüfen.
+
+Historischer Prüfstand
+
 Prüfstand 03.12.2026 — 3.0.8
 
 **CI-geprüfter Prüfkandidat; echter Start auf dem Nutzerrechner und Maestro-Integration noch offen.** Nutzerprotokoll zum leeren Fenster in 3.0.7 meldet `FileNotFoundException` für `Microsoft.Web.WebView2.WinForms, Version=1.0.4191.47` oder eine Abhängigkeit. Die Windows-Paketierung kopierte diese NuGet-Assemblies und den x64 WebView2Loader nicht ausdrücklich. Der frühere CI-Test startete nur den Backenddienst und prüfte den Desktop-Host im `--self-test`, nicht das Hauptfenster.

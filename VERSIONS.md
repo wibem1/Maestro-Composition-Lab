@@ -1,3 +1,10 @@
+# 4.0.0 — 08. Dezember 2026 · Score Intelligence
+
+- Native Prüfung und musikalisch begrenzte Revision mit Vorschau, Quellschutz und Nachprüfung.
+- Originale Herstelleranalysen bei verfügbarer geprüfter Skriptfassung.
+- Native verschachtelte N-tolen, mit Herstellerengine geprüft.
+- Gemeinsamer Funktionsstand für Windows und Mac. Einzelheiten im Projektstand.
+
 # 3.0.8 — 03. Dezember 2026 · CI-geprüfter Prüfkandidat
 
 - Windows-Paketierung stellt WebView2 Core, WinForms und den x64 Loader ausdrücklich bereit und prüft deren Vorhandensein.
