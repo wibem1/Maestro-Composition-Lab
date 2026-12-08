@@ -107,7 +107,7 @@ namespace MaestroDesktop {
    display.DropDownItems.Add("Verkleinern",null,(s,e)=>view.ZoomFactor=Math.Max(0.6,view.ZoomFactor-0.1));
    display.DropDownItems.Add("Originalgröße",null,(s,e)=>view.ZoomFactor=1);
    var help=new ToolStripMenuItem("Hilfe");help.DropDownItems.Add("Diagnose speichern …",null,async(s,e)=>await SaveDiagnostics());
-   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n03.12.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
+   help.DropDownItems.Add("Über Maestro Composition Lab",null,(s,e)=>MessageBox.Show("Maestro Composition Lab "+Program.Version+"\n08.12.2026\nKomposition, Analyse und direkte Übergabe an Maestro.\nEigenständige Begleit-App; kein Bestandteil von Maestro.","Über",MessageBoxButtons.OK,MessageBoxIcon.Information));
    menu.Items.AddRange(new ToolStripItem[]{file,display,help});return menu;
   }
   async Task StartAsync() {

@@ -31,6 +31,19 @@ class ScoreQuality(unittest.TestCase):
         self.assertEqual(score["staves"][0]["bars"][0]["voices"][0][2][1],["E8"])
         self.assertEqual(composition.validate(changed),changed)
 
+    def test_only_regular_generated_voice_is_completed(self):
+        score=example()
+        bar=score["staves"][0]["bars"][0]
+        bar.clear()
+        bar["voices"]=[[["q",["C4"]],["q",["D4"]],["q",["E4"]],["8",["F4"]]]]
+        score["staves"][0]["lyrics"]=[]
+        completed,edits=quality.complete_regular_draft_bars(score)
+        self.assertEqual(len(edits),1)
+        composition.validate(completed)
+        self.assertEqual(bar["voices"][0][-1][0],"8")
+        score["staves"][0]["lyrics"]=[[1,1,1,"Blü",True]]
+        self.assertEqual(quality.complete_regular_draft_bars(score),(score,[]))
+
     @unittest.skipUnless(os.environ.get("MAESTRO_SCRIPT_TEST"),"Hersteller-CLI nicht konfiguriert")
     def test_native_write_save_reopen_and_undo(self):
         binary=Path(os.environ["MAESTRO_SCRIPT_TEST"]).resolve()
@@ -67,14 +80,15 @@ class ScoreQuality(unittest.TestCase):
                 self.assertEqual([x["status"] for x in vendor],["ok"]*3)
                 code="""score.staves[1].name='Klavier'
 local m=score.staves[1].measures[1]
-m:layer(1)[3].notes[1].name='E8'"""
+m:layer(1)[3].notes[1].name='E8'
+m:layer(1)[10]:setNotes({'E3','C#6'})"""
                 client.tool("run_script",dict(args,score_id=after,code=code,read_only=False))
                 source=workspace.parse_tool_result(client.tool("run_script",dict(
                     args,score_id=after,code=workspace.read_lua("all"))))
                 source["scope"]="selection"
-                source["selected_ids"]=[workspace.entries(source)[2]["id"]]
+                source["selected_ids"]=[workspace.entries(source)[n]["id"] for n in (2,9)]
                 plan=quality.plan_native(source)
-                self.assertEqual([(x["before"],x["after"]) for x in plan],[("E8","E5")])
+                self.assertEqual([(x["before"],x["after"]) for x in plan],[("E8","E5"),("C#6","C#4")])
                 transaction=quality.native_revision_lua(source,plan)
                 patched=client.tool("run_script",dict(args,score_id=after,code=transaction,read_only=False))
                 self.assertIn("WORKSPACE_APPLIED",str(patched))
@@ -84,5 +98,21 @@ m:layer(1)[3].notes[1].name='E8'"""
 
                 client.tool("undo",{"score_id":sid})
                 self.assertEqual(content("run_script",probe)["values"],["Leer"])
+                cadence=[("G4","C4","G3","C3"),("C5","C4","A3","F3"),
+                         ("F4","B3","G3","G2"),("E4","Bb3","G3","C3")]
+                score=dict(title="SATB",composer="",time=[4,4],key=[0,"major"],tempo=90,
+                           staves=[dict(name=name,clef="treble" if i<2 else "bass",
+                                    bars=[dict(voices=[[["w",[bar[i]]]]]) for bar in cadence])
+                                    for i,name in enumerate(("Sopran","Alt","Tenor","Bass"))])
+                client.tool("run_script",dict(args,code=workspace.score_lua(score,"compose"),read_only=False))
+                source=workspace.parse_tool_result(client.tool("run_script",dict(args,code=workspace.read_lua("all"))))
+                source["scope"]="selection"
+                edits=quality.plan_native(source)
+                self.assertEqual([(x["bar"],x["before"],x["after"]) for x in edits],
+                                 [(2,"C5","A4"),(4,"Bb3","C4")])
+                self.assertIn("WORKSPACE_APPLIED",str(client.tool("run_script",dict(
+                    args,code=quality.native_revision_lua(source,edits),read_only=False))))
+                final=workspace.parse_tool_result(client.tool("run_script",dict(args,code=workspace.read_lua("all"))))
+                self.assertEqual(quality.plan_native(final),[])
             finally:
                 client.close()

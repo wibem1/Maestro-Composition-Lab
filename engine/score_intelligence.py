@@ -176,8 +176,81 @@ def attach_source_report(source):
     return source
 
 
+def _satb_repairs(source, rows, selected):
+    """Apply local chord-function evidence to selected, strong-beat SATB notes."""
+    names=[s["name"] for s in source["staves"]]
+    if len(names)!=4 or not all(re.fullmatch(pattern,name.strip(),re.I)
+            for pattern,name in zip(("sopran(?:o)?","alt(?:o)?","tenor","bass"),names)):
+        return []
+    key=source.get("key")
+    if not isinstance(key,dict) or key.get("mode","major")!="major" or key.get("minor"):
+        return []
+    fifths=key.get("fifths")
+    if type(fifths) is not int:
+        return []
+    tonic=fifths*7%12
+    first=defaultdict(dict)
+    for row in rows:
+        if row["layer"]==1 and row["tick"]==0 and len(row["pitches"])==1:
+            tone=midi(row["pitches"][0])
+            if tone is not None:
+                first[row["bar"]][row["staff"]]=(row,tone)
+
+    def can_change(row):
+        return (row["id"] in selected and not row["tied"] and not row.get("is_grace")
+                and not row["raw"].get("lyrics")
+                and not any(e["staff"]==row["staff"] and e["layer"]==row["layer"]
+                            and e["bar"]==row["bar"]-1 and e["tied"] for e in rows))
+
+    def edit(row,replacement,reason):
+        name=("C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B")[replacement%12]+str(replacement//12-1)
+        return dict(id=row["id"],before=row["pitches"][0],after=name,reason=reason,
+                    note_index=1,count=1,staff=row["staff"],bar=row["bar"],layer=1,tick=0)
+
+    changes=[]
+    for bar,current in sorted(first.items()):
+        prior=first.get(bar-1,{})
+        if len(current)!=4 or len(prior)!=4:
+            continue
+        pitches={k:v[1] for k,v in current.items()}
+        previous={k:v[1] for k,v in prior.items()}
+        # Dominant seventh to root-position tonic. The three other voices must
+        # independently identify the tonic triad and the previous bass its dominant.
+        dominant={(tonic+i)%12 for i in (7,11,2,5)}
+        triad={(tonic+i)%12 for i in (0,4,7)}
+        chord_before={t%12 for t in previous.values()}
+        for staff in (2,3):
+            row,current_tone=current[staff]
+            other={n%12 for i,n in pitches.items() if i!=staff}
+            lead=previous[staff]
+            if (can_change(row) and pitches[4]%12==tonic and other==triad
+                    and previous[4]%12==(tonic+7)%12 and chord_before<=dominant
+                    and (tonic+5)%12 in chord_before and lead%12==(tonic+11)%12
+                    and current_tone%12 not in triad
+                    and pitches[staff-1]>=lead+1>=pitches[staff+1]):
+                changes.append(edit(row,lead+1,"Nicht aufgelöster Leitton in eindeutiger Dominant-Tonika-Kadenz"))
+        row,sop=current[1]
+        bass=pitches[4]
+        old_sop,old_bass=previous[1],previous[4]
+        following=first.get(bar+1,{})
+        if not (can_change(row) and 1 in following and (sop-bass)%12==(old_sop-old_bass)%12==7
+                and (sop-old_sop)*(bass-old_bass)>0):
+            continue
+        other={pitches[i]%12 for i in (2,3,4)}
+        implied=[{root,(root+third)%12,(root+7)%12} for root in range(12) for third in (3,4)
+                 if {root,(root+third)%12,(root+7)%12}==other]
+        if len(implied)!=1 or sop%12 not in other:
+            continue
+        next_tone=following[1][1]
+        replacements=sorted((abs(n-old_sop)+abs(n-next_tone),n) for n in range(max(60,pitches[2]),82)
+                            if n%12 in other and (n-bass)%12 not in (0,7))
+        if replacements and (len(replacements)==1 or replacements[0][0]<replacements[1][0]):
+            changes.append(edit(row,replacements[0][1],"Außenstimmenquinte bei eindeutigem Dreiklang"))
+    return changes
+
+
 def plan_native(source):
-    """Propose an octave-only correction on an explicitly selected native note."""
+    """Propose reversible, same-pitch-class corrections in the selected piano voice."""
     rows = native_rows(source)
     chosen = set(source["selected_ids"])
     by_voice = defaultdict(list)
@@ -189,27 +262,63 @@ def plan_native(source):
         if not PIANO.search(group[0]["name"]):
             continue
         for index,row in enumerate(group):
-            if (row["id"] not in chosen or len(row["pitches"])!=1 or row["tied"]
-                    or row.get("is_grace") or row["raw"].get("lyrics")
+            names=row["pitches"]
+            raw=row["raw"]
+            if (row["id"] not in chosen or not names or row["tied"]
+                    or row.get("is_grace") or raw.get("lyrics") or raw.get("arpeggio")
                     or (index and group[index-1]["tied"])):
                 continue
-            pitch=row["pitches"][0]
-            current=midi(pitch)
-            if current is None or 21<=current<=108:
+            values=[midi(pitch) for pitch in names]
+            if any(value is None for value in values):
                 continue
-            near=[midi(e["pitches"][0]) for e in group[max(0,index-2):index+3]
-                  if e is not row and len(e["pitches"])==1 and not e.get("is_grace")]
-            near=[note for note in near if note is not None and 21<=note<=108]
-            if len(near)<2:
+            if len(names)==1 and not 21<=values[0]<=108:
+                near=[midi(e["pitches"][0]) for e in group[max(0,index-2):index+3]
+                      if e is not row and len(e["pitches"])==1 and not e.get("is_grace")]
+                near=[note for note in near if note is not None and 21<=note<=108]
+                if len(near)<2:
+                    continue
+                note_index=0
+                low,high=21,108
+                target=median(near)
+                reason="Klavierumfang"
+            elif len(names)==2 and max(values)-min(values)>24 and min(values)>=21:
+                note_index=values.index(max(values))
+                low,high=min(values)+1,min(min(values)+12,108)
+                target=high
+                reason="Klaviergriff"
+            else:
                 continue
-            token=PITCH.fullmatch(pitch)
-            candidates=[pitch[:token.start(3)]+str(octave) for octave in range(9)]
-            distances=sorted((abs(midi(p)-median(near)),p) for p in candidates if 21<=midi(p)<=108)
-            if len(distances)>1 and distances[0][0]==distances[1][0]:
+            pitch=names[note_index]
+            match=PITCH.fullmatch(pitch)
+            candidates=[pitch[:match.start(3)]+str(octave) for octave in range(9)]
+            distances=sorted((abs(midi(p)-target),p) for p in candidates if low<=midi(p)<=high)
+            if not distances or len(distances)>1 and distances[0][0]==distances[1][0]:
                 continue
-            changes.append(dict(id=row["id"],before=pitch,after=distances[0][1],
-                                staff=row["staff"],bar=row["bar"],layer=row["layer"],tick=row["tick"]))
+            changes.append(dict(id=row["id"],before=pitch,after=distances[0][1],reason=reason,
+                                note_index=note_index+1,count=len(names),staff=row["staff"],
+                                bar=row["bar"],layer=row["layer"],tick=row["tick"]))
+    changes.extend(_satb_repairs(source,rows,chosen))
+    candidate=deepcopy(rows)
+    by_id={row["id"]:row for row in candidate}
+    for change in changes:
+        by_id[change["id"]]["pitches"][change["note_index"]-1]=change["after"]
+    def keys(report):
+        return {(f["staff"],f["bar"],f["layer"],f["tick"],f["kind"]) for f in report["findings"]}
+    if keys(inspect(candidate))-keys(inspect(rows)):
+        return []
     return changes
+
+
+def patch_preview(source,changes):
+    import workspace
+
+    original={e["id"]:e["pitches"] for e in workspace.entries(source)}
+    preview=[]
+    for change in changes:
+        pitches=original[change["id"]][:]
+        pitches[change["note_index"]-1]=change["after"]
+        preview.append({"id":change["id"],"pitches":pitches})
+    return preview
 
 
 def native_revision_lua(source,changes):
@@ -230,19 +339,46 @@ end
 local edits="""+workspace.lua(changes)+"""
 local touched={}
 for _,change in ipairs(edits) do
- local e=assert(refs[change.id],'Ziel fehlt');local n=e.notes[1]
- assert(#e.notes==1 and n.name==change.before,'Tonhoehe weicht von der Vorschau ab')
+ local e=assert(refs[change.id],'Ziel fehlt');local n=e.notes[change.note_index]
+ assert(#e.notes==change.count and n.name==change.before,'Tonhoehe weicht von der Vorschau ab')
  n.name=change.after
  assert(n.name==change.after and n.midi>=21 and n.midi<=108,'Tonhoehe konnte nicht geschrieben werden')
- touched[e.id]=true
+ touched[e.id]=change.note_index
 end
 for _,x in ipairs(expected) do
  local r=refs[x.id]:raw()
  if touched[x.id] then
-  for _,k in ipairs({'step','octave','alter'}) do r.pitches[1][k]=x.raw.pitches[1][k] end
+  local index=touched[x.id]
+  for _,k in ipairs({'step','octave','alter'}) do r.pitches[index][k]=x.raw.pitches[index][k] end
  end
  assert(json(r)==json(x.raw),'Musik ausserhalb der erlaubten Tonhoehe wurde veraendert')
 end
 assert(json(score:raw())=="""+workspace.lua(source["guard"])+""",'Partiturmerkmale wurden veraendert')
 print('WORKSPACE_APPLIED')
 """
+
+
+def complete_regular_draft_bars(score):
+    """Complete an arithmetic gap in a regular, generated quarter-note pattern."""
+    if not isinstance(score,dict):
+        return score,[]
+    revised=deepcopy(score)
+    edits=[]
+    for si,staff in enumerate(revised.get("staves",[]),1):
+        if not isinstance(staff,dict) or staff.get("lyrics"):
+            continue
+        for bi,bar in enumerate(staff.get("bars",[]),1):
+            if not isinstance(bar,dict) or bar.get("time",revised.get("time"))!=[4,4] or bar.get("tuplets"):
+                continue
+            for vi,voice in enumerate(bar.get("voices",[]),1):
+                if not isinstance(voice,list) or len(voice)!=4:
+                    continue
+                if any(not isinstance(e,list) or not 2<=len(e)<=4 or not e[1] or
+                       len(e)==4 and e[3] for e in voice):
+                    continue
+                if [e[0] for e in voice]!=["q","q","q","8"]:
+                    continue
+                voice[-1][0]="q"
+                edits.append(dict(staff=si,bar=bi,layer=vi,tick=2880,index=4,before="8",after="q",
+                                  reason="Vollständiger 4/4-Takt mit regelmäßigem Viertelpuls im Entwurf."))
+    return revised,edits

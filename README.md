@@ -6,7 +6,9 @@ Im Maestro-Mixer für die Gesangsstimme Deutsch als Liedtextsprache und eine pas
 
 Gemeinsame Engine, getrennte Mac- und Windows-Oberflächen. Native Hosts: AppKit/WKWebView und WinForms/WebView2.
 
-**Prüfkandidat, nicht freigegeben.** Das Nutzerprotokoll aus 3.0.7 belegte eine fehlende WebView2.WinForms-Assembly oder Abhängigkeit. GitHub Actions hat den Windows-Paketbau und die Initialisierung des WinForms-Hauptfensters bestanden ([Lauf 47113328079](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/47113328079)). Der konkrete Start auf deinem Rechner mit Maestro bleibt noch zu bestätigen; deshalb ist 3.0.8 ein Prüfpaket und noch keine endgültige Freigabe.
+**Version 4.0.0 · Score Intelligence.** „Lokal prüfen“ untersucht die eingelesene Partitur ohne KI-Abfrage. In der Überarbeitung entsteht für eindeutig lösbare Stellen ein Vorschlag in der markierten Auswahl. Die bestehende Schaltfläche „Änderungen anwenden“ überträgt ihn mit Quellschutz und Rückleseprüfung. Der neue Kompositionsweg behält Liedtext, Ausdruck und Bearbeitungsabläufe bei und schreibt auch verschachtelte N-tolen nativ.
+
+Installationspakete, realer Testumfang und ausstehende Desktop-Abnahme stehen im [Projektstand](PROJECT_STATE.md).
 
 - [Architektur und Funktionsgleichheit](ARCHITEKTUR.md)
 - [Teststand und Einschränkungen](TESTSTAND.txt)

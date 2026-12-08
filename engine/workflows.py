@@ -317,7 +317,12 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
         elif mode=='revise':
             if revise_kind=='replace':record['replacement']=r.validate(w.parse_json(reply['answer']),source)
             else:record['patches']=w.patches(w.parse_json(reply['answer']),source)
-        else:record['composition']=prepare_score(score_response.decode(reply['answer'],record['warnings']),mode,source,instruments,bars,transition_bars,record['warnings'])
+        else:
+            decoded=score_response.decode(reply['answer'],record['warnings'])
+            rhythm=[]
+            if mode=='compose' and not verses:
+                decoded,rhythm=score_intelligence.complete_regular_draft_bars(decoded)
+            record['composition']=prepare_score(decoded,mode,source,instruments,bars,transition_bars,record['warnings'])
         if verses:
             c.check_song_text(record['composition'], lyrics)
             prosody.check_setting(record['composition'], plan)
@@ -326,6 +331,7 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
             checked, quality = score_intelligence.review_draft(
                 record['composition'], auto_revise=mode=='compose' and not verses)
             record['composition']=c.validate(checked)
+            quality['corrections'].extend(rhythm)
             record['score_intelligence']=quality
     except (ValueError,TypeError,KeyError,IndexError) as e:
         record['validation_error']=str(e)
@@ -481,7 +487,7 @@ def apply(api,record,score_id,path):
         if record.get('native_quality_changes'):
             expected=score_intelligence.plan_native(source)
             if mode!='revise' or source['scope']!='selection' or expected!=record['native_quality_changes']:
-                raise c.ScoreError('Gespeicherte Registerkorrektur passt nicht zur geprüften Auswahl.')
+                raise c.ScoreError('Gespeicherte musikalische Korrektur passt nicht zur geprüften Auswahl.')
             code=score_intelligence.native_revision_lua(source,expected)
         elif mode=='revise':code=r.writer(record['replacement'],source) if record.get('revise_kind')=='replace' else w.patch_lua(record['patches'],source)
         elif mode=='continue' and record.get('transition_bars'):code=t.writer(record['composition'],source,record['transition_bars'],record['bars'])
@@ -611,13 +617,13 @@ def dispatch(server,route,body,api):
             raise c.ScoreError('Bitte zuerst die gewünschten Noten in Maestro markieren und einlesen.')
         changes=score_intelligence.plan_native(source)
         if not changes:
-            raise c.ScoreError('Keine eindeutige Registerkorrektur in der Auswahl gefunden.')
+            raise c.ScoreError('Keine eindeutige musikalische Korrektur in der Auswahl gefunden.')
         record={'id':uuid.uuid4().hex,'mode':'revise','revise_kind':'patch',
-                'task':'Score Intelligence · Registerkorrektur','source':source,
+                'task':'Score Intelligence · musikalische Korrektur','source':source,
                 'native_quality_changes':changes,'score_intelligence':{
                     **score_intelligence.assess_native(source),'corrections':changes},
-                'patches':w.patches({'changes':[{'id':x['id'],'pitches':[x['after']]} for x in changes],
-                    'explanation':'Vorschlag für eindeutig außerhalb des Klavierumfangs liegende Töne.'},source)}
+                'patches':w.patches({'changes':score_intelligence.patch_preview(source,changes),
+                    'explanation':'Vorschlag für eindeutig eingegrenzte Stellen im ausgewählten Notentext.'},source)}
         record['saved_path']=api.save_composition(record)
         server.compositions[record['id']]=record
         return record

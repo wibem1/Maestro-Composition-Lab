@@ -48,14 +48,14 @@ async function refreshScores(target=false){const old=$('sourceScore').value;cons
 $('scores').onclick=()=>action(async()=>{const list=await refreshScores(currentMode==='compose');status(list.length+' Partituren gefunden.'+(!$('sourceScore').value?' Bitte auswählen.':''))});
 $('sourceScore').onchange=()=>{scoreChoices[currentMode]=$('sourceScore').value;if(sources[currentMode]&&sources[currentMode].score_id!==$('sourceScore').value){delete sources[currentMode];renderSource()}};
 $('scope').onchange=()=>{delete sources[currentMode];renderSource()};
-function scoreQuality(q){if(!q)return '';const edits=(q.corrections||[]).map(d=>'Korrigiert · Takt '+d.bar+', System '+d.staff+': '+d.before+' → '+d.after+' ('+d.reason+')');const findings=(q.findings||[]).map(d=>d.kind+' · Takt '+d.bar+', System '+d.staff+', Stimme '+d.layer+': '+d.message);return [q.entry_count+' Einträge geprüft.',...edits,...findings,...(q.vendor||[]).flatMap(v=>[v.name+': '+(v.message||''),...(v.output||[])]),...(q.additional_findings?[q.additional_findings+' weitere Hinweise.']:[])].join('\n');}
+function scoreQuality(q){if(!q)return '';const edits=(q.corrections||[]).map(d=>'Korrigiert · Takt '+d.bar+', System '+d.staff+': '+d.before+' → '+d.after+' ('+(d.reason||'Klavierumfang')+')');const findings=(q.findings||[]).map(d=>d.kind+' · Takt '+d.bar+', System '+d.staff+', Stimme '+d.layer+': '+d.message);return [q.entry_count+' Einträge geprüft.',...edits,...findings,...(q.vendor||[]).flatMap(v=>[v.name+': '+(v.message||''),...(v.output||[])]),...(q.additional_findings?[q.additional_findings+' weitere Hinweise.']:[])].join('\n');}
 async function readSource(vendor=false){if(!$('sourceScore').value)await refreshScores(false);if(!$('sourceScore').value)throw Error('Bitte zuerst die gewünschte Maestro-Partitur auswählen.');const scope=currentMode==='revise'?'selection':currentMode==='analysis'?$('scope').value:'all';status('Partitur wird aus Maestro eingelesen …');const s=await api('/workspace/read',{score_id:$('sourceScore').value,scope,path:$('path').value.trim(),vendor});sources[currentMode]=s;renderSource();status('Eingelesen: '+s.selected_ids.length+' Einträge. Jetzt den Auftrag ausführen.'+(s.score_intelligence?.findings.length?' Score Intelligence: '+s.score_intelligence.findings.length+' Hinweise.':''));return s}
 $('read').onclick=()=>action(()=>readSource());
 $('scoreCheck').onclick=()=>action(async()=>{
  const s=await readSource(currentMode==='analysis');
  if(currentMode==='revise'){
   const r=await api('/workspace/score-intelligence/revise',{source_id:s.id});
-  records.revise=r;renderResult();status('Registerkorrektur geprüft. Vorschlag kann in Maestro angewendet werden.');
+  records.revise=r;renderResult();status('Musikalische Korrektur geprüft. Vorschlag kann in Maestro angewendet werden.');
  }
 });
 function renderProsody(plan){

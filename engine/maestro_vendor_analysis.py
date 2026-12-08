@@ -54,6 +54,8 @@ def sources(binary=None, directories=None):
 
 
 def analyze(client,score_id,binary=None):
+    from maestro_analyse import UserError
+
     supplied=sources(binary)
     result=[]
     for name,(title,digest,options) in SCRIPTS.items():
@@ -72,6 +74,6 @@ def analyze(client,score_id,binary=None):
             if payload.get("error"):
                 raise ValueError(payload["error"]["message"])
             record.update(status="ok",output=payload.get("output",[]),script=marker)
-        except (RuntimeError, ValueError, KeyError, TypeError, IndexError) as error:
+        except (UserError, RuntimeError, ValueError, KeyError, TypeError, IndexError) as error:
             record.update(status="error",message=str(error))
     return result

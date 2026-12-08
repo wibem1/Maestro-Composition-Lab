@@ -2,11 +2,11 @@
 
 Arbeitszweig: dev/score-intelligence-4.0.0. Ausgangspunkt: 3.0.8, Commit cdbb3fc. [Entwicklungsauftrag](DEVELOPMENT_4.0.0.md).
 
-Lokale Qualitätsprüfung für Entwürfe und native Bestandsaufnahmen. Konservative Registerkorrekturen mit vollständigem Noteneintragsvergleich sowie erneuter Prüfung im Live-Workflow. Nicht eindeutig entscheidbare musikalische Befunde werden angezeigt. Die automatisierte Korrektur im Produktstand ist auf eindeutige Klavier-Registerausreißer beschränkt. Weitere Phase-II-Korrekturen und die plattformübergreifende Prüfung sind offen.
+Lokale Qualitätsprüfung für Entwürfe und native Bestandsaufnahmen. Der Workflow protokolliert eindeutige Korrekturen von Klavier-Registerausreißern, extremen Zweitongriffen, einer klar begrenzten rhythmischen Entwurfslücke und vorbereiteten SATB-Konstellationen. In bestehenden Partituren gelten Auswahl, Quellprüfung, atomare Anwendung, vollständiger Vergleich der Noteneinträge und erneute Prüfung. Kontextabhängige Stellen verbleiben als Befunde.
 
-Die Linux-Originalengine bestätigte native Erstellung, verschachtelte N-tolen mit korrekten Einsatz-Ticks, Liedtext, Save/Reopen und Undo. Sie führte die drei verifizierten Herstelleranalysen schreibgeschützt aus und bestätigte die Ablehnung einer veralteten Registerkorrektur. 132 Engine-Tests einschließlich Echtengine-Prüfung bestanden.
+Die Linux-Originalengine bestätigte native Erstellung, verschachtelte N-tolen mit korrekten Einsatz-Ticks, Liedtext, Save/Reopen und Undo. Sie führte die drei verifizierten Herstelleranalysen schreibgeschützt aus und bestätigte die Ablehnung einer veralteten Korrektur. 133 Engine-Tests, 14 Dienst-Selbsttests, 11 Mac-Hosttests unter Linux und beide UI-Regressionsläufe wurden geprüft. CI [48141425746](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48141425746) bestand für den vorherigen Quellcommit auf Windows, macOS Apple Silicon und macOS Intel. Die Desktop-Verbindung zu einer laufenden Original-Maestro-App und Audio sind offen.
 
-Nächster Prüfschritt: CI-Paketbau für Windows und macOS verifizieren und Programme mit einer realen Maestro-Desktop-Installation integrieren.
+Nächster Prüfschritt: CI-Pakete des abschließenden Quellstands prüfen und die reale Maestro-Desktop-Integration auf Windows und macOS abnehmen.
 
 ---
 
