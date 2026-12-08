@@ -1,0 +1,210 @@
+{
+  "case": 2,
+  "counts": null,
+  "open": {
+    "composer": "",
+    "file": "/tmp/mae/results/02/source.musicxml",
+    "time": "4/4",
+    "keyFifths": 0,
+    "title": "Maestro · Paket 02",
+    "measures": 32,
+    "score_id": "s1",
+    "staves": [
+      {
+        "clef": "treble",
+        "number": 1,
+        "name": "Klavier"
+      },
+      {
+        "clef": "bass",
+        "number": 2,
+        "name": "Klavier"
+      }
+    ]
+  },
+  "layout_s": 0.251,
+  "layout": {
+    "pages": 1,
+    "systems": 6,
+    "measures": 32,
+    "entries": 180,
+    "slurs": 1
+  },
+  "system_breaks": [
+    [
+      1,
+      5,
+      1
+    ],
+    [
+      6,
+      10,
+      1
+    ],
+    [
+      11,
+      15,
+      1
+    ],
+    [
+      16,
+      20,
+      1
+    ],
+    [
+      21,
+      26,
+      1
+    ],
+    [
+      27,
+      32,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 64418,
+      "elapsed_s": 0.025
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 180,
+      "export": 180,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 180,
+      "export": 180,
+      "missing": 32,
+      "extra": 32,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "3"
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 2,
+      ".//key": 2,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 2,
+      ".//key": 2,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  }
+}
