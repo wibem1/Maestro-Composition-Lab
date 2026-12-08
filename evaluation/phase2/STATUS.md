@@ -11,3 +11,7 @@
 - Paket 17: drei Wege für 62 identische Tonereignisse geprüft. Lua erhält verschachtelte N-tolen und berechnet die Rundung selbst.
 
 - Paket 18: fünf gezielte Korrekturen, identischer Restbestand und Abbruch bei veralteter Vorbedingung.
+
+[Ergebnisbericht mit Fähigkeitsmatrix und Entwicklungsplan](REPORT.md)
+
+Nächster isolierter Test: Eine Desktop-Referenz mit je einem Bild auf dem Titelblatt, an einem Takt und am Systemanfang nativ speichern und in Desktop-Ausgabe und Linux-Render vergleichen. Die konkreten Sollwerte stehen in Paket 13 des Ergebnisberichts.

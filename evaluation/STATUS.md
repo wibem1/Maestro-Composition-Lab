@@ -24,3 +24,7 @@ Eine im Maestro-Desktop gespeicherte Testpartitur mit einem eindeutig freigegebe
 ## Stand der App
 
 Nur der Forschungsbranch und das Verzeichnis evaluation wurden bearbeitet. Keine neue App-Version oder Freigabe.
+
+## Phase II
+
+[Vertiefende Evaluation der Pakete 13–18](phase2/REPORT.md) · [Forschungsstand](phase2/STATUS.md)
