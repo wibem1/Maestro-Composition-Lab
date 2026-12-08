@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   core:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0
+      - run: sudo apt-get update && sudo apt-get install -y liblua5.4-0 libcurl4t64 libxml2
       - run: python -m unittest discover -s engine -p 'test_*.py' -v
       - run: python engine/selftest.py
       - name: Verify native score intelligence with vendor Linux engine
@@ -26,6 +26,8 @@ jobs:
           curl -fsSL --max-time 120 https://maestroscore.app/files/maestro-script-linux/maestro-script-linux-x86_64.tar.gz -o "$archive"
           echo "bbf32d679c4c99abe713ee9d49c94d8c64c6cc02bbc33c94c7ce047b1c4c9209  $archive" | sha256sum -c
           tar -xzf "$archive" -C "$RUNNER_TEMP"
+          ldd "$RUNNER_TEMP/maestro-script-linux-x86_64/maestro-script"
+          "$RUNNER_TEMP/maestro-script-linux-x86_64/maestro-script" version
           MAESTRO_SCRIPT_TEST="$RUNNER_TEMP/maestro-script-linux-x86_64/maestro-script" python -m unittest discover -s engine -p test_score_intelligence.py -v
       - run: python -m unittest discover -s macos/mac_tests -v
       - run: node engine/ui_selftest.js windows
