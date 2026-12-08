@@ -1,0 +1,334 @@
+{
+  "case": 11,
+  "counts": null,
+  "open": {
+    "title": "Maestro · Paket 11",
+    "file": "/tmp/mae/results/11/source.musicxml",
+    "score_id": "s1",
+    "composer": "",
+    "measures": 8,
+    "staves": [
+      {
+        "number": 1,
+        "clef": "treble",
+        "name": "Klavier"
+      },
+      {
+        "number": 2,
+        "clef": "bass",
+        "name": "Klavier"
+      }
+    ],
+    "keyFifths": 0,
+    "time": "4/4"
+  },
+  "layout_s": 0.079,
+  "layout": {
+    "pages": 1,
+    "systems": 2,
+    "measures": 8,
+    "entries": 52,
+    "slurs": 1
+  },
+  "system_breaks": [
+    [
+      1,
+      4,
+      1
+    ],
+    [
+      5,
+      8,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 30055,
+      "elapsed_s": 0.012
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 52,
+      "export": 52,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 52,
+      "export": 52,
+      "missing": 8,
+      "extra": 8,
+      "missing_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "3"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "3"
+        ]
+      ],
+      "extra_examples": [
+        [
+          "P1",
+          1,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          2,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          3,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          4,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          5,
+          "2",
+          "5"
+        ],
+        [
+          "P1",
+          6,
+          "2",
+          "5"
+        ]
+      ]
+    },
+    "lyrics": {
+      "source": 44,
+      "export": 44,
+      "missing": 4,
+      "extra": 4,
+      "missing_examples": [
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "1",
+          "end",
+          "ten",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "2",
+          "end",
+          "ne",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          3,
+          "1",
+          "1",
+          "end",
+          "ten",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          3,
+          "1",
+          "2",
+          "end",
+          "ne",
+          false
+        ]
+      ],
+      "extra_examples": [
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "1",
+          "single",
+          "ten",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          1,
+          "1",
+          "2",
+          "single",
+          "ne",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          3,
+          "1",
+          "1",
+          "single",
+          "ten",
+          false
+        ],
+        [
+          "lyric",
+          "P1",
+          3,
+          "1",
+          "2",
+          "single",
+          "ne",
+          false
+        ]
+      ]
+    },
+    "features_source": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 44,
+      ".//extend": 16,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 1,
+      ".//staves": 1,
+      ".//time": 1,
+      ".//key": 1,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 2,
+      ".//pedal": 2,
+      ".//dynamics": 2,
+      ".//tuplet": 4,
+      ".//time-modification": 6,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 44,
+      ".//extend": 16,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "inspection": {
+    "values": [
+      {
+        "firstMeasure": [
+          "dynamics",
+          "layers",
+          "pedals"
+        ],
+        "blankPages": 0,
+        "fields": [
+          "composer",
+          "hidesStartMetronome",
+          "key",
+          "playbackStyle",
+          "playbackStyleExact",
+          "saved",
+          "slurs",
+          "staves",
+          "tempo",
+          "time",
+          "title"
+        ],
+        "parts": 1,
+        "pageTexts": 0,
+        "staves": [
+          {
+            "abbr": "Kla.",
+            "perc": false,
+            "name": "Klavier"
+          },
+          {
+            "name": "Klavier",
+            "perc": false,
+            "abbr": "Kla."
+          }
+        ]
+      }
+    ],
+    "changes": 0,
+    "output": []
+  },
+  "wrong_target": {
+    "output": [],
+    "changes": 0,
+    "error": {
+      "message": "assertion failed!",
+      "line": 2,
+      "kind": "runtime"
+    }
+  },
+  "edit": {
+    "values": [],
+    "changes": 1,
+    "output": []
+  },
+  "edit_changed": true,
+  "edited_reopen_equal": true,
+  "edited_render": [
+    30094
+  ],
+  "undo_equal": true,
+  "source_unchanged": true
+}
