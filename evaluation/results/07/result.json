@@ -1,0 +1,121 @@
+{
+  "case": 7,
+  "counts": null,
+  "open": {
+    "keyFifths": 0,
+    "title": "Maestro · Paket 07",
+    "composer": "",
+    "time": "4/4",
+    "score_id": "s1",
+    "file": "/tmp/mae/results/07/source.musicxml",
+    "staves": [
+      {
+        "name": "Sopran",
+        "clef": "treble",
+        "number": 1
+      },
+      {
+        "name": "Alt",
+        "clef": "treble",
+        "number": 2
+      },
+      {
+        "name": "Tenor",
+        "clef": "bass",
+        "number": 3
+      },
+      {
+        "name": "Bass",
+        "clef": "bass",
+        "number": 4
+      }
+    ],
+    "measures": 4
+  },
+  "layout_s": 0.082,
+  "layout": {
+    "pages": 1,
+    "systems": 1,
+    "measures": 4,
+    "entries": 64,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      4,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 45085,
+      "elapsed_s": 0.016
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 64,
+      "export": 64,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 96,
+      "export": 96,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 96,
+      ".//extend": 32,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 96,
+      ".//extend": 32,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  }
+}
