@@ -1,0 +1,160 @@
+{
+  "designs": {
+    "dornroeschen": {
+      "blank_pages": [
+        {
+          "beforeMeasure": 0,
+          "id": "68561850-0D37-507A-A9D7-5D853B58227C",
+          "name": "Titelblatt"
+        }
+      ],
+      "editable_text": [
+        {
+          "bold": true,
+          "font": "DejaVu Serif",
+          "size": 14,
+          "systemMeasure": 0,
+          "text": "Wiegenlied",
+          "width": 240,
+          "y": -36
+        }
+      ],
+      "embedded_images": [
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-001.svg",
+          "sha256": "83679f6f6b3dbbc2047dd234e0304338fc98e66c553cc62e514ac7c9b27c2558",
+          "width": 595.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-002.svg",
+          "sha256": "83679f6f6b3dbbc2047dd234e0304338fc98e66c553cc62e514ac7c9b27c2558",
+          "width": 595.0,
+          "x": 0.0,
+          "y": -878.0
+        },
+        {
+          "height": 56.22,
+          "mime": "image/png",
+          "page": "page-002.svg",
+          "sha256": "afc0a4f5150f6fe6e4cd219fc664fbc1caa7c8d2b25595e35b0b3dd5fcfcab1a",
+          "width": 110.0,
+          "x": 452.89,
+          "y": 151.34
+        },
+        {
+          "height": 56.22,
+          "mime": "image/png",
+          "page": "page-003.svg",
+          "sha256": "83a6fd57c8b26a1f7cd2c6dafb6d2d9f9c0015edb08a31b7be8b9fd99da5564b",
+          "width": 110.0,
+          "x": 397.0,
+          "y": 39.79
+        }
+      ],
+      "music_events": 78,
+      "music_roundtrip": true,
+      "pages": 3
+    },
+    "drehung": {
+      "blank_pages": [
+        {
+          "beforeMeasure": 0,
+          "id": "56E50D81-06B6-5CA1-A128-F13D3C171C59",
+          "name": "Titelblatt"
+        }
+      ],
+      "editable_text": [
+        {
+          "bold": true,
+          "font": "DejaVu Serif",
+          "size": 14,
+          "systemMeasure": 0,
+          "text": "Reelle Achse",
+          "width": 240,
+          "y": -36
+        },
+        {
+          "italic": true,
+          "systemMeasure": 8,
+          "text": "Re z  →  Im z     /     i² = −1",
+          "width": 250,
+          "y": -46
+        }
+      ],
+      "embedded_images": [
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-001.svg",
+          "sha256": "6f7b1fdb2c017cba92cd32acb83076af143f74ee0483765917b5b96867c26120",
+          "width": 595.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-002.svg",
+          "sha256": "6f7b1fdb2c017cba92cd32acb83076af143f74ee0483765917b5b96867c26120",
+          "width": 595.0,
+          "x": 0.0,
+          "y": -878.0
+        }
+      ],
+      "music_events": 88,
+      "music_roundtrip": true,
+      "pages": 3
+    },
+    "konzert": {
+      "blank_pages": [
+        {
+          "beforeMeasure": 0,
+          "id": "EFEDD4F4-E9D9-5396-BA50-2DA175F0229E",
+          "name": "Titelblatt"
+        }
+      ],
+      "editable_text": [
+        {
+          "bold": true,
+          "font": "DejaVu Serif",
+          "italic": true,
+          "size": 14,
+          "systemMeasure": 0,
+          "text": "Andante cantabile",
+          "width": 240,
+          "y": -36
+        }
+      ],
+      "embedded_images": [
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-001.svg",
+          "sha256": "eca130c4c4967529661e30719e548ddbb9b4f9ae80c8de245d40447a39b6cdac",
+          "width": 595.0,
+          "x": 0.0,
+          "y": 0.0
+        },
+        {
+          "height": 842.2,
+          "mime": "image/png",
+          "page": "page-002.svg",
+          "sha256": "eca130c4c4967529661e30719e548ddbb9b4f9ae80c8de245d40447a39b6cdac",
+          "width": 595.0,
+          "x": 0.0,
+          "y": -878.0
+        }
+      ],
+      "music_events": 88,
+      "music_roundtrip": true,
+      "pages": 3
+    }
+  },
+  "status": "PARTIAL"
+}
