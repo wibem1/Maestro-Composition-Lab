@@ -213,23 +213,28 @@ local function fill(staff,offset,generated,defaultTime)
   local expected=time[1]*4/time[2]*960
   m:clear();refs[bi]={}
   for layer,events in ipairs(bar.voices) do
-   refs[bi][layer]={}
+   refs[bi][layer]={};local nested=nestedVoice(bar.tuplets,layer)
    for ei,event in ipairs(events) do
     local notes=#event[2]>0 and event[2] or nil
     local e=m:append(event[1],notes,layer);refs[bi][layer][ei]=e
     for _,art in ipairs(event[3]) do e:add(art) end
     if event[4] then e.tied=true end
     -- Apply each group immediately, before appending following music.
-    for _,g in ipairs(bar.tuplets or {}) do
+    if nested then writeNestedEntry(bar.tuplets,layer,ei,e)
+    else for _,g in ipairs(bar.tuplets or {}) do
      if g.voice==layer and ei==g.start+g.count-1 then writeTuplet(g,refs[bi]) end
-    end
+    end end
    end
-   local position=0
+   local position=0;local precise=0
    for ei,event in ipairs(events) do
     local e=refs[bi][layer][ei];local ticks=durations[event[1]]
     for _,g in ipairs(bar.tuplets or {}) do
      if g.voice==layer and ei>=g.start and ei<g.start+g.count then ticks=ticks*g.ratio[2]/g.ratio[1] end
     end
+    local names={};for _,n in ipairs(e.notes) do names[#names+1]=n.name end
+    assert(json(names)==json(event[2]),'Tonhoehen wurden nicht wie erwartet geschrieben')
+    precise=precise+ticks
+    ticks=math.floor(precise+0.500000001)-position
     assert(e.tick==position,'Notenposition nach N-tolen wurde unerwartet umgesetzt')
     assert(e.ticks==ticks,'Notendauer nach N-tolen wurde unerwartet umgesetzt')
     position=position+ticks

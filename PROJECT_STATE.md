@@ -1,3 +1,13 @@
+# Entwicklung 4.0.0 · Score Intelligence
+
+Arbeitszweig: dev/score-intelligence-4.0.0. Ausgangspunkt: 3.0.8, Commit cdbb3fc. [Entwicklungsauftrag](DEVELOPMENT_4.0.0.md).
+
+Zwischenstand im Entwicklungszweig. Lokale Score-Prüfung für Entwürfe und native Bestandsaufnahmen, konservative Registerkorrektur in geeigneten Entwürfen und native verschachtelte N-tolen implementiert. Linux-Originalengine bestätigte Erstellung, exakte Ticks, Lyrics, Save/Reopen und Undo. Die vorhandenen 130 Engine-Regressionen liefen erfolgreich. Die Bereitstellung eines Installationspakets und native Desktop-Abnahme sind offen.
+
+Nächster Prüfschritt: Bestand und Revision mit dem gemeinsamen Workflow sowie Herstelleranalysen und Plattformpaketen prüfen.
+
+---
+
 # Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.8
 
 **Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau bestanden; Zielrechner-Test offen, keine endgültige Freigabe.

@@ -164,18 +164,20 @@ for _,cell in ipairs(cells) do
  local m=score.staves[cell.staff].measures[cell.bar];local old={}
  for e in m:entries() do if e.layer==cell.layer then assert(selected[e.id],'Nicht markierte Note in Ersatzstimme');old[#old+1]=e end end
  for i=#old,1,-1 do old[i]:delete() end
- local key=cell.staff..":"..cell.bar..":"..cell.layer;refs[key]={};local pos=0
+ local key=cell.staff..":"..cell.bar..":"..cell.layer;refs[key]={};local pos=0;local precise=0;local nested=nestedVoice(cell.tuplets,1)
  for i,event in ipairs(cell.events) do
   local e=m:append(event[1],#event[2]>0 and event[2] or nil,cell.layer);refs[key][i]=e
   assert(e.duration==event[1],'Unerwarteter Notenwert')
   
   local ns={};for _,n in ipairs(e.notes) do ns[#ns+1]=n.name end;assert(json(ns)==json(event[2]),'Unerwartete Tonhoehen')
   for _,art in ipairs(event[3]) do e:add(art) end;if event[4] then e.tied=true end
-  for _,g in ipairs(cell.tuplets or {}) do if i==g.start+g.count-1 then writeTuplet(g,{refs[key]}) end end
+  if nested then writeNestedEntry(cell.tuplets,1,i,e)
+  else for _,g in ipairs(cell.tuplets or {}) do if i==g.start+g.count-1 then writeTuplet(g,{refs[key]}) end end end
  end
  for i,event in ipairs(cell.events) do
   local e=refs[key][i];local ticks=durations[event[1]]
   for _,g in ipairs(cell.tuplets or {}) do if i>=g.start and i<g.start+g.count then ticks=ticks*g.ratio[2]/g.ratio[1] end end
+  precise=precise+ticks;ticks=math.floor(precise+0.500000001)-pos
   assert(e.tick==pos and e.ticks==ticks,'N-tolenposition oder Notendauer stimmt nicht');pos=pos+ticks
  end
  assert(pos==m.ticks,'Ersatzstimme fuellt den Takt nicht exakt')

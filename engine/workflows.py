@@ -8,6 +8,7 @@ import workspace as w
 import replacement as r
 import transition as t
 import score_response
+import score_intelligence
 import prosody
 
 MODES={'compose','analysis','continue','instruments','revise'}
@@ -38,7 +39,7 @@ def read(api,score_id,scope,path):
         result=client.tool('run_script',{'code':w.read_lua(scope),'score_id':score_id,'read_only':True})
         source=w.parse_tool_result(result)
         source.update(id=uuid.uuid4().hex,score_id=score_id)
-        return source
+        return score_intelligence.attach_source_report(source)
     finally:client.close()
 
 def prepare_score(value,mode,source,instruments,bars,transition_bars=0,warnings=None):
@@ -314,6 +315,11 @@ Melismas. Unterlege jede vorgegebene Strophe auf derselben Melodie mit ihrer Str
             c.check_song_text(record['composition'], lyrics)
             prosody.check_setting(record['composition'], plan)
             check_lyric_spans(record['composition'], plan, setting_constraints or [])
+        if record['composition'] is not None:
+            checked, quality = score_intelligence.review_draft(
+                record['composition'], auto_revise=mode=='compose' and not verses)
+            record['composition']=c.validate(checked)
+            record['score_intelligence']=quality
     except (ValueError,TypeError,KeyError,IndexError) as e:
         record['validation_error']=str(e)
         record['composition']=None

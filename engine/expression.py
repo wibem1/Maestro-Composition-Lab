@@ -43,10 +43,11 @@ Unregelmäßige Gruppen: optional je Takt tuplets:[{"voice":1,"start":1,
 "count":3,"ratio":[3,2]}]. Das sind z.B. drei normal notierte Achtel statt
 zwei; events bleiben im bisherigen Format. start/count zählen Einträge,
 ratio=geschriebene zu normalen Werten. Gemischte Werte sind möglich.
-Gruppen dürfen nicht überlappen, verschachtelt sein oder die Taktgrenze
-überschreiten. Berechne die Taktfüllung mit dem Faktor normal/geschrieben.
-Nur Gruppen verwenden, deren einzelne effektive Dauern im Raster
-Viertel=960 ganzzahlig sind (z.B. Triolen und Quintolen).
+Eine innere Gruppe darf ausdrücklich "level":2 angeben und muss vollständig
+in einer äußeren Gruppe derselben Stimme liegen. Gruppen einer Ebene dürfen
+sich nicht überschneiden. Zeitfaktor je Ebene = normal/geschrieben.
+Einfache N-tolen brauchen ganzzahlige Einzeldauern. Verschachtelte Gruppen
+werden kumulativ auf 960 Ticks je Viertel gerundet und füllen den Takt exakt.
 '''
 
 def fail(message):
@@ -60,9 +61,10 @@ def integer(value,lo,hi,name):
 def groups(bar,duration):
     values=bar.get('tuplets',[])
     if not isinstance(values,list):fail('N-tolen müssen als Liste vorliegen.')
-    scales={};out=[]
+    levels={1:{},2:{}};out=[]
     for group in values:
-        if not isinstance(group,dict) or set(group)!={'voice','start','count','ratio'}:fail('Ungültige N-tolengruppe.')
+        if not isinstance(group,dict) or set(group)-{'level'}!={'voice','start','count','ratio'}:fail('Ungültige N-tolengruppe.')
+        level=integer(group.get('level',1),1,2,'N-tolenebene')
         vi=integer(group['voice'],1,len(bar['voices']),'N-tolenstimme')
         start=integer(group['start'],1,len(bar['voices'][vi-1]),'N-tolenbeginn')
         count=integer(group['count'],2,128,'N-tolenumfang')
@@ -72,12 +74,30 @@ def groups(bar,duration):
         a,b=[integer(x,1,32,'N-tolenverhältnis') for x in ratio]
         if a==b:fail('N-tolenverhältnis darf nicht 1:1 sein.')
         for ei in range(start,start+count):
-            if (vi,ei) in scales:fail('Überlappende oder verschachtelte N-tolen.')
-            ticks=Fraction(duration(bar['voices'][vi-1][ei-1][0])*b,a)
-            if ticks.denominator!=1:fail('N-tolendauer liegt nicht im ganzzahligen 960-Tick-Raster.')
-            scales[vi,ei]=int(ticks)
+            if (vi,ei) in levels[level]:fail('Überlappende N-tolen derselben Ebene.')
+            levels[level][vi,ei]=(start,Fraction(b,a))
         out.append(copy.deepcopy(group))
+    for group in out:
+        if group.get('level')==2:
+            parents={levels[1].get((group['voice'],i))
+                     for i in range(group['start'],group['start']+group['count'])}
+            if len(parents)!=1 or None in parents:fail('Innere N-tole braucht eine zusammenhängende äußere Gruppe.')
+    nested_voices={voice for voice,_ in levels[2]}
+    scales={}
+    for vi,voice in enumerate(bar['voices'],1):
+        offset=Fraction(0)
+        for ei,event in enumerate(voice,1):
+            factors=[layer.get((vi,ei),(0,Fraction(1)))[1] for layer in levels.values()]
+            ticks=duration(event[0])*factors[0]*factors[1]
+            if vi not in nested_voices and ticks.denominator!=1:
+                fail('N-tolendauer liegt nicht im ganzzahligen 960-Tick-Raster.')
+            if ticks!=duration(event[0]) or vi in nested_voices:
+                scales[vi,ei]=int(offset+ticks+Fraction(1,2))-int(offset+Fraction(1,2))
+            offset+=ticks
+        if vi in nested_voices and offset.denominator!=1:
+            fail('Verschachtelte Stimme endet zwischen zwei Ticks.')
     return out,scales
+
 
 def event_ticks(bar,voice,index,duration):
     _,scales=groups(bar,duration)
@@ -203,5 +223,19 @@ local function writeTuplet(group,refs)
  local ends={}
  for i=group.start,group.start+group.count-1 do ends[#ends+1]=refs[group.voice][i] end
  musicalCommand('tuplet',ends,{ratio=group.ratio[1]..':'..group.ratio[2]})
+end
+local function nestedVoice(groups,voice)
+ for _,g in ipairs(groups or {}) do if g.voice==voice and g.level==2 then return true end end
+ return false
+end
+local function writeNestedEntry(groups,voice,index,e)
+ for _,g in ipairs(groups or {}) do
+  if g.voice==voice and index>=g.start and index<g.start+g.count then
+   local field=g.level==2 and 'innerTuplet' or 'tuplet'
+   e:set(field,{actual=g.ratio[1],normal=g.ratio[2],isStart=index==g.start})
+   local t=e:get(field)
+   assert(t and t.actual==g.ratio[1] and t.normal==g.ratio[2] and t.isStart==(index==g.start),'N-tolenebene wurde nicht geschrieben')
+  end
+ end
 end
 '''
