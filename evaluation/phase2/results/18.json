@@ -1,0 +1,167 @@
+{
+  "results": {
+    "piano": {
+      "after": {
+        "intentional-chromatic": "D#5",
+        "range": [],
+        "short": [],
+        "span": []
+      },
+      "before": {
+        "intentional-chromatic": "D#5",
+        "range": [
+          "4980B389-F8ED-4F00-996A-E1091C693071"
+        ],
+        "short": [
+          "5E3E8ED6-A3CC-4566-A94C-123CE18FA479"
+        ],
+        "span": [
+          "5DEE17BB-DB77-4A57-A104-9EC08AF138D2"
+        ]
+      },
+      "edits": [
+        {
+          "event": {
+            "bar": 2,
+            "bar_ticks": 3840,
+            "duration": "q",
+            "id": "4980B389-F8ED-4F00-996A-E1091C693071",
+            "notes": [
+              {
+                "midi": 114,
+                "name": "F#8"
+              }
+            ],
+            "staff": 1,
+            "tick": 0,
+            "ticks": 960,
+            "voice": 1
+          },
+          "index": 1,
+          "new": "F#5",
+          "old": "F#8",
+          "property": "pitch",
+          "rule": "range"
+        },
+        {
+          "event": {
+            "bar": 4,
+            "bar_ticks": 3840,
+            "duration": "h.",
+            "id": "5DEE17BB-DB77-4A57-A104-9EC08AF138D2",
+            "notes": [
+              {
+                "midi": 52,
+                "name": "E3"
+              },
+              {
+                "midi": 85,
+                "name": "C#6"
+              }
+            ],
+            "staff": 2,
+            "tick": 960,
+            "ticks": 2880,
+            "voice": 1
+          },
+          "index": 2,
+          "new": "C#4",
+          "old": "C#6",
+          "property": "pitch",
+          "rule": "span"
+        },
+        {
+          "event": {
+            "bar": 7,
+            "bar_ticks": 3840,
+            "duration": "8",
+            "id": "5E3E8ED6-A3CC-4566-A94C-123CE18FA479",
+            "notes": [
+              {
+                "midi": 79,
+                "name": "G5"
+              }
+            ],
+            "staff": 1,
+            "tick": 2880,
+            "ticks": 480,
+            "voice": 1
+          },
+          "new": "q",
+          "old": "8",
+          "property": "duration",
+          "rule": "short"
+        }
+      ],
+      "full_native_diff_exact": true,
+      "reopen_verified": true,
+      "stale_write_rejected": true
+    },
+    "satb": {
+      "after": {
+        "leading_dissonance": [],
+        "parallel": []
+      },
+      "before": {
+        "leading_dissonance": [
+          "DC431C27-A98F-474C-B437-C33A2BAE9E74"
+        ],
+        "parallel": [
+          "28AD9C91-F7A2-4FC0-827F-6CD211C78E31"
+        ]
+      },
+      "edits": [
+        {
+          "event": {
+            "bar": 2,
+            "bar_ticks": 3840,
+            "duration": "w",
+            "id": "28AD9C91-F7A2-4FC0-827F-6CD211C78E31",
+            "notes": [
+              {
+                "midi": 72,
+                "name": "C5"
+              }
+            ],
+            "staff": 1,
+            "tick": 0,
+            "ticks": 3840,
+            "voice": 1
+          },
+          "index": 1,
+          "new": "F4",
+          "old": "C5",
+          "property": "pitch",
+          "rule": "parallel"
+        },
+        {
+          "event": {
+            "bar": 4,
+            "bar_ticks": 3840,
+            "duration": "w",
+            "id": "DC431C27-A98F-474C-B437-C33A2BAE9E74",
+            "notes": [
+              {
+                "midi": 58,
+                "name": "Bb3"
+              }
+            ],
+            "staff": 2,
+            "tick": 0,
+            "ticks": 3840,
+            "voice": 1
+          },
+          "index": 1,
+          "new": "C4",
+          "old": "Bb3",
+          "property": "pitch",
+          "rule": "leading_dissonance"
+        }
+      ],
+      "full_native_diff_exact": true,
+      "reopen_verified": true,
+      "stale_write_rejected": true
+    }
+  },
+  "status": "PARTIAL"
+}

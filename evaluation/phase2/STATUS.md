@@ -9,3 +9,5 @@
 - Paket 16: drei unveränderte Herstelleranalysen real ausgeführt; Kontroll- und Fehlerfälle bewertet.
 
 - Paket 17: drei Wege für 62 identische Tonereignisse geprüft. Lua erhält verschachtelte N-tolen und berechnet die Rundung selbst.
+
+- Paket 18: fünf gezielte Korrekturen, identischer Restbestand und Abbruch bei veralteter Vorbedingung.
