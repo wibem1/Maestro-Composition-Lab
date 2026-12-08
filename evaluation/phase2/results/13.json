@@ -1,0 +1,167 @@
+{
+  "after": [
+    {
+      "height": 48.0,
+      "mime": "image/png",
+      "page": "page-001.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 96.0,
+      "x": 145.0,
+      "y": 30.0
+    },
+    {
+      "height": 42.0,
+      "mime": "image/jpeg",
+      "page": "page-002.svg",
+      "sha256": "0d85e08f9a9e40bda2a8e9c068223474f7a4ea79b22138a218beaace6510fb35",
+      "width": 84.0,
+      "x": 116.73,
+      "y": 47.19
+    },
+    {
+      "height": 30.0,
+      "mime": "image/png",
+      "page": "page-002.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 60.0,
+      "x": 252.81,
+      "y": 62.19
+    }
+  ],
+  "after_anchors": [
+    null,
+    {
+      "fromSystemStart": false,
+      "measure": 9,
+      "staff": 0,
+      "staffID": "F4EF03EE-92B4-4859-9B61-C9AAB70FC551"
+    },
+    {
+      "fromSystemStart": true,
+      "measure": 9,
+      "staff": 0,
+      "staffID": "F4EF03EE-92B4-4859-9B61-C9AAB70FC551"
+    },
+    null
+  ],
+  "first_system_y": [
+    148.16,
+    148.16,
+    271.97
+  ],
+  "image_insertion_changes_system_geometry": false,
+  "initial": [
+    {
+      "height": 35.0,
+      "mime": "image/png",
+      "page": "page-001.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 70.0,
+      "x": 125.0,
+      "y": 30.0
+    },
+    {
+      "height": 42.0,
+      "mime": "image/jpeg",
+      "page": "page-001.svg",
+      "sha256": "0d85e08f9a9e40bda2a8e9c068223474f7a4ea79b22138a218beaace6510fb35",
+      "width": 84.0,
+      "x": 116.73,
+      "y": 502.42
+    },
+    {
+      "height": 30.0,
+      "mime": "image/png",
+      "page": "page-001.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 60.0,
+      "x": 252.81,
+      "y": 517.42
+    }
+  ],
+  "music_unchanged_on_image_creation": true,
+  "native_raw_matches": true,
+  "objects": [
+    {
+      "id": "8BCB6995-B80D-5BF0-9550-55D98027C9B9",
+      "pages": "first",
+      "payload_sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "scope": "score",
+      "width": 70,
+      "x": 125,
+      "y": 30
+    },
+    {
+      "anchor": {
+        "fromSystemStart": false,
+        "measure": 8,
+        "staff": 0,
+        "staffID": "F4EF03EE-92B4-4859-9B61-C9AAB70FC551"
+      },
+      "id": "B25662CC-3169-5B15-82F7-E5698FBDC1F9",
+      "pages": "first",
+      "payload_sha256": "0d85e08f9a9e40bda2a8e9c068223474f7a4ea79b22138a218beaace6510fb35",
+      "scope": "score",
+      "width": 84,
+      "x": 10,
+      "y": -35
+    },
+    {
+      "anchor": {
+        "fromSystemStart": true,
+        "measure": 8,
+        "staff": 0,
+        "staffID": "F4EF03EE-92B4-4859-9B61-C9AAB70FC551"
+      },
+      "id": "CC5B882F-49FE-5B77-A456-060AECC2986C",
+      "pages": "first",
+      "payload_sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "scope": "score",
+      "width": 60,
+      "x": 170,
+      "y": -20
+    },
+    {
+      "id": "16D64B94-5FC9-5CCA-90EC-18C011DA5F49",
+      "pages": "first",
+      "payload_sha256": "754cc2761542f1f8cefa36aba63f03c4d7588af464e55293f31f56928ee66d0d",
+      "scope": "score",
+      "width": 80,
+      "x": 240,
+      "y": 30
+    }
+  ],
+  "payloads_roundtrip": true,
+  "reserved": [
+    {
+      "height": 35.0,
+      "mime": "image/png",
+      "page": "page-001.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 70.0,
+      "x": 125.0,
+      "y": 30.0
+    },
+    {
+      "height": 42.0,
+      "mime": "image/jpeg",
+      "page": "page-001.svg",
+      "sha256": "0d85e08f9a9e40bda2a8e9c068223474f7a4ea79b22138a218beaace6510fb35",
+      "width": 84.0,
+      "x": 125.76,
+      "y": 537.6
+    },
+    {
+      "height": 30.0,
+      "mime": "image/png",
+      "page": "page-001.svg",
+      "sha256": "5db5982ea6203d2acd79920d1d5b8860bfeb4be6c38087fe063e8752524bff10",
+      "width": 60.0,
+      "x": 258.16,
+      "y": 552.6
+    }
+  ],
+  "status": "PARTIAL",
+  "svg_bytes_persist": true,
+  "svg_renders": false
+}
