@@ -14,8 +14,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("binary",type=Path)
     p.add_argument("output",type=Path)
-    p.add_argument("packages",nargs="*",type=int,choices=list(PACKAGES),default=None)
+    p.add_argument("packages",nargs="*",type=int,default=None)
     a=p.parse_args()
+    if set(a.packages)-PACKAGES.keys():
+        p.error("packages must be between 13 and 18")
     binary=a.binary.resolve()
     assert hashlib.sha256(binary.read_bytes()).hexdigest()==BINARY_HASH
     failed=False

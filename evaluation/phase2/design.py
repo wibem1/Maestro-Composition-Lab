@@ -50,6 +50,7 @@ def art(code, key, chapter=None):
     paper, ink, accent=code["colors"]
     is_cover=chapter is None
     content=[]
+
     def text(x,y,value,size,color=ink,family="DejaVu Serif",attrs=""):
         return f'<text x="{x}" y="{y}" text-anchor="middle" fill="{color}" font-family="{family}" font-size="{size}" {attrs}>{escape(value)}</text>'
     def line(x1,y1,x2,y2,stroke=accent,weight=1):
@@ -154,6 +155,13 @@ def package(engine):
         seed.pop(k,None)
     dump(root/"seed.maestro",seed)
     summary={}
+    color_cases={}
+    sid=open_score(engine,"seed.maestro")
+    for key,color in (("named","red"),("rgb",{"rgb":{"red":0.54,"green":0.13,"blue":0.20}})):
+        candidate={"text":"Farbprobe","size":21,"font":"DejaVu Serif","x":60,"y":20,
+                   "width":220,"runs":[{"length":9,"color":color,"size":21,"bold":True}]}
+        color_cases[key]=engine.script(sid,"return score.pageTexts:add("+lua(candidate)+"):raw()",
+                                       read_only=True,allow_error=True)
     for key,spec in STUDIES.items():
         folder=root/key
         folder.mkdir()
@@ -200,4 +208,4 @@ def package(engine):
         summary[key]=dict(music_events=len(baseline),pages=len(pages),embedded_images=records,
                           blank_pages=model.get("blankPages"),editable_text=texts,
                           music_roundtrip=baseline==snapshot(engine,reopen)["entries"])
-    return dict(status="PARTIAL",designs=summary)
+    return dict(status="PARTIAL",designs=summary,editable_color_probe=color_cases)

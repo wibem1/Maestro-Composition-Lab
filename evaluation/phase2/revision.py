@@ -3,7 +3,7 @@ from copy import deepcopy
 from statistics import median
 
 from common import *
-from analysis import score_fixtures
+from analysis import vendor_scripts, xml_score
 from design import STUDIES, music_lua
 
 
@@ -41,7 +41,7 @@ def mutate_source(engine,kind):
               +position(*rule["short"])+'.duration="8";'
               +position(*rule["intentional-chromatic"])+'.notes[1].name="D#5"')
     else:
-        sid=open_score(engine,"satb-clean.musicxml")
+        sid=open_score(engine,"satb-reference.musicxml")
         rule={"parallel":(1,2,1,1),"leading_dissonance":(2,4,1,1)}
         changes=[position(1,1,1,1)+'.notes[1].name="G4"',
                  position(4,2,1,1)+'.notes[1].name="F3"',
@@ -162,7 +162,17 @@ def artifact_diff(before,after,plan):
 
 def package(engine):
     root=engine.root
-    score_fixtures(root)
+    phrase=[
+        ("E4","C4","G3","C3"),("F4","C4","A3","F2"),
+        ("F4","B3","G3","G2"),("E4","C4","G3","C3"),
+        ("E4","C4","A3","A2"),("D4","A3","F3","D3"),
+        ("G4","B3","G3","D3"),("E4","C4","G3","C3"),
+        ("G4","C4","E3","C3"),("A4","C4","F3","F2"),
+        ("F4","B3","G3","G2"),("E4","C4","G3","C3")]
+    xml_score(root/"satb-reference.musicxml","Vierstimmige Kadenzstudie",
+              [(name,[[bar[index]] for bar in phrase])
+               for index,name in enumerate(("Soprano","Alto","Tenor","Bass"))])
+    scripts=vendor_scripts(engine.binary,root)
     results={}
     for kind in ("piano","satb"):
         sid,rules=mutate_source(engine,kind)
@@ -191,4 +201,9 @@ def package(engine):
         render_all(engine,after_sid,root/(kind+"-after"))
         results[kind]={"before":initial,"after":terminal,"edits":edits,"full_native_diff_exact":True,
                        "stale_write_rejected":True,"reopen_verified":True}
+        if kind=="satb":
+            for label in ("before","after"):
+                output=engine.cli("run",scripts["voice"][0],root/f"satb-{label}.maestro",
+                                  "--language","en","--json","-p","color=false","-p","chorale=true")
+                results[kind]["vendor_"+label]=json.loads(output)["results"][0]["output"]
     return dict(status="PARTIAL", results=results)

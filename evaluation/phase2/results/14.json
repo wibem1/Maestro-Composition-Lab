@@ -156,5 +156,25 @@
       "pages": 3
     }
   },
+  "editable_color_probe": {
+    "named": {
+      "changes": 0,
+      "error": {
+        "kind": "runtime",
+        "line": 1,
+        "message": "Invalid value for “pageTexts”."
+      },
+      "output": []
+    },
+    "rgb": {
+      "changes": 0,
+      "error": {
+        "kind": "runtime",
+        "line": 1,
+        "message": "Invalid value for “pageTexts”."
+      },
+      "output": []
+    }
+  },
   "status": "PARTIAL"
 }

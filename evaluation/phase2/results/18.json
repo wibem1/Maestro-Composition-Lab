@@ -10,13 +10,13 @@
       "before": {
         "intentional-chromatic": "D#5",
         "range": [
-          "4980B389-F8ED-4F00-996A-E1091C693071"
+          "68C66ED8-F4CD-44D1-B6F6-C0D6EFBDF5A1"
         ],
         "short": [
-          "5E3E8ED6-A3CC-4566-A94C-123CE18FA479"
+          "1FE7115A-B1FE-4162-88B8-A489FB5DF6EA"
         ],
         "span": [
-          "5DEE17BB-DB77-4A57-A104-9EC08AF138D2"
+          "57D663F1-89A0-487E-BF3C-E4B617AB3123"
         ]
       },
       "edits": [
@@ -25,7 +25,7 @@
             "bar": 2,
             "bar_ticks": 3840,
             "duration": "q",
-            "id": "4980B389-F8ED-4F00-996A-E1091C693071",
+            "id": "68C66ED8-F4CD-44D1-B6F6-C0D6EFBDF5A1",
             "notes": [
               {
                 "midi": 114,
@@ -48,7 +48,7 @@
             "bar": 4,
             "bar_ticks": 3840,
             "duration": "h.",
-            "id": "5DEE17BB-DB77-4A57-A104-9EC08AF138D2",
+            "id": "57D663F1-89A0-487E-BF3C-E4B617AB3123",
             "notes": [
               {
                 "midi": 52,
@@ -75,7 +75,7 @@
             "bar": 7,
             "bar_ticks": 3840,
             "duration": "8",
-            "id": "5E3E8ED6-A3CC-4566-A94C-123CE18FA479",
+            "id": "1FE7115A-B1FE-4162-88B8-A489FB5DF6EA",
             "notes": [
               {
                 "midi": 79,
@@ -104,10 +104,10 @@
       },
       "before": {
         "leading_dissonance": [
-          "DC431C27-A98F-474C-B437-C33A2BAE9E74"
+          "88FAF960-E962-49C7-AA84-68FBA9C8F339"
         ],
         "parallel": [
-          "28AD9C91-F7A2-4FC0-827F-6CD211C78E31"
+          "5D9D09F0-7208-4D32-B574-86E81117CCF1"
         ]
       },
       "edits": [
@@ -116,7 +116,7 @@
             "bar": 2,
             "bar_ticks": 3840,
             "duration": "w",
-            "id": "28AD9C91-F7A2-4FC0-827F-6CD211C78E31",
+            "id": "5D9D09F0-7208-4D32-B574-86E81117CCF1",
             "notes": [
               {
                 "midi": 72,
@@ -139,7 +139,7 @@
             "bar": 4,
             "bar_ticks": 3840,
             "duration": "w",
-            "id": "DC431C27-A98F-474C-B437-C33A2BAE9E74",
+            "id": "88FAF960-E962-49C7-AA84-68FBA9C8F339",
             "notes": [
               {
                 "midi": 58,
@@ -160,7 +160,24 @@
       ],
       "full_native_diff_exact": true,
       "reopen_verified": true,
-      "stale_write_rejected": true
+      "stale_write_rejected": true,
+      "vendor_after": [
+        "Voices: Soprano, Alto, Tenor, Bass",
+        "To check: 3",
+        "m. 1 · chord without its third (G4–C4–G3–C3)",
+        "m. 3 · Bass: leap of a seventh (F3 → G2)",
+        "m. 11 · Tenor–Bass: parallel octaves (F3–F2 → G3–G2)"
+      ],
+      "vendor_before": [
+        "Voices: Soprano, Alto, Tenor, Bass",
+        "To check: 6",
+        "m. 1 · chord without its third (G4–C4–G3–C3)",
+        "m. 2 · Soprano–Bass: parallel fifths (G4–C3 → C5–F3)",
+        "m. 3 · Alto: unresolved leading tone (B3 → Bb3)",
+        "m. 3 · Bass: leap of a seventh (F3 → G2)",
+        "m. 4 · Alto: chord seventh not resolving down by step (Bb3 → C4)",
+        "m. 11 · Tenor–Bass: parallel octaves (F3–F2 → G3–G2)"
+      ]
     }
   },
   "status": "PARTIAL"

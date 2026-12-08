@@ -1,5 +1,4 @@
 """Native image insertion, rendering, anchors and explicit whitespace reserve."""
-import subprocess
 
 from PIL import Image
 

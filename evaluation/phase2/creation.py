@@ -238,7 +238,9 @@ m:append('h',{'G5'},1)"""
         exported=open_score(engine,"nested-"+mode+"-export.musicxml")
         exported_ticks=run(engine,exported,sample_code)[0]
         nesting[mode]=dict(entries=sample,numeral_labels=numeral,
-                           exported_reimported_ticks=exported_ticks)
+                           exported_reimported_ticks=exported_ticks,
+                           engine_semantics_after_xml_roundtrip=music_signature(snapshot(engine,restored))==
+                                                               music_signature(snapshot(engine,exported)))
     nesting["C"]["before_tick_adjustment"]=uncorrected_ticks
     nesting["A"]["four_bar_roundtrip"]=compare(root/"nested.musicxml",root/"nested-A-export.musicxml")
     return dict(status="PARTIAL",paths=data,nesting=nesting,
