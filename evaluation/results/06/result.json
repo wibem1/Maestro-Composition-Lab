@@ -1,0 +1,342 @@
+{
+  "case": 6,
+  "counts": null,
+  "open": {
+    "time": "4/4",
+    "composer": "",
+    "staves": [
+      {
+        "clef": "treble",
+        "name": "Sopran",
+        "number": 1
+      },
+      {
+        "clef": "treble",
+        "name": "Alt",
+        "number": 2
+      },
+      {
+        "clef": "bass",
+        "name": "Tenor",
+        "number": 3
+      },
+      {
+        "clef": "bass",
+        "name": "Bass",
+        "number": 4
+      }
+    ],
+    "score_id": "s1",
+    "measures": 8,
+    "file": "/tmp/mae/results/06/source.musicxml",
+    "title": "Maestro · Paket 06",
+    "keyFifths": 0
+  },
+  "layout_s": 0.133,
+  "layout": {
+    "pages": 1,
+    "systems": 2,
+    "measures": 8,
+    "entries": 128,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      6,
+      1
+    ],
+    [
+      7,
+      8,
+      1
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 44959,
+      "elapsed_s": 0.016
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 128,
+      "export": 128,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 128,
+      "export": 128,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    },
+    "features_export": {
+      "part": 4,
+      ".//staves": 0,
+      ".//time": 4,
+      ".//key": 4,
+      ".//transpose": 0,
+      ".//part-group": 0,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 0
+    }
+  },
+  "commands": {
+    "changes": 0,
+    "output": [],
+    "values": [
+      {
+        "twoNoteTremolo": [
+          "strokes"
+        ],
+        "timeSignature": [
+          "time",
+          "beats",
+          "beatType",
+          "rebar",
+          "toEnd",
+          "ownStaves"
+        ],
+        "dynamic": [
+          "marking"
+        ],
+        "repeatStart": [],
+        "removeTuplet": [],
+        "changeInstrument": [
+          "instrument",
+          "keepWritten"
+        ],
+        "scoop": [],
+        "snapPizzicato": [],
+        "twoOctavesDown": [],
+        "customLine": [],
+        "tempoMark": [
+          "text",
+          "bpm",
+          "unit",
+          "showsMetronome"
+        ],
+        "systemSize": [
+          "percent"
+        ],
+        "daCapoAlCoda": [],
+        "barlineFermata": [],
+        "removeLyrics": [],
+        "verticalLine": [],
+        "appoggiatura": [],
+        "lockSystems": [],
+        "slideLength": [],
+        "unlockSystems": [],
+        "tremolo": [
+          "slashes"
+        ],
+        "pedalRetake": [],
+        "invertedTurn": [],
+        "doit": [],
+        "lyrics": [
+          "text",
+          "verse",
+          "above"
+        ],
+        "breathMark": [],
+        "glissando": [],
+        "pageTurns": [
+          "rest",
+          "spreads",
+          "replaceBreaks",
+          "allParts"
+        ],
+        "toCoda": [],
+        "pedalHidden": [],
+        "tie": [],
+        "pedal": [
+          "style",
+          "kind"
+        ],
+        "removeArticulations": [],
+        "segno": [],
+        "hideStaff": [],
+        "doubleBarline": [],
+        "wavyGlissando": [],
+        "removeTexts": [],
+        "octaveDown": [],
+        "fitMeasures": [
+          "count",
+          "multirestAsOne",
+          "oneSystem",
+          "removeLocks"
+        ],
+        "lowerMordent": [],
+        "caesura": [],
+        "ending": [
+          "numbers"
+        ],
+        "noteNames": [
+          "style",
+          "below"
+        ],
+        "systemDistance": [
+          "distance",
+          "systemsPerPage"
+        ],
+        "removeStructure": [],
+        "textLine": [
+          "text"
+        ],
+        "downBow": [],
+        "besideSystems": [],
+        "eyeglasses": [],
+        "systemBreak": [],
+        "coda": [],
+        "keySignature": [
+          "key",
+          "fifths",
+          "mode",
+          "keyless",
+          "notes",
+          "toEnd"
+        ],
+        "shape": [],
+        "slur": [],
+        "tuplet": [
+          "notes",
+          "ratio"
+        ],
+        "removeSlurs": [],
+        "systemMargins": [
+          "left",
+          "right"
+        ],
+        "daCapoAlFine": [],
+        "diminuendo": [],
+        "shake": [],
+        "leftHandPizzicato": [],
+        "fitSelection": [],
+        "pageSize": [
+          "percent"
+        ],
+        "measuresPerSystem": [
+          "count",
+          "multirestAsOne"
+        ],
+        "showStaff": [],
+        "maestroLayout": [],
+        "fall": [],
+        "turn": [],
+        "smear": [],
+        "plop": [],
+        "crescendo": [],
+        "dalSegnoAlCoda": [],
+        "daCapoNoRepeat": [],
+        "rehearsal": [
+          "text",
+          "doubleBarline",
+          "enclosure",
+          "sequence"
+        ],
+        "repeatEnd": [],
+        "codaWithWord": [],
+        "staffHeight": [
+          "height"
+        ],
+        "repeat": [
+          "times"
+        ],
+        "fermata": [],
+        "bend": [],
+        "trillLine": [],
+        "tenuto": [],
+        "text": [
+          "text",
+          "kind"
+        ],
+        "staccatissimo": [],
+        "fitPages": [
+          "pages"
+        ],
+        "aleatoricBox": [],
+        "harmonic": [],
+        "finalBarline": [],
+        "removeBreaks": [],
+        "resetLayout": [],
+        "staccato": [],
+        "pageBreak": [],
+        "copy": [
+          "toStaff",
+          "toMeasure",
+          "what"
+        ],
+        "upperMordent": [],
+        "twoOctavesUp": [],
+        "transpose": [
+          "interval",
+          "direction",
+          "octaves",
+          "diatonic",
+          "key",
+          "keySignatures"
+        ],
+        "octaveUp": [],
+        "upBow": [],
+        "alignDynamics": [],
+        "layoutTarget": [
+          "target",
+          "parts"
+        ],
+        "dalSegnoAlFine": [],
+        "slideRoughness": [],
+        "arpeggio": [
+          "kind"
+        ],
+        "removeLines": [],
+        "fine": [],
+        "acciaccatura": [],
+        "marcato": [],
+        "accent": [],
+        "trill": []
+      }
+    ]
+  }
+}

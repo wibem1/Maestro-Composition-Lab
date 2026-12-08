@@ -14,3 +14,5 @@ Linux x86_64, Maestro-Herstellerarchiv SHA-256 `bbf32d679c4c99abe713ee9d49c94d8c
 - Paket 04: Erstmessung in [Paket 04](results/04/result.json) gesichert.
 
 - Paket 05: Erstmessung in [Paket 05](results/05/result.json) gesichert.
+
+- Paket 06: Erstmessung in [Paket 06](results/06/result.json) gesichert.
