@@ -1,0 +1,231 @@
+{
+  "case": 5,
+  "counts": null,
+  "open": {
+    "time": "4/4",
+    "keyFifths": 0,
+    "score_id": "s1",
+    "staves": [
+      {
+        "name": "Flöte",
+        "clef": "treble",
+        "number": 1
+      },
+      {
+        "name": "Oboe",
+        "clef": "treble",
+        "number": 2
+      },
+      {
+        "name": "Klarinette in B",
+        "clef": "treble",
+        "number": 3
+      },
+      {
+        "name": "Horn in F",
+        "clef": "treble",
+        "number": 4
+      },
+      {
+        "name": "Violine",
+        "clef": "treble",
+        "number": 5
+      },
+      {
+        "name": "Viola",
+        "clef": "treble",
+        "number": 6
+      },
+      {
+        "name": "Violoncello",
+        "clef": "bass",
+        "number": 7
+      },
+      {
+        "name": "Schlagzeug",
+        "number": 8,
+        "clef": "percussion"
+      }
+    ],
+    "measures": 16,
+    "title": "Maestro · Paket 05",
+    "composer": "",
+    "file": "/tmp/mae/results/05/source.musicxml"
+  },
+  "layout_s": 0.157,
+  "layout": {
+    "pages": 2,
+    "systems": 3,
+    "measures": 16,
+    "entries": 512,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      6,
+      1
+    ],
+    [
+      7,
+      13,
+      1
+    ],
+    [
+      14,
+      16,
+      2
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 163627,
+      "elapsed_s": 0.06
+    },
+    "2": {
+      "chars": 44807,
+      "elapsed_s": 0.03
+    }
+  },
+  "native_snapshot_equal": true,
+  "round_trip": {
+    "notes": {
+      "source": 512,
+      "export": 512,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 512,
+      "export": 512,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 8,
+      ".//key": 8,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 64
+    },
+    "features_export": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 8,
+      ".//key": 8,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 64
+    }
+  },
+  "inspection": {
+    "changes": 0,
+    "values": [
+      {
+        "fields": [
+          "composer",
+          "hidesStartMetronome",
+          "key",
+          "playbackStyle",
+          "playbackStyleExact",
+          "saved",
+          "staves",
+          "tempo",
+          "time",
+          "title"
+        ],
+        "staves": [
+          {
+            "abbr": "Flö.",
+            "perc": false,
+            "name": "Flöte"
+          },
+          {
+            "perc": false,
+            "name": "Oboe",
+            "abbr": "Obo."
+          },
+          {
+            "perc": false,
+            "name": "Klarinette in B",
+            "x": {
+              "chromatic": 2,
+              "diatonic": 1
+            },
+            "abbr": "Kla."
+          },
+          {
+            "x": {
+              "chromatic": 7,
+              "diatonic": 4
+            },
+            "abbr": "Hor.",
+            "name": "Horn in F",
+            "perc": false
+          },
+          {
+            "abbr": "Vio.",
+            "name": "Violine",
+            "perc": false
+          },
+          {
+            "abbr": "Vio.",
+            "name": "Viola",
+            "perc": false
+          },
+          {
+            "perc": false,
+            "name": "Violoncello",
+            "abbr": "Vio."
+          },
+          {
+            "abbr": "Sch.",
+            "name": "Schlagzeug",
+            "perc": true
+          }
+        ],
+        "blankPages": 0,
+        "firstMeasure": [
+          "layers"
+        ],
+        "pageTexts": 0,
+        "parts": 8
+      }
+    ],
+    "output": []
+  }
+}
