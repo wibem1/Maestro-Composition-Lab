@@ -1,0 +1,257 @@
+{
+  "case": 12,
+  "counts": 100,
+  "read": {
+    "elapsed_s": 0.373,
+    "peak_rss_kib": 50212,
+    "exit": 0,
+    "command": [
+      "/tmp/mae/maestro-script-linux-x86_64/maestro-script",
+      "eval",
+      "assert(score.measureCount == 100)",
+      "/tmp/mae/loadresults/12-100/source.musicxml",
+      "--seconds",
+      "300"
+    ],
+    "stdout": "  → true\n✓ /tmp/mae/loadresults/12-100/source.musicxml — no changes\nDone: one file, no errors.\n",
+    "stderr": ""
+  },
+  "write": {
+    "elapsed_s": 0.471,
+    "peak_rss_kib": 61952,
+    "exit": 0,
+    "command": [
+      "/tmp/mae/maestro-script-linux-x86_64/maestro-script",
+      "eval",
+      "assert(score.measureCount == 100)",
+      "/tmp/mae/loadresults/12-100/source.musicxml",
+      "-o",
+      "/tmp/mae/loadresults/12-100/cli-native",
+      "--seconds",
+      "300"
+    ],
+    "stdout": "  → true\n✓ /tmp/mae/loadresults/12-100/source.musicxml — no changes → /tmp/mae/loadresults/12-100/cli-native/source.maestro\nDone: one file, no errors.\n",
+    "stderr": ""
+  },
+  "open": {
+    "score_id": "s1",
+    "keyFifths": 0,
+    "staves": [
+      {
+        "number": 1,
+        "name": "Flöte",
+        "clef": "treble"
+      },
+      {
+        "clef": "treble",
+        "name": "Oboe",
+        "number": 2
+      },
+      {
+        "clef": "treble",
+        "number": 3,
+        "name": "Klarinette in B"
+      },
+      {
+        "number": 4,
+        "name": "Horn in F",
+        "clef": "treble"
+      },
+      {
+        "number": 5,
+        "clef": "treble",
+        "name": "Violine"
+      },
+      {
+        "number": 6,
+        "clef": "treble",
+        "name": "Viola"
+      },
+      {
+        "clef": "bass",
+        "name": "Violoncello",
+        "number": 7
+      },
+      {
+        "clef": "percussion",
+        "name": "Schlagzeug",
+        "number": 8
+      }
+    ],
+    "time": "4/4",
+    "composer": "",
+    "measures": 100,
+    "title": "Maestro · Paket 12",
+    "file": "/tmp/mae/loadresults/12-100/source.musicxml"
+  },
+  "layout_s": 0.87,
+  "layout": {
+    "pages": 9,
+    "systems": 17,
+    "measures": 100,
+    "entries": 3200,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      6,
+      1
+    ],
+    [
+      7,
+      13,
+      1
+    ],
+    [
+      14,
+      19,
+      2
+    ],
+    [
+      20,
+      25,
+      2
+    ],
+    [
+      26,
+      31,
+      3
+    ],
+    [
+      32,
+      37,
+      3
+    ],
+    [
+      38,
+      43,
+      4
+    ],
+    [
+      44,
+      49,
+      4
+    ],
+    [
+      50,
+      55,
+      5
+    ],
+    [
+      56,
+      61,
+      5
+    ],
+    [
+      62,
+      67,
+      6
+    ],
+    [
+      68,
+      73,
+      6
+    ],
+    [
+      74,
+      79,
+      7
+    ],
+    [
+      80,
+      85,
+      7
+    ],
+    [
+      86,
+      91,
+      8
+    ],
+    [
+      92,
+      97,
+      8
+    ],
+    [
+      98,
+      100,
+      9
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 163627,
+      "elapsed_s": 0.166
+    },
+    "9": {
+      "chars": 48806,
+      "elapsed_s": 0.117
+    }
+  },
+  "round_trip": {
+    "notes": {
+      "source": 3200,
+      "export": 3200,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 3200,
+      "export": 3200,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 16,
+      ".//key": 16,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 400
+    },
+    "features_export": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 8,
+      ".//key": 16,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 400
+    }
+  },
+  "mcp_session_peak": "VmHWM:\t  100336 kB"
+}

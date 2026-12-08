@@ -26,3 +26,5 @@ Linux x86_64, Maestro-Herstellerarchiv SHA-256 `bbf32d679c4c99abe713ee9d49c94d8c
 - Paket 10: Erstmessung in [Paket 10](results/10/result.json) gesichert.
 
 - Paket 11: Erstmessung in [Paket 11](results/11/result.json) gesichert.
+
+- Paket 12: 100 und 300 Takte gemessen. Auswertung folgt.

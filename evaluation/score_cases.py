@@ -10,7 +10,6 @@ import os
 import signal
 import time
 import xml.etree.ElementTree as ET
-import zipfile
 
 from engine_probe import Engine, render, snapshot
 
@@ -326,7 +325,11 @@ def special(engine, sid, root, case, result, before):
         engine.call("save_score",score_id=sid,path="edited.maestro")
         reloaded = engine.call("open_score",path="edited.maestro")["score_id"]
         result["edited_reopen_equal"] = snapshot(engine,reloaded) == changed
-        result["edited_render"] = [render(engine,reloaded,root,1)]
+        edited_root = root / "edited-render"
+        edited_root.mkdir()
+        edited_layout = engine.script(reloaded,"return score:layout()")["values"][0]
+        result["edited_render"] = [render(engine,reloaded,edited_root,page)
+                                   for page in range(1,len(edited_layout["pages"])+1)]
         engine.call("undo",score_id=sid)
         result["undo_equal"] = snapshot(engine,sid) == before
         result["source_unchanged"] = before_hash == hashlib.sha256((root/"source.musicxml").read_bytes()).hexdigest()

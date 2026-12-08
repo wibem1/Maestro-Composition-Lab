@@ -1,0 +1,422 @@
+{
+  "case": 12,
+  "counts": 300,
+  "read": {
+    "elapsed_s": 0.997,
+    "peak_rss_kib": 80908,
+    "exit": 0,
+    "command": [
+      "/tmp/mae/maestro-script-linux-x86_64/maestro-script",
+      "eval",
+      "assert(score.measureCount == 300)",
+      "/tmp/mae/loadresults/12-300/source.musicxml",
+      "--seconds",
+      "300"
+    ],
+    "stdout": "  → true\n✓ /tmp/mae/loadresults/12-300/source.musicxml — no changes\nDone: one file, no errors.\n",
+    "stderr": ""
+  },
+  "write": {
+    "elapsed_s": 1.12,
+    "peak_rss_kib": 107620,
+    "exit": 0,
+    "command": [
+      "/tmp/mae/maestro-script-linux-x86_64/maestro-script",
+      "eval",
+      "assert(score.measureCount == 300)",
+      "/tmp/mae/loadresults/12-300/source.musicxml",
+      "-o",
+      "/tmp/mae/loadresults/12-300/cli-native",
+      "--seconds",
+      "300"
+    ],
+    "stdout": "  → true\n✓ /tmp/mae/loadresults/12-300/source.musicxml — no changes → /tmp/mae/loadresults/12-300/cli-native/source.maestro\nDone: one file, no errors.\n",
+    "stderr": ""
+  },
+  "open": {
+    "time": "4/4",
+    "measures": 300,
+    "keyFifths": 0,
+    "staves": [
+      {
+        "number": 1,
+        "name": "Flöte",
+        "clef": "treble"
+      },
+      {
+        "number": 2,
+        "name": "Oboe",
+        "clef": "treble"
+      },
+      {
+        "clef": "treble",
+        "name": "Klarinette in B",
+        "number": 3
+      },
+      {
+        "clef": "treble",
+        "name": "Horn in F",
+        "number": 4
+      },
+      {
+        "number": 5,
+        "name": "Violine",
+        "clef": "treble"
+      },
+      {
+        "clef": "treble",
+        "name": "Viola",
+        "number": 6
+      },
+      {
+        "number": 7,
+        "name": "Violoncello",
+        "clef": "bass"
+      },
+      {
+        "number": 8,
+        "name": "Schlagzeug",
+        "clef": "percussion"
+      }
+    ],
+    "score_id": "s1",
+    "title": "Maestro · Paket 12",
+    "file": "/tmp/mae/loadresults/12-300/source.musicxml",
+    "composer": ""
+  },
+  "layout_s": 2.671,
+  "layout": {
+    "pages": 25,
+    "systems": 50,
+    "measures": 300,
+    "entries": 9600,
+    "slurs": 0
+  },
+  "system_breaks": [
+    [
+      1,
+      6,
+      1
+    ],
+    [
+      7,
+      13,
+      1
+    ],
+    [
+      14,
+      19,
+      2
+    ],
+    [
+      20,
+      25,
+      2
+    ],
+    [
+      26,
+      31,
+      3
+    ],
+    [
+      32,
+      37,
+      3
+    ],
+    [
+      38,
+      43,
+      4
+    ],
+    [
+      44,
+      49,
+      4
+    ],
+    [
+      50,
+      55,
+      5
+    ],
+    [
+      56,
+      61,
+      5
+    ],
+    [
+      62,
+      67,
+      6
+    ],
+    [
+      68,
+      73,
+      6
+    ],
+    [
+      74,
+      79,
+      7
+    ],
+    [
+      80,
+      85,
+      7
+    ],
+    [
+      86,
+      91,
+      8
+    ],
+    [
+      92,
+      97,
+      8
+    ],
+    [
+      98,
+      103,
+      9
+    ],
+    [
+      104,
+      109,
+      9
+    ],
+    [
+      110,
+      115,
+      10
+    ],
+    [
+      116,
+      121,
+      10
+    ],
+    [
+      122,
+      127,
+      11
+    ],
+    [
+      128,
+      133,
+      11
+    ],
+    [
+      134,
+      139,
+      12
+    ],
+    [
+      140,
+      145,
+      12
+    ],
+    [
+      146,
+      151,
+      13
+    ],
+    [
+      152,
+      157,
+      13
+    ],
+    [
+      158,
+      163,
+      14
+    ],
+    [
+      164,
+      169,
+      14
+    ],
+    [
+      170,
+      175,
+      15
+    ],
+    [
+      176,
+      181,
+      15
+    ],
+    [
+      182,
+      187,
+      16
+    ],
+    [
+      188,
+      193,
+      16
+    ],
+    [
+      194,
+      199,
+      17
+    ],
+    [
+      200,
+      205,
+      17
+    ],
+    [
+      206,
+      211,
+      18
+    ],
+    [
+      212,
+      217,
+      18
+    ],
+    [
+      218,
+      223,
+      19
+    ],
+    [
+      224,
+      229,
+      19
+    ],
+    [
+      230,
+      235,
+      20
+    ],
+    [
+      236,
+      241,
+      20
+    ],
+    [
+      242,
+      247,
+      21
+    ],
+    [
+      248,
+      253,
+      21
+    ],
+    [
+      254,
+      259,
+      22
+    ],
+    [
+      260,
+      265,
+      22
+    ],
+    [
+      266,
+      271,
+      23
+    ],
+    [
+      272,
+      277,
+      23
+    ],
+    [
+      278,
+      283,
+      24
+    ],
+    [
+      284,
+      289,
+      24
+    ],
+    [
+      290,
+      295,
+      25
+    ],
+    [
+      296,
+      300,
+      25
+    ]
+  ],
+  "render": {
+    "1": {
+      "chars": 163627,
+      "elapsed_s": 0.447
+    },
+    "25": {
+      "chars": 151905,
+      "elapsed_s": 0.44
+    }
+  },
+  "round_trip": {
+    "notes": {
+      "source": 9600,
+      "export": 9600,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "voice_numbers": {
+      "source": 9600,
+      "export": 9600,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "lyrics": {
+      "source": 0,
+      "export": 0,
+      "missing": 0,
+      "extra": 0,
+      "missing_examples": [],
+      "extra_examples": []
+    },
+    "features_source": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 16,
+      ".//key": 16,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 1200
+    },
+    "features_export": {
+      "part": 8,
+      ".//staves": 0,
+      ".//time": 8,
+      ".//key": 16,
+      ".//transpose": 2,
+      ".//part-group": 2,
+      ".//slur": 0,
+      ".//pedal": 0,
+      ".//dynamics": 0,
+      ".//tuplet": 0,
+      ".//time-modification": 0,
+      ".//credit-image": 0,
+      ".//credit-words": 0,
+      ".//lyric": 0,
+      ".//extend": 0,
+      ".//grace": 0,
+      ".//unpitched": 1200
+    }
+  },
+  "mcp_session_peak": "VmHWM:\t  213116 kB"
+}
