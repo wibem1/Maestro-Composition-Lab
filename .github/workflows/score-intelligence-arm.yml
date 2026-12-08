@@ -1,0 +1,33 @@
+name: 4.0.0 Apple Silicon package fallback
+on:
+  push:
+    branches: [ci/score-intelligence-apple-silicon]
+    paths: [.github/workflows/score-intelligence-arm.yml]
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e2123eb63285c36f26b835220b98115d84984160
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: env GITHUB_SHA=$(git rev-parse HEAD) python macos/build_mac.py --arch aarch64
+      - name: Verify native bundle and test the packaged Python runtime
+        run: |
+          APP="dist/Maestro-Composition-Lab-4.0.0-Mac-AppleSilicon/Maestro Composition Lab.app"
+          PY="$APP/Contents/Resources/runtime/bin/python3.13"
+          python -c 'from macos.verify_bundles import verify; verify("AppleSilicon",0x0100000c)'
+          "$PY" -m unittest discover -s engine -p 'test_*.py'
+          "$PY" engine/selftest.py
+          "$PY" -m unittest discover -s macos/mac_tests -v
+          "$PY" -c 'import sys;sys.path.insert(0,"macos/mac_host");import app'
+          "$APP/Contents/MacOS/maestro-lab" --self-test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Maestro-Composition-Lab-4.0.0-Mac-AppleSilicon
+          path: Maestro-Composition-Lab-4.0.0-Mac-AppleSilicon.zip
+          if-no-files-found: error
