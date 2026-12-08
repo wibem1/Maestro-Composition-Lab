@@ -13,7 +13,7 @@ Die Engine- und UI-Prüfungen sowie die nativen Pakettests für Windows x64 und 
 - [Maestro-Composition-Lab-4.0.0-Windows](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056/artifacts/16208260361) · sha256:9e98e095741f0baeb87983dce08008900c1e119159fc7c98813571dbbff92f94
 - [Maestro-Composition-Lab-4.0.0-Mac-Intel](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056/artifacts/16205936963) · sha256:0a308c88d864cd75401ec16bd962d3bf19ddd5ef5b3d772538608ddb28c5b670
 
-Apple Silicon wird im selben Lauf gebaut. Der verbleibende Praxistest ist die Verbindung des installierten Pakets mit einer laufenden Original-Maestro-Desktop-Sitzung einschließlich Speichern und Liedtext-Hörprüfung.
+Apple Silicon wartet in [Lauf 48142328056](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056) auf macOS 15 ARM. Ein separater, auf denselben Quellcommit festgelegter [Ersatzlauf 48143603491](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48143603491) prüft den Paketbau auf macOS 26 ARM. Der verbleibende Praxistest ist die Verbindung des installierten Pakets mit einer laufenden Original-Maestro-Desktop-Sitzung einschließlich Speichern und Liedtext-Hörprüfung.
 
 
 ---
