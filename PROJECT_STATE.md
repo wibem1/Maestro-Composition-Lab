@@ -6,7 +6,15 @@ Lokale Qualitätsprüfung für Entwürfe und native Bestandsaufnahmen. Der Workf
 
 Die Linux-Originalengine bestätigte native Erstellung, verschachtelte N-tolen mit korrekten Einsatz-Ticks, Liedtext, Save/Reopen und Undo. Sie führte die drei verifizierten Herstelleranalysen schreibgeschützt aus und bestätigte die Ablehnung einer veralteten Korrektur. 133 Engine-Tests, 14 Dienst-Selbsttests, 11 Mac-Hosttests unter Linux und beide UI-Regressionsläufe wurden geprüft. CI [48141425746](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48141425746) bestand für den vorherigen Quellcommit auf Windows, macOS Apple Silicon und macOS Intel. Die Desktop-Verbindung zu einer laufenden Original-Maestro-App und Audio sind offen.
 
-Nächster Prüfschritt: CI-Pakete des abschließenden Quellstands prüfen und die reale Maestro-Desktop-Integration auf Windows und macOS abnehmen.
+## Installationspakete des Quellstands e2123eb
+
+Die Engine- und UI-Prüfungen sowie die nativen Pakettests für Windows x64 und Mac Intel aus [GitHub Actions 48142328056](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056) sind erfolgreich. SHA-256 unten bezeichnet das jeweilige GitHub-Artefaktarchiv. Das enthaltene ZIP bietet eine eigene SHA256SUMS-Datei.
+
+- [Maestro-Composition-Lab-4.0.0-Windows](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056/artifacts/16208260361) · sha256:9e98e095741f0baeb87983dce08008900c1e119159fc7c98813571dbbff92f94
+- [Maestro-Composition-Lab-4.0.0-Mac-Intel](https://github.com/wibem1/Maestro-Composition-Lab/actions/runs/48142328056/artifacts/16205936963) · sha256:0a308c88d864cd75401ec16bd962d3bf19ddd5ef5b3d772538608ddb28c5b670
+
+Apple Silicon wird im selben Lauf gebaut. Der verbleibende Praxistest ist die Verbindung des installierten Pakets mit einer laufenden Original-Maestro-Desktop-Sitzung einschließlich Speichern und Liedtext-Hörprüfung.
+
 
 ---
 
