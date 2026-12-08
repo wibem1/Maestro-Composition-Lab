@@ -1,5 +1,9 @@
 # Projektstand vom 03.12.2026 · Maestro Composition Lab 3.0.8
 
+## Neue projektübergreifend nutzbare Testgrundlage – 08.12.2026
+
+Die Linux-Preview von maestro-script (Herstellerbasis Maestro 1.30, API 1, Lua 5.4) wurde in der Chat-Sandbox tatsächlich ausgeführt. Native Partitur gelesen, vier erwartete Tonhöhen bestätigt, MCP-Handshake und acht Werkzeuge nachgewiesen. Siehe [MAESTRO_LINUX.md](MAESTRO_LINUX.md) für Bezugsquelle, SHA-256, Wiederherstellung und Prüfgrenzen. Der bisherige Blocker fehlender CLI in Linux ist für diese Umgebung überwunden; Desktop-MCP (--app), Zielrechnerprüfung, Schreibtest und SVG-Rendering bleiben separat offen. Aktiver Arbeitszweig und App-Version bleiben unverändert. Nächster isolierter Engine-Test: kontrollierte Notenänderung, Rücklesen, Undo und Rendern einer separaten Klavierpartitur. Keine neue App-Freigabe.
+
 **Arbeitszweig:** `fix/lyrics-alignment-repair-3.0.6`. **Status:** CI und Paketbau bestanden; Zielrechner-Test offen, keine endgültige Freigabe.
 
 ## Nutzerbefund und Ursache
