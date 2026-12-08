@@ -5,3 +5,5 @@
 - Paket 14: drei native Testpartituren mit Titelseiten; PDF-Ausgaben geprüft.
 
 - Paket 15: drei von vier Layoutänderungen angenommen; musikalischer Bestand identisch.
+
+- Paket 16: drei unveränderte Herstelleranalysen real ausgeführt; Kontroll- und Fehlerfälle bewertet.

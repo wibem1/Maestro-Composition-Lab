@@ -1,0 +1,242 @@
+{
+  "fugue_classification": {
+    "fugue-mutant": [
+      "Subject: Soprano, m. 1, 8 notes",
+      "Entries: 1",
+      "m. 1 · Soprano: subject (C4)"
+    ],
+    "fugue-real": [
+      "Subject: Soprano, m. 1, 8 notes",
+      "Entries: 2",
+      "m. 1 · Soprano: subject (C4)",
+      "m. 3 · Bass: real answer (G3)",
+      "m. 3 · Soprano: countersubject (E4)"
+    ],
+    "fugue-tonal": [
+      "Subject: Soprano, m. 1, 8 notes",
+      "Entries: 2",
+      "m. 1 · Soprano: subject (C4)",
+      "m. 3 · Bass: tonal answer (G3)",
+      "m. 3 · Soprano: countersubject (E4)",
+      "m. 3 · Soprano–Bass: fifth with the subject, which becomes a fourth when inverted (G4–C4)"
+    ]
+  },
+  "hashes": {
+    "fugue": "ada8ccf390aa34af3eb6f7c04a0cfc366e0c9554de0e80c84560334291fe3946",
+    "species": "06070e0d35e7ccda62aad9a94878a00f8ff81572d83065f415d157546987f008",
+    "voice": "fd1d000d23f99d19e05cda7411672683c26025b734656e105ba790626aa839d9"
+  },
+  "phase1_case": {
+    "parallel_fifths_outer_voices": [
+      [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          960
+        ],
+        [
+          67,
+          48
+        ],
+        [
+          69,
+          50
+        ]
+      ]
+    ],
+    "ranges": {
+      "(1, 1)": [
+        60,
+        71
+      ],
+      "(2, 1)": [
+        60,
+        71
+      ],
+      "(3, 1)": [
+        60,
+        71
+      ],
+      "(4, 1)": [
+        48,
+        59
+      ]
+    }
+  },
+  "status": "PARTIAL",
+  "targeted_binary_metrics": {
+    "chorale_unresolved_leading_tone": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "tp": 1
+    },
+    "first_species_dissonance": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "tp": 1
+    },
+    "satb_outer_parallel_fifths": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 1,
+      "tp": 1
+    }
+  },
+  "vendor": {
+    "fugue": {
+      "fugue-mutant": {
+        "elapsed_s": 0.069,
+        "lines": [
+          "Voices: Soprano, Bass",
+          "Subject: Soprano, m. 1, 8 notes",
+          "Entries: 1",
+          "m. 1 · Soprano: subject (C4)",
+          "No voice-leading problems in the fugue."
+        ]
+      },
+      "fugue-real": {
+        "elapsed_s": 0.07,
+        "lines": [
+          "Voices: Soprano, Bass",
+          "Subject: Soprano, m. 1, 8 notes",
+          "Entries: 2",
+          "m. 1 · Soprano: subject (C4)",
+          "m. 3 · Bass: real answer (G3)",
+          "m. 3 · Soprano: countersubject (E4)",
+          "No voice-leading problems in the fugue."
+        ]
+      },
+      "fugue-tonal": {
+        "elapsed_s": 0.07,
+        "lines": [
+          "Voices: Soprano, Bass",
+          "Subject: Soprano, m. 1, 8 notes",
+          "Entries: 2",
+          "m. 1 · Soprano: subject (C4)",
+          "m. 3 · Bass: tonal answer (G3)",
+          "m. 3 · Soprano: countersubject (E4)",
+          "To check: 1",
+          "m. 3 · Soprano–Bass: fifth with the subject, which becomes a fourth when inverted (G4–C4)"
+        ]
+      }
+    },
+    "species": {
+      "species-clean": {
+        "elapsed_s": 0.113,
+        "lines": [
+          "Cantus firmus: Bass",
+          "Counterpoint: first species (note against note)",
+          "No counterpoint mistakes found."
+        ]
+      },
+      "species-tritone": {
+        "elapsed_s": 0.065,
+        "lines": [
+          "Cantus firmus: Bass",
+          "Counterpoint: first species (note against note)",
+          "To check: 1",
+          "m. 2 · Counterpoint–Bass: dissonance on a strong beat (B3–F3)"
+        ]
+      }
+    },
+    "voice": {
+      "phase1-parallel": {
+        "elapsed_s": 0.098,
+        "lines": [
+          "Voices: Sopran, Alt, Tenor, Bass",
+          "To check: 56",
+          "m. 1 · Sopran–Bass: parallel fifths (G4–C3 → A4–D3)",
+          "m. 1 · Alt–Tenor: voice crossing (D4–E4)",
+          "m. 1 · chord without its third (E4–C4–F4–E3)",
+          "m. 1 · Sopran–Bass: doubled chord seventh (E4–E3)",
+          "m. 1 · Sopran: chord seventh not resolving down by step (E4 → C4)",
+          "m. 1 · Bass: chord seventh not resolving down by step (E3 → G3)",
+          "m. 1 · chord without its third (C4–C4–G4–G3)",
+          "m. 2 · chord without its third (E4–D4–D4–E3)",
+          "m. 2 · Alt–Tenor: voice overlap (C4–E4 → D4–D4)",
+          "m. 2 · Sopran–Alt: voice crossing (D4–E4)",
+          "m. 2 · chord without its third (C4–G4–C4–G3)",
+          "m. 3 · Sopran–Alt: voice overlap (C4–G4 → G4–F4)",
+          "m. 3 · Sopran–Tenor: parallel fifths (G4–C4 → A4–D4)",
+          "m. 3 · Sopran–Tenor: parallel fifths (A4–D4 → B4–E4)",
+          "m. 3 · Alt–Tenor: voice crossing (D4–E4)",
+          "m. 3 · chord without its third (C4–C4–G4–C3)",
+          "m. 3 · Sopran–Alt: voice overlap (B4–D4 → C4–C4)",
+          "m. 3 · Sopran–Tenor: fifths by contrary motion (B4–E4 → C4–G4)",
+          "m. 3 · Sopran: leap of a seventh (B4 → C4)",
+          "m. 4 · Sopran–Alt: voice crossing (D4–G4)",
+          "m. 4 · Alt–Tenor: voice overlap (C4–G4 → G4–F4)",
+          "m. 4 · Alt–Bass: parallel fifths (G4–C3 → A4–D3)",
+          "m. 4 · Alt–Bass: parallel fifths (A4–D3 → B4–E3)",
+          "m. 4 · chord without its third (G4–C4–C4–G3)",
+          "m. 4 · Sopran–Alt: voice overlap (A4–B4 → G4–C4)",
+          "m. 4 · Sopran–Tenor: parallel fifths (A4–D4 → G4–C4)",
+          "m. 4 · Alt–Tenor: voice overlap (B4–D4 → C4–C4)",
+          "m. 4 · Alt: leap of a seventh (B4 → C4)",
+          "m. 5 · chord without its third (G4–D4–G4–F3)",
+          "m. 5 · Alt–Tenor: voice crossing (D4–G4)",
+          "m. 5 · Sopran–Alt: voice overlap (G4–D4 → C4–C4)",
+          "m. 5 · Sopran–Alt: voice crossing (D4–A4)",
+          "m. 5 · Tenor: out of range (B4; C3–A4)",
+          "m. 5 · chord without its third (B4–G4–C4–C3)",
+          "m. 5 · Sopran–Alt: voice overlap (D4–A4 → B4–G4)",
+          "m. 5 · Alt–Tenor: voice overlap (A4–B4 → G4–C4)",
+          "m. 5 · Alt–Bass: parallel fifths (A4–D3 → G4–C3)",
+          "m. 5 · Sopran: unresolved leading tone (B4 → A4)",
+          "m. 5 · Tenor: leap of a seventh (B4 → C4)",
+          "m. 6 · Sopran–Tenor: parallel fifths (A4–D4 → G4–C4)",
+          "m. 6 · Alt–Tenor: voice overlap (G4–D4 → C4–C4)",
+          "m. 6 · Alt–Tenor: voice crossing (D4–A4)",
+          "m. 6 · Sopran–Alt: voice crossing (E4–B4)",
+          "m. 6 · Alt–Tenor: voice overlap (D4–A4 → B4–G4)",
+          "m. 6 · Alt: unresolved leading tone (B4 → A4)",
+          "m. 6 · Bass: leap of a seventh (B3 → C3)",
+          "m. 7 · Sopran–Alt: parallel fifths (E4–B4 → D4–A4)",
+          "m. 7 · Alt–Bass: parallel fifths (A4–D3 → G4–C3)",
+          "m. 7 · six-four chord that is not cadential, passing or pedal (F4–F4–D4–A3)",
+          "m. 7 · Sopran–Alt: voice overlap (E4–G4 → F4–F4)",
+          "m. 7 · Alt–Tenor: voice crossing (E4–B4)",
+          "m. 7 · Tenor: unresolved leading tone (B4 → A4)",
+          "m. 7 · Tenor: out of range (B4; C3–A4)",
+          "m. 8 · Alt–Tenor: parallel fifths (E4–B4 → D4–A4)",
+          "m. 8 · Sopran–Alt: voice crossing (D4–E4)",
+          "m. 8 · Alt–Tenor: voice overlap (E4–G4 → F4–F4)"
+        ]
+      },
+      "satb-clean": {
+        "elapsed_s": 0.062,
+        "lines": [
+          "Voices: Soprano, Alto, Tenor, Bass",
+          "No voice-leading problems found."
+        ]
+      },
+      "satb-leading-tone": {
+        "elapsed_s": 0.097,
+        "lines": [
+          "Voices: Soprano, Alto, Tenor, Bass",
+          "To check: 1",
+          "m. 3 · Alto: unresolved leading tone (B3 → Bb3)"
+        ]
+      },
+      "satb-parallel": {
+        "elapsed_s": 0.091,
+        "lines": [
+          "Voices: Soprano, Alto, Tenor, Bass",
+          "To check: 6",
+          "m. 2 · Soprano–Tenor: parallel fifths (G4–C4 → A4–D4)",
+          "m. 2 · Soprano–Bass: parallel fifths (G4–C3 → A4–D3)",
+          "m. 2 · Tenor–Bass: parallel octaves (C4–C3 → D4–D3)",
+          "m. 3 · Alto–Tenor: voice overlap (F4–D4 → B3–G3)",
+          "m. 3 · Tenor–Bass: parallel octaves (D4–D3 → G3–G2)",
+          "m. 3 · Alto: tritone leap (F4 → B3)"
+        ]
+      }
+    }
+  },
+  "vendor_confirms_phase1_outer_fifth": true
+}
